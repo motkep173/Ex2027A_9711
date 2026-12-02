@@ -253,6 +253,7 @@ def text_cmds(s, ctx, refs):
     s = replace_cmd(s, 'textit', lambda a: '<i>' + a + '</i>')
     s = replace_cmd(s, 'textenglish', lambda a: a)
     s = replace_cmd(s, 'qref', lambda a: refs.get(a, a))
+    s = replace_cmd(s, 'qlink', lambda u, t: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t), nargs=2)
     num = lambda a: str(ctx.labels.get(a, '?'))
     s = re.sub(r'\)\s*\\ref\{([^}]*)\}\s*\(', lambda m: '(' + num(m.group(1)) + ')', s)   # old RTL-reversed form
     s = replace_cmd(s, 'eqref', lambda a: '(' + num(a) + ')')
@@ -271,6 +272,7 @@ def convert(tex, ctx, refs, ordered_style='hebrew'):
     """TeX fragment (text mode, may contain lists and math) -> HTML."""
     s, chunks, _ = protect_math(tex, ctx)
     s = html.escape(s, quote=False)
+    s = s.replace('\\begin{remind}', '\n\n<div class="remind"><b>תזכורת מההרצאה</b>').replace('\\end{remind}', '</div>\n\n')
     s = lists_to_html(s, ctx, refs)
     s = text_cmds(s, ctx, refs)
     paras = [p.strip() for p in re.split(r'\n\s*\n', s) if p.strip()]

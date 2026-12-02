@@ -81,3 +81,18 @@
 \setlength{\multicolsep}{4pt plus 2pt minus 1pt}
 \newcommand{\bMs}[1]{\ifsol\else\begin{multicols}{#1}\fi}
 \newcommand{\eMs}{\ifsol\else\end{multicols}\fi}
+
+% תזכורת (הגדרות או משפטים מההרצאה) בתוך שאלה: \begin{remind} ... \end{remind}
+\newtcolorbox{remind}{
+    enhanced,
+    breakable,
+    colback=blue!4,
+    colframe=blue!45!black,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fontupper=\small,
+    before upper={{\color{blue!45!black}\textbf{תזכורת מההרצאה}}\par\smallskip}}
+
+% קישור: \qlink{כתובת}{טקסט}. בחוברת מודפסים הטקסט והכתובת, ובאתר זה קישור.
+\newcommand{\qlink}[2]{#2:\par{\centering\textenglish{\footnotesize\ttfamily #1}\par}}
