@@ -165,4 +165,24 @@ $x=1$
 $x_0\neq 1$
 היא אלמנטרית ורציפה.
 \end{solbox}
+\item $\ds{f(x)=\frac{x^2-1}{\abs{x-1}}}$
+\hint{היכן $f$ אינה מוגדרת? פתחו את הערך המוחלט בנפרד מכל צד של הנקודה.}
+\begin{solbox}
+$f$ מוגדרת ואלמנטרית בכל $x\ne1$, ולכן רציפה שם. נשארה הנקודה $x=1$, שבה $f$ אינה מוגדרת.
+\begin{itemize}
+\item כאשר $x>1$: $\abs{x-1}=x-1$, ולכן $f(x)=\frac{(x-1)(x+1)}{x-1}=x+1$ ו-$\ds\lim_{x\to1^+}f(x)=2$.
+\item כאשר $x<1$: $\abs{x-1}=-(x-1)$, ולכן $f(x)=-(x+1)$ ו-$\ds\lim_{x\to1^-}f(x)=-2$.
+\end{itemize}
+שני הגבולות החד-צדדיים סופיים ושונים, ולכן $x=1$ היא \textbf{נקודת אי-רציפות מסוג קפיצה}.
+\end{solbox}
+\item $\ds{g(x)=\frac{\sin(x)}{x(x-\pi)}}$
+\hint{היכן $g$ אינה מוגדרת? בכל נקודה כזו נסו להגיע לגבול המופלא של $\sin$.}
+\begin{solbox}
+$g$ מוגדרת ואלמנטרית בכל $x\ne0,\pi$, ולכן רציפה שם.
+\begin{itemize}
+\item ב-$x=0$: $g(x)=\frac{\sin(x)}{x}\cdot\frac{1}{x-\pi}$, ולכן $\ds\lim_{x\to0}g(x)=1\cdot\frac{1}{-\pi}=-\frac1\pi$.
+\item ב-$x=\pi$: נציב $t=x-\pi\to0$. מתקיים $\sin(x)=\sin(t+\pi)=-\sin(t)$, ולכן $g(x)=-\frac{\sin(t)}{t}\cdot\frac{1}{t+\pi}$ ו-$\ds\lim_{x\to\pi}g(x)=-1\cdot\frac1\pi=-\frac1\pi$.
+\end{itemize}
+בשתי הנקודות הגבול קיים כמספר סופי, ולכן $0$ ו-$\pi$ הן \textbf{נקודות אי-רציפות סליקות}.
+\end{solbox}
 \eE
