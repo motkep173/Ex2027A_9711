@@ -40,12 +40,12 @@ $(\ast)$
 $$.\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac{1}{2}$$
 נציג
 \begin{align*}
-    \frac{1-\cos(16x)}{\tan(5x)\sin(3x)}&=\ \frac{1-\cos(16x)}{\color{red}(16x)^2}\cdot\frac{1}{\cos(5x)}\cdot\frac{\color{red}5x}{\sin(5x)}\cdot\frac{\color{red}3x}{\sin(3x)}{\color{red}\cdot\frac{16^2}{5\cdot3}}
+    \frac{1-\cos(16x)}{\tan(5x)\sin(3x)}&=\ \frac{1-\cos(16x)}{\color{red}(16x)^2}\cdot\cos(5x)\cdot\frac{\color{red}5x}{\sin(5x)}\cdot\frac{\color{red}3x}{\sin(3x)}{\color{red}\cdot\frac{16^2}{5\cdot3}}
 \end{align*}
 מכאן
 \begin{align*}
     \lim_{x\to0}\frac{1-\cos16x}{\tan(5x)\sin(3x)}
-    &=\ \frac{16^2}{5\cdot3}\cdot\lim_{x\to0} \frac{1-\cos(16x)}{(16x)^2}\cdot\frac{1}{\cos(5x)}\cdot\frac{5x}{\sin(5x)}\cdot\frac{3x}{\sin(3x)}\\
+    &=\ \frac{16^2}{5\cdot3}\cdot\lim_{x\to0} \frac{1-\cos(16x)}{(16x)^2}\cdot\cos(5x)\cdot\frac{5x}{\sin(5x)}\cdot\frac{3x}{\sin(3x)}\\
     &=\ \frac{256}{15}\cdot\frac{1}{2}\cdot1\cdot1\cdot1
     = \frac{128}{15}.
 \end{align*}
@@ -287,12 +287,12 @@ $\ds{
     \frac{\tan(x) - \sin(x)}{\left( \sin(x) \right) ^3}&=\ \frac{\frac{\sin x}{\cos x}-\sin x}{\sin^3x}\\
     &=\ \frac{\sin x(1-\cos x)}{\sin^3x\cdot\cos x}\\
     &=\ \frac{1-\cos x}{\sin^2x\cdot\cos x}\\
-    &=\ \frac{1-\cos x}{\color{red}x^2}\cdot\frac{\color{red}x^2}{\sin^2x}\cdot\frac{1}{\cdot\cos x}
+    &=\ \frac{1-\cos x}{\color{red}x^2}\cdot\frac{\color{red}x^2}{\sin^2x}\cdot\frac{1}{\cos x}
 \end{align*}
 מכאן
 בעזרת אריתמטיקה של כפל גבולות ניעזר בגבולות המופלאים המוכרים ונקבל
 \begin{align*}
-    \lim_{x\to0}\frac{\tan(x) - \sin(x)}{\left( \sin(x) \right) ^3}&=\ \lim_{x\to0}\frac{1-\cos x}{\color{red}x^2}\cdot\frac{\color{red}x^2}{\sin^2x}\cdot\frac{1}{\cdot\cos x}\\
+    \lim_{x\to0}\frac{\tan(x) - \sin(x)}{\left( \sin(x) \right) ^3}&=\ \lim_{x\to0}\frac{1-\cos x}{\color{red}x^2}\cdot\frac{\color{red}x^2}{\sin^2x}\cdot\frac{1}{\cos x}\\
     &=\ \frac{1}{2}\cdot1\cdot1\\
     &=\ \frac{1}{2}.
 \end{align*}
