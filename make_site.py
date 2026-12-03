@@ -253,7 +253,7 @@ def text_cmds(s, ctx, refs):
     s = replace_cmd(s, 'textit', lambda a: '<i>' + a + '</i>')
     s = replace_cmd(s, 'textenglish', lambda a: a)
     s = replace_cmd(s, 'qref', lambda a: refs.get(a, a))
-    s = replace_cmd(s, 'qsim', lambda u, n, t: '<div class="qsim"><div class="qsim-text"><b>לצפייה: הסימולציה „%s”</b>%s</div><a class="qsim-btn" href="%s" target="_blank" rel="noopener">▶ לפתיחה</a></div>' % (n, t, u), nargs=3)
+    s = replace_cmd(s, 'qsim', lambda u, n, t: '<div class="qsim"><div class="qsim-text"><b>לצפייה: הסימולציה ״%s״</b>%s</div><a class="qsim-btn" href="%s" target="_blank" rel="noopener">▶ לפתיחה</a></div>' % (n, t, u), nargs=3)
     s = replace_cmd(s, 'qlink', lambda u, t: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t), nargs=2)
     num = lambda a: str(ctx.labels.get(a, '?'))
     s = re.sub(r'\)\s*\\ref\{([^}]*)\}\s*\(', lambda m: '(' + num(m.group(1)) + ')', s)   # old RTL-reversed form
