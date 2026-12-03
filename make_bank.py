@@ -25,7 +25,7 @@ Usage:  python3 make_bank.py
 import glob, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIELDS = ('id', 'topic', 'subtopic', 'solution', 'verified', 'suggested')
+FIELDS = ('id', 'topic', 'subtopic', 'order', 'solution', 'verified', 'suggested')
 SOL_HE = {'full': 'מלא', 'partial': 'חלקי', 'none': 'אין'}
 
 
@@ -46,6 +46,12 @@ def read_question(path):
     meta['path'] = os.path.relpath(path, HERE).replace(os.sep, '/')
     meta['folder'] = os.path.basename(os.path.dirname(path))
     return meta
+
+
+def order_key(q, structure):
+    """Booklet order: the subtopic (structure.txt), then the optional header field
+    '% order: N' (questions without it come after, by id), then the id."""
+    return (structure[q['subtopic']][:2], float(q.get('order', 1000)), q['id'])
 
 
 def preview(body, n=70):
@@ -379,7 +385,7 @@ if __name__ == '__main__':
         raise SystemExit(f'subtopics missing from structure.txt: {missing}')
     for q in qs:
         q['topic'] = structure[q['subtopic']][2]      # the chapter comes from structure.txt
-    qs.sort(key=lambda q: (structure[q['subtopic']][:2], q['id']))
+    qs.sort(key=lambda q: order_key(q, structure))
     ids = [q['id'] for q in qs]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:

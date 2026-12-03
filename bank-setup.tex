@@ -94,5 +94,17 @@
     fontupper=\small,
     before upper={{\color{blue!45!black}\textbf{תזכורת מההרצאה}}\par\smallskip}}
 
+% סימולציה או הדגמה שקשורה לשאלה, במסגרת בולטת: \qsim{כתובת}{שם}{משפט קצר}.
+% בחוברת מודפסים השם, המשפט והכתובת, ובאתר זו מסגרת עם כפתור.
+\newtcolorbox{qsimbox}{
+    enhanced,
+    colback=orange!7,
+    colframe=orange!75!black,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    fontupper=\small}
+\newcommand{\qsim}[3]{\begin{qsimbox}{\color{orange!75!black}\textbf{לצפייה: הסימולציה „#2”}}\par #3\par\smallskip{\centering\textenglish{\footnotesize\ttfamily #1}\par}\end{qsimbox}}
+
 % קישור: \qlink{כתובת}{טקסט}. בחוברת מודפסים הטקסט והכתובת, ובאתר זה קישור.
 \newcommand{\qlink}[2]{#2:\par{\centering\textenglish{\footnotesize\ttfamily #1}\par}}
