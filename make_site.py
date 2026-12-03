@@ -491,8 +491,11 @@ def main():
     macros = json.load(open(os.path.join(SITE, 'macros.json'), encoding='utf-8'))
     with open(os.path.join(SITE, 'bgu-logo.svg'), 'rb') as fh:
         logo = 'data:image/svg+xml;base64,' + base64.b64encode(fh.read()).decode()
+    # Page background: math motifs from the material released so far (site/background.svg)
+    with open(os.path.join(SITE, 'background.svg'), 'rb') as fh:
+        motif = 'data:image/svg+xml;base64,' + base64.b64encode(fh.read()).decode()
     tpl = open(os.path.join(SITE, 'template.html'), encoding='utf-8').read()
-    out = (tpl.replace('/*__DATA__*/', payload).replace('/*__LOGO__*/', logo)
+    out = (tpl.replace('/*__DATA__*/', payload).replace('/*__LOGO__*/', logo).replace('/*__MOTIF__*/', motif)
               .replace('/*__MACROS__*/', json.dumps(macros, ensure_ascii=False)))
     target = 'preview.html' if preview else 'index.html'
     open(os.path.join(HERE, target), 'w', encoding='utf-8').write(out)
