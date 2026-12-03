@@ -282,6 +282,12 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   @keyframes open { from { opacity: 0.4; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 }
   .remind { background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 6px; padding: 8px 12px; margin: .4em 0; }
+  .qsim { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--brand-soft); border: 1.5px solid var(--brand-bright); border-radius: 10px; padding: 10px 14px; margin: .6em 0; }
+  .qsim-text { flex: 1 1 220px; }
+  .qsim-text > b { display: block; color: var(--brand); }
+  .qsim-btn { flex: none; background: var(--brand); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 6px 16px; }
+  .qsim a.qsim-btn, .qsim a.qsim-btn:visited { color: #fff; }
+  .qsim-btn:hover { background: #9a4600; }
   .remind > b { display: block; color: var(--accent); font-size: var(--step--1); }
   .q-text a, .solution a, .hint a { color: var(--accent); font-weight: 600; }
   img.qfig { display: block; max-width: min(100%, 340px); margin: .6em auto; background: #fff; border-radius: 6px; padding: 4px; }

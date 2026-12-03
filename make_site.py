@@ -16,7 +16,7 @@ out of index.html until they are approved and moved to questions/.
 """
 import base64, html, json, os, re, subprocess, sys
 
-from make_bank import load, load_structure, suggested_dir, released, load_sheets
+from make_bank import load, load_structure, suggested_dir, released, load_sheets, order_key
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
@@ -253,6 +253,7 @@ def text_cmds(s, ctx, refs):
     s = replace_cmd(s, 'textit', lambda a: '<i>' + a + '</i>')
     s = replace_cmd(s, 'textenglish', lambda a: a)
     s = replace_cmd(s, 'qref', lambda a: refs.get(a, a))
+    s = replace_cmd(s, 'qsim', lambda u, n, t: '<div class="qsim"><div class="qsim-text"><b>לצפייה: הסימולציה „%s”</b>%s</div><a class="qsim-btn" href="%s" target="_blank" rel="noopener">▶ לפתיחה</a></div>' % (n, t, u), nargs=3)
     s = replace_cmd(s, 'qlink', lambda u, t: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t), nargs=2)
     num = lambda a: str(ctx.labels.get(a, '?'))
     s = re.sub(r'\)\s*\\ref\{([^}]*)\}\s*\(', lambda m: '(' + num(m.group(1)) + ')', s)   # old RTL-reversed form
@@ -446,7 +447,7 @@ def main():
     preview = extra is not None
     qs = [q for q in load(extra) if preview or q.get('suggested') != 'yes']
     structure = load_structure()
-    qs.sort(key=lambda q: (structure[q['subtopic']][:2], q['id']))
+    qs.sort(key=lambda q: order_key(q, structure))
     if not preview:                                   # what comes after the release line stays hidden
         qs = released(qs)
     # The exercise number in the student booklets: questions run 1, 2, ... in bank order, suggested ones left out.
