@@ -1,0 +1,57 @@
+% ==================================================================
+% id:       der-020
+% topic:    נגזרות
+% subtopic: כללי גזירה
+% order:    3
+% solution: full
+% verified: no
+% ==================================================================
+הפונקציות $f$ ו־$g$ גזירות בכל $\rr$, ונתון:
+$$.f(1)=2,\quad f'(1)=3,\quad g(1)=4,\quad g'(1)=6,\quad g(2)=5,\quad g'(2)=-1$$
+חשבו את $k'(1)$ עבור כל אחת מהפונקציות הבאות:
+\hint{השתמשו בכללים שלמדנו בכיתה.}
+\bE\bMs{2}
+\item $k(x)=f(x)\cdot g(x)$
+\begin{solbox}
+\unverified
+לפי כלל המכפלה מתקיים
+$$.k'(1)=f'(1)g(1)+f(1)g'(1)=3\cdot4+2\cdot6=24$$
+\end{solbox}
+\item $k(x)=\frac{f(x)}{g(x)}$
+\begin{solbox}
+\unverified
+לפי כלל המנה (ו־$g(1)\ne0$) מתקיים
+$$.k'(1)=\frac{f'(1)g(1)-f(1)g'(1)}{g(1)^2}=\frac{12-12}{16}=0$$
+\end{solbox}
+\item $k(x)=g(f(x))$
+\begin{solbox}
+\unverified
+לפי כלל השרשרת מתקיים
+$$.k'(1)=g'\lr{f(1)}\cdot f'(1)=g'(2)\cdot3=-3$$
+שימו לב: את הנגזרת של הפונקציה החיצונית
+$g$
+מחשבים בנקודה
+$f(1)=2$,
+ולא בנקודה
+$1$.
+\end{solbox}
+\item $k(x)=f(x^2)$
+\begin{solbox}
+\unverified
+לפי כלל השרשרת מתקיים
+$k'(x)=f'(x^2)\cdot2x$,
+ולכן
+$$.k'(1)=f'(1)\cdot2=6$$
+\end{solbox}
+\item $k(x)=f^3(x)$
+\begin{solbox}
+\unverified
+לפי כלל השרשרת (הפונקציה החיצונית היא
+$u^3$)
+מתקיים
+$k'(x)=3f^2(x)\cdot f'(x)$,
+ולכן
+$$.k'(1)=3\cdot2^2\cdot3=36$$
+\end{solbox}
+\eMs
+\eE

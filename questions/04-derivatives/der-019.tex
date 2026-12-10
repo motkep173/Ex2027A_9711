@@ -1,0 +1,83 @@
+% ==================================================================
+% id:       der-019
+% topic:    נגזרות
+% subtopic: כללי גזירה
+% order:    6
+% solution: full
+% verified: no
+% ==================================================================
+\textbf{זהו כל אחד מהגבולות הבאים כנגזרת של פונקציה מתאימה בנקודה מתאימה, וחשבו אותו בעזרת כללי הגזירה.}
+\bE\bMs{2}
+\item $\ds\lim_{x\to2}\frac{x^{10}-1024}{x-2}$
+\hint{$1024=2^{10}$. איזו פונקציה $f$ ואיזו נקודה $x_0$ נותנות $\frac{f(x)-f(x_0)}{x-x_0}$?}
+\begin{solbox}
+נסמן
+$f(x)=x^{10}$.
+אז
+$f(2)=1024$,
+והגבול הוא בדיוק
+$f'(2)$
+לפי הגדרת הנגזרת (בצורה
+$\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$).
+מכיוון ש־$f'(x)=10x^9$,
+$$.\lim_{x\to2}\frac{x^{10}-1024}{x-2}=f'(2)=10\cdot2^9=5120$$
+\end{solbox}
+\item $\ds\lim_{h\to0}\frac{\ln(e+h)-1}{h}$
+\begin{solbox}
+נסמן
+$f(x)=\ln(x)$.
+אז
+$f(e)=1$,
+והגבול הוא
+$f'(e)$
+לפי הגדרת הנגזרת. לכן
+$$.\lim_{h\to0}\frac{\ln(e+h)-1}{h}=\frac1e$$
+\end{solbox}
+\item $\ds\lim_{x\to1}\frac{\arctan(x)-\frac\pi4}{x-1}$
+\begin{solbox}
+נסמן
+$f(x)=\arctan(x)$.
+אז
+$f(1)=\frac\pi4$,
+והגבול הוא
+$f'(1)$:
+$$.\lim_{x\to1}\frac{\arctan(x)-\frac\pi4}{x-1}=\frac{1}{1+1^2}=\frac12$$
+\end{solbox}
+\item $\ds\lim_{x\to\pi}\frac{e^{\sin(x)}-1}{x-\pi}$
+\begin{solbox}
+נסמן
+$f(x)=e^{\sin(x)}$.
+אז
+$f(\pi)=e^0=1$,
+והגבול הוא
+$f'(\pi)$.
+לפי כלל השרשרת
+$f'(x)=\cos(x)\,e^{\sin(x)}$,
+ולכן
+$$.\lim_{x\to\pi}\frac{e^{\sin(x)}-1}{x-\pi}=\cos(\pi)\,e^{0}=-1$$
+\end{solbox}
+\item $\ds\lim_{h\to0}\frac{\cos\lr{\frac\pi3+h}-\frac12}{h}$
+\begin{solbox}
+נסמן
+$f(x)=\cos(x)$.
+אז
+$f\lr{\frac\pi3}=\frac12$,
+והגבול הוא
+$f'\lr{\frac\pi3}$:
+$$.\lim_{h\to0}\frac{\cos\lr{\frac\pi3+h}-\frac12}{h}=-\sin\lr{\frac\pi3}=-\frac{\sqrt3}{2}$$
+\end{solbox}
+\item $\ds\lim_{x\to\frac\pi4}\frac{\tan(x)-1}{x-\frac\pi4}$
+\begin{solbox}
+\unverified
+נסמן
+$f(x)=\tan(x)$.
+אז
+$f\lr{\frac\pi4}=1$,
+והגבול הוא
+$f'\lr{\frac\pi4}$.
+מכיוון ש־$f'(x)=\frac{1}{\cos^2(x)}$
+ו־$\cos\lr{\frac\pi4}=\frac{1}{\sqrt2}$,
+$$.\lim_{x\to\frac\pi4}\frac{\tan(x)-1}{x-\frac\pi4}=\frac{1}{\lr{\frac{1}{\sqrt2}}^2}=2$$
+\end{solbox}
+\eMs
+\eE
