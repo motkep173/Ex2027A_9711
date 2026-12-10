@@ -400,6 +400,7 @@ def build_cards(qs, structure, refs):
                             split = (before, [(t, common + [s]) for (t, _), s in zip(per_item, sol_items)], after)
         if split:
             intro, per_item, outro = split
+            intro, intro_hint = pull_hint(intro, ctx, refs)   # a hint before the list is for every item (der-002)
             intro_html = convert(intro + '\n' + outro, ctx, refs) if (intro + outro).strip() else ''
             for k, (text, sols) in enumerate(per_item):
                 text, hint = pull_hint(text, ctx, refs)
@@ -407,6 +408,7 @@ def build_cards(qs, structure, refs):
                 txt = (f'<div class="intro">{intro_html}</div>' if intro_html else '') + \
                       f'<div class="part"><span class="part-letter">{LETTERS[k]}.</span><div>{part}</div></div>'
                 steps = steps_of(sols)
+                hint = hint or intro_hint
                 if hint:
                     base_k = dict(base, hint=hint)
                 else:
