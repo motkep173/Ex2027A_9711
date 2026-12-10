@@ -380,8 +380,6 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   </button>
 
   <footer>
-    <div>״פתרון רשמי״ נלקח מקובצי הפתרון של צוות הקורס. ״פתרון שלא נבדק על ידי צוות הקורס״ נכתב בנפרד ועשוי להכיל טעויות.</div>
-    <div id="footer-stats"></div>
     <div>אוניברסיטת בן־גוריון בנגב · היחידה להוראת קורסי יסוד · קורס 214.1.9711</div>
   </footer>
 </div>
@@ -498,8 +496,6 @@ function solvedBtn(q, c, meta) {
 }
 
 // Header stats
-const nOfficial = QUESTIONS.filter(q => q.solution && q.solution.official).length;
-const nSolved = QUESTIONS.filter(q => q.solution).length;
 const nHints = QUESTIONS.filter(q => q.hint).length;
 const BOOK_QIDS = new Set(QUESTIONS.filter(q => q.book && !q.suggested).map(q => q.qid));
 function showStats() {
@@ -511,8 +507,6 @@ function showStats() {
     (nSub ? `<span>פתרתם <strong>${nSub}</strong></span>` : "");
 }
 showStats();
-document.getElementById("footer-stats").textContent =
-  `לכל ${nSolved} מתוך ${QUESTIONS.length} הסעיפים יש פתרון. ${nOfficial} מהפתרונות רשמיים.`;
 
 topicSel.append(option("", "כל הנושאים"), ...TOPICS.map(t => option(t.name, t.name)));
 if (DATA.sheets && DATA.sheets.length) {
