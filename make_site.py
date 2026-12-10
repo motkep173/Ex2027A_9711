@@ -16,7 +16,7 @@ out of index.html until they are approved and moved to questions/.
 """
 import base64, html, json, os, re, subprocess, sys
 
-from make_bank import load, load_structure, suggested_dir, released, load_sheets, order_key
+from make_bank import load, load_structure, suggested_dir, released, load_sheets, order_key, load_dividers
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
@@ -487,6 +487,12 @@ def main():
             for c in hit:
                 c.setdefault('sheet', []).append([sheet, ''])
     sheet_numbers = sorted({n for marks in sheets.values() for n, _ in marks})
+
+    # Divider lines (structure.txt, '=== <id> <text>'): the last card of that question carries the text.
+    for qid, text in load_dividers().items():
+        mine = [c for c in cards if c['qid'] == qid]
+        if mine:
+            mine[-1]['divider'] = text
 
     payload = json.dumps({'taxonomy': {'topics': topics}, 'sheets': sheet_numbers, 'questions': cards},
                          ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
