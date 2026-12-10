@@ -81,6 +81,9 @@
 \def\bk@lines{lines}
 \def\bk@boxes{boxes}
 \newcounter{bkq}
+% \bkdivider{טקסט}: פס הפרדה בין תרגילים (structure.txt, שורת ===), למשל סוף החומר לבוחן.
+\newcommand{\bkdivider}[1]{\par\vspace{4pt}\noindent{\color{bkorange}\leaders\hrule height 1.2pt\hfill}%
+  \enskip{\color{bkorange}\bfseries #1}\enskip{\color{bkorange}\leaders\hrule height 1.2pt\hfill}\par\vspace{10pt}}
 \newcommand{\bknum}[1]{\textcolor{bkorange}{\bfseries #1.}}
 % \bksheet{דף הגשה 2: סעיפים (א), (ג)} לפני \bookq: התרגיל הבא היה בדף הגשה, והסימון מודפס מעליו.
 % make_bank.py כותב את השורה הזו לפי sheets.txt, רק בחוברת התרגילים.

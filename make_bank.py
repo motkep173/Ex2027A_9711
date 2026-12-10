@@ -117,6 +117,19 @@ def chapter_body(qs, item, subsections=True, lists=True, first_page=True):
 
 
 RELEASE_LINE = '---'     # in structure.txt: the release line (see release_cut and released)
+DIVIDER_LINE = '==='     # in structure.txt: '=== <id> <text>' prints a divider with the text after question <id>
+
+
+def load_dividers():
+    """structure.txt -> {question id: divider text}"""
+    out = {}
+    with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith(DIVIDER_LINE):
+                qid, _, text = line[len(DIVIDER_LINE):].strip().partition(' ')
+                out[qid] = text.strip()
+    return out
 
 
 def load_structure():
@@ -125,7 +138,7 @@ def load_structure():
     with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
         for line in f:
             line = line.strip()
-            if line.startswith(RELEASE_LINE):
+            if line.startswith(RELEASE_LINE) or line.startswith(DIVIDER_LINE):
                 continue
             if line.startswith('## '):
                 chapter, ci = line[3:].strip(), ci + 1
@@ -148,7 +161,7 @@ def release_cut():
                     last = arg
                 else:
                     below = True
-            elif below and line and not line.startswith('#'):
+            elif below and line and not line.startswith('#') and not line.startswith(DIVIDER_LINE):
                 hidden.add(line)
     return hidden, last
 
@@ -253,6 +266,12 @@ def qref_defs(qs):
     return out
 
 
+def divider(q):
+    """The divider line printed after question q in the booklets (structure.txt, '=== <id> <text>')."""
+    text = load_dividers().get(q['id'])
+    return '\n\\bkdivider{%s}' % text if text else ''
+
+
 def write_booklet(qs):
     """Student booklet: questions only -- no solutions, ids, sources or subtopic headings.
     Suggested questions stay out until they are approved."""
@@ -262,7 +281,7 @@ def write_booklet(qs):
     def item(q, head):
         # an exercise of a submission sheet carries a small mark above it
         mark = '\\bksheet{%s}\n' % sheet_label(sheets[q['id']]) if q['id'] in sheets else ''
-        return mark + '\\bookq[%s]{%s}' % (head, q['path'][:-4])
+        return mark + '\\bookq[%s]{%s}' % (head, q['path'][:-4]) + divider(q)
     out = [BOOKLET_HEAD] + qref_defs(qs)
     out += chapter_body(qs, item, subsections=False, lists=False)
     out.append('\n\\end{document}\n')
@@ -340,7 +359,8 @@ def write_solutions(qs):
     out.append('\n\\newpage\n\\section*{פתרונות}\n\\addcontentsline{toc}{section}{פתרונות}')
     out.append('\\renewcommand{\\hint}[1]{}   % the hints were listed above')
     out.append('\\setcounter{section}{0}')
-    out += chapter_body(qs, lambda q, head: '\\bookq[%s]{%s}' % (head, q['path'][:-4]), subsections=False, lists=False, first_page=False)
+    out += chapter_body(qs, lambda q, head: '\\bookq[%s]{%s}' % (head, q['path'][:-4]) + divider(q),
+                        subsections=False, lists=False, first_page=False)
     out.append('\n\\end{document}\n')
     with open(os.path.join(HERE, 'solutions.tex'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out))
