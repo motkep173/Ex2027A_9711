@@ -4,7 +4,6 @@
 % subtopic: כללי גזירה
 % order:    2
 % solution: full
-% verified: no
 % ==================================================================
 \textbf{חשבו את הנגזרות של הפונקציות הבאות בתחום ההגדרה שלהן, בעזרת כללי הגזירה וטבלת הנגזרות. בכל סעיף ציינו באילו כללים השתמשתם. הסעיפים מסודרים מהפשוט למורכב.}
 \bE\bMs{2}
@@ -66,7 +65,6 @@ $x$.
 \end{solbox}
 \item $f(x)=\sqrt{1-x^2}$
 \begin{solbox}
-\unverified
 נזכיר ש־$(\sqrt{u})'=\frac{1}{2\sqrt{u}}$.
 לפי כלל השרשרת, הנגזרת היא הנגזרת של השורש, מחושבת ב־$1-x^2$, כפול הנגזרת הפנימית
 $(1-x^2)'=-2x$.
@@ -84,7 +82,6 @@ $$.f'(x)=\frac{1}{\ln(x)}\cdot\frac1x=\frac{1}{x\ln(x)}$$
 \end{solbox}
 \item $f(x)=\arctan(\sqrt{x})$
 \begin{solbox}
-\unverified
 נזכיר ש־$(\arctan(u))'=\frac{1}{1+u^2}$.
 לפי כלל השרשרת, הנגזרת היא הנגזרת של
 $\arctan$,
@@ -185,7 +182,6 @@ $$.f'(x)=\frac{1}{\sqrt{1-(2\ln^3(x))^2}}\cdot2\cdot3\ln^2(x)\cdot\frac1x=\frac{
 \item $f(x)=\lr{\sin(x)}^{\cos(x)}$, \quad $0<x<\pi$
 \hint{זו אינה פונקציית חזקה ואינה פונקציה מעריכית. כתבו $\lr{\sin(x)}^{\cos(x)}=e^{\cos(x)\ln(\sin(x))}$.}
 \begin{solbox}
-\unverified
 בתחום
 $0<x<\pi$
 מתקיים
@@ -204,7 +200,6 @@ $$.f'(x)=\lr{\sin(x)}^{\cos(x)}\lr{\frac{\cos^2(x)}{\sin(x)}-\sin(x)\ln(\sin(x))
 \item $f(x)=\lr{1+\frac1x}^x$, \quad $x>0$
 \hint{כמו בסעיף הקודם, כתבו $f(x)=e^{x\ln\lr{1+\frac1x}}$.}
 \begin{solbox}
-\unverified
 לכל
 $x>0$
 מתקיים
@@ -217,27 +212,6 @@ $$,\lr{\ln\lr{1+\frac1x}}'=\frac{1}{1+\frac1x}\cdot\lr{-\frac1{x^2}}=-\frac{1}{x
 $$.g'(x)=\ln\lr{1+\frac1x}+x\cdot\lr{-\frac{1}{x(x+1)}}=\ln\lr{1+\frac1x}-\frac{1}{x+1}$$
 לפי כלל השרשרת
 $$.f'(x)=e^{g(x)}g'(x)=\lr{1+\frac1x}^x\lr{\ln\lr{1+\frac1x}-\frac{1}{x+1}}$$
-\end{solbox}
-\item (*) $f(x)=\lr{\frac{a}{b}}^x\lr{\frac{b}{x}}^a\lr{\frac{x}{a}}^b$, \quad $a,b>0$, \ $x>0$
-\hint{השתמשו בכלל המכפלה לשלושה גורמים: $(ghk)'=g'hk+gh'k+ghk'$.}
-\begin{solbox}
-\unverified
-נסמן
-$g(x)=\lr{\frac{a}{b}}^x$,
-$h(x)=\lr{\frac{b}{x}}^a$
-ו־$k(x)=\lr{\frac{x}{a}}^b$.
-לפי כלל המכפלה (פעמיים)
-$$.f'=g'hk+gh'k+ghk'$$
-לפי
-$(c^x)'=c^x\ln(c)$
-ולפי כלל השרשרת:
-$$,g'(x)=\lr{\frac{a}{b}}^x\ln\lr{\frac ab}=g(x)\ln\lr{\frac ab}$$
-$$,h'(x)=a\lr{\frac{b}{x}}^{a-1}\cdot\lr{-\frac{b}{x^2}}=-\frac{a}{x}\,h(x)$$
-$$.k'(x)=b\lr{\frac{x}{a}}^{b-1}\cdot\frac1a=\frac{b}{x}\,k(x)$$
-נציב, ונוציא את
-$f=ghk$
-כגורם משותף:
-$$.f'(x)=\lr{\frac{a}{b}}^x\lr{\frac{b}{x}}^a\lr{\frac{x}{a}}^b\lr{\ln\lr{\frac ab}+\frac{b-a}{x}}$$
 \end{solbox}
 \eMs
 \eE
