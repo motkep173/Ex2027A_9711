@@ -50,7 +50,8 @@ $x=0$,
 $$.\lim_{x\to 0}f'(x)=f'(0)=0$$
 הפונקציה
 $f'$
-מיוצגת כסכום של שתי פונקציות. לגבי הראשונה,
+מיוצגת כהפרש של שתי פונקציות,
+$f'=h-g$. לגבי הראשונה,
 $$,h(x)=\frac{5}{3}x^{\frac{2}{3}}\sin\left(\frac{1}{x}\right)$$
 גבולה ב-
 $x=0$
@@ -83,15 +84,22 @@ $a_n=\frac{1}{2\pi n}$,
 עבורה
 $\displaystyle\lim_{n\to\infty}a_n=0$
 מתקיים
-$$,\lim_{n\to\infty}g(a_n)=\lim_{n\to\infty}2\pi n\cos(2\pi n)=\lim_{n\to\infty}2\pi n=\infty$$
-ולכן, ע"פ היינה,
-$\displaystyle\lim_{x\to 0}g(x)$
-לא קיים.
-מכך נובע כי
-$$\lim_{x\to 0}f'(a_n)=\lim_{x\to0}h(x)+\lim_{x\to0}g(x)$$
-אינו קיים
-(כי
-$\displaystyle\lim_{x\to0}h(x)=0$).
+$$.\lim_{n\to\infty}g(a_n)=\lim_{n\to\infty}2\pi n\cos(2\pi n)=\lim_{n\to\infty}2\pi n=\infty$$
+מצד שני, עבור
+$b_n=\frac{1}{\frac\pi2+2\pi n}$,
+שגם היא שואפת ל-$0$,
+מתקיים
+$g(b_n)=0$
+לכל
+$n$.
+ולכן לפי היינה ל-$g$ אין גבול ב-$0$.
+מכאן ש-$\displaystyle\lim_{x\to0}f'(x)$
+לא קיים:
+אילו ל-$f'$
+היה גבול ב-$0$,
+אז גם
+$g=h-f'$
+הייתה בעלת גבול (הפרש של פונקציות בעלות גבול), בסתירה.
 מכאן נסיק כי
 $f'$
 לא רציפה ב-
