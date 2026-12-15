@@ -142,8 +142,8 @@ $t$
 לכן
 \begin{align*}
     \lim_{x\to0}\frac{\ln(1+3x)}{1 - \sqrt{1 + \tan x}}
-    &=\ 3\cdot\frac{\ln(1+3x)}{3x}\cdot\frac{\tan x}{1-(1+\tan x)^{\frac{1}{2}}}\cdot{\frac{x}{\sin x}\cdot\cos x}\\
-    &=\ -3\cdot1\cdot(-2)\cdot1\cdot1\\
+    &=\ \lim_{x\to0}3\cdot\frac{\ln(1+3x)}{3x}\cdot\frac{\tan x}{1-(1+\tan x)^{\frac{1}{2}}}\cdot{\frac{x}{\sin x}\cdot\cos x}\\
+    &=\ 3\cdot1\cdot(-2)\cdot1\cdot1\\
     &=\ -6.
 \end{align*}
 כאשר נעזרנו בגבול המופלא
@@ -237,7 +237,7 @@ $$\lim_{t\to0}(1+t)^{1/t}=e$$
 \end{align*}
 נטפל במעריך
 \begin{align*}
-    \frac{\cos(4x)-1}{\cos x - \cos(7x)}&=\frac{\cos(4x)-1}{\color{red}(4x)^2}\cdot\frac{\color{red}(4x^2)}{\cos x{\color{red}-1+1}-\cos(7x)}\\
+    \frac{\cos(4x)-1}{\cos x - \cos(7x)}&=\frac{\cos(4x)-1}{\color{red}(4x)^2}\cdot\frac{\color{red}(4x)^2}{\cos x{\color{red}-1+1}-\cos(7x)}\\
     &=\ \frac{\cos(4x)-1}{(4x)^2}\cdot\frac{1}{\frac{1}{16}\cdot\frac{\cos x-1}{x^2}+\frac{\color{red}49}{16}\frac{1-\cos(7x)}{{\color{red}7^2}\cdot x^2}}
 \end{align*}
 מתקיים
@@ -268,7 +268,7 @@ $$,\frac{x^2-9}{x^2+x-6}=\frac{(x-3)(x+3)}{(x-2)(x+3)}=\frac{x-3}{x-2}$$
 $$.\lim_{x\to-3}\frac{x^2-9}{x^2+x-6}=\lim_{x\to-3}\frac{x-3}{x-2}=\frac{-3-3}{-3-2}=\frac{6}{5}$$
 מתקיים
 \begin{align*}
-    \lim_{x \to -3} (x^2 - 8)^{\frac{1}{x^2 + x - 6}}&=\ \lim_{x \to -3}(1+(x^2-9))^{\frac{1}{x^2-9}\cdot\frac{x-3}{x+2}}\\
+    \lim_{x \to -3} (x^2 - 8)^{\frac{1}{x^2 + x - 6}}&=\ \lim_{x \to -3}(1+(x^2-9))^{\frac{1}{x^2-9}\cdot\frac{x-3}{x-2}}\\
     &=\ e^{\frac{6}{5}}.
 \end{align*}
 \end{solbox}
@@ -311,16 +311,26 @@ $\ds{
 $y=\arcsin x$,
 מכאן
 $x=\sin y$.
-נשים לב כי כאשר
-$x\to 0$,
+הפונקציה
+$\arcsin$
+רציפה ו-$\arcsin(0)=0$,
+ולכן כאשר
+$x\to 0$
 גם
 $y\to 0$.
+כמו כן
+$y\ne0$
+עבור
+$x\ne0$,
+כי
+$\arcsin$
+חח״ע.
 מתקיים
 $$,\frac{2 \cdot \arcsin(x)}{3x}=\frac{2y}{3\sin y}$$
-מכאן
+ולכן לפי גבול של הרכבה
 \begin{align*}
     \lim_{x\to0}\frac{2 \cdot \arcsin(x)}{3x}= \lim_{y\to0}\frac{2y}{3\sin y}
-    = \frac{2}{3}.
+    =\frac23\cdot\frac{1}{\displaystyle\lim_{y\to0}\frac{\sin(y)}{y}}= \frac{2}{3}.
 \end{align*}
 הערה: בחישוב הגבול השתמשנו באריתמטיקה של גבולות: הגבול של סכום, של מכפלה ושל מנה של פונקציות מתכנסות שווה לסכום, למכפלה ולמנה של הגבולות, כל עוד הגבול של המכנה שונה מ-$0$.
 \end{solbox}
