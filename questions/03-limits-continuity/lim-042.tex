@@ -7,7 +7,17 @@
 מצאו $a$ כך ש-$\ds\lim_{x\to\infty}\lr{\sqrt{x^2+ax+1}-x}=2$.
 \ifsol
 \begin{solbox}
-\[\sqrt{x^2+ax+1}-x=\frac{ax+1}{\sqrt{x^2+ax+1}+x}=\frac{a+\frac1x}{\sqrt{1+\frac ax+\frac1{x^2}}+1}\]
+זהו ביטוי מהצורה ״$\infty-\infty$״ עם שורש, ולכן נכפול ונחלק בצמוד
+$\sqrt{x^2+ax+1}+x$.
+במונה נקבל
+$(x^2+ax+1)-x^2=ax+1$:
+\[\sqrt{x^2+ax+1}-x=\frac{ax+1}{\sqrt{x^2+ax+1}+x}\]
+כדי לחשב את הגבול נחלק את המונה ואת המכנה ב-$x$.
+מכיוון ש-$x>0$,
+מתקיים
+$\frac{\sqrt{x^2+ax+1}}{x}=\sqrt{1+\frac ax+\frac1{x^2}}$,
+ולכן
+\[\frac{ax+1}{\sqrt{x^2+ax+1}+x}=\frac{a+\frac1x}{\sqrt{1+\frac ax+\frac1{x^2}}+1}\]
 ולכן
 \[\lim_{x\to\infty}\left(\sqrt{x^2+ax+1}-x\right)=\lim_{x\to\infty}\left(\frac{a+\frac1x}{\sqrt{1+\frac ax+\frac1{x^2}}+1}\right)=\frac a2\]
 לכן $\frac a2=2$, כלומר $a=4$.

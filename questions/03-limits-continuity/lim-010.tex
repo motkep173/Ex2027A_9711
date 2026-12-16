@@ -34,8 +34,10 @@
 \begin{solbox}
 מתקיים
 \begin{align*}
-    ,\lr{\frac{2x^3 - 4x^2 + 5}{x^2 + 2x +1}-2x}= \frac{ - 8x^2 -2x+ 5}{x^2 + 2x +1}
-    = \frac{-8-\tfrac{2}{x}+\tfrac{5}{x^2}}{1+\frac{2}{x}+\frac{1}{x^2}}
+    \lr{\frac{2x^3 - 4x^2 + 5}{x^2 + 2x +1}-2x}&=\ \frac{2x^3-4x^2+5-2x(x^2+2x+1)}{x^2+2x+1}\\
+    &=\ \frac{2x^3-4x^2+5-2x^3-4x^2-2x}{x^2+2x+1}\\
+    &=\ \frac{ - 8x^2 -2x+ 5}{x^2 + 2x +1}\\
+    &=\ \frac{-8-\tfrac{2}{x}+\tfrac{5}{x^2}}{1+\frac{2}{x}+\frac{1}{x^2}}
 \end{align*}
 לכן
 \begin{align*}
@@ -137,9 +139,12 @@ $(\ast)$
 מתקיים
 \begin{align*}
     (\sqrt{x^2+1}-\sqrt{x^2-1})&=\ (\sqrt{x^2+1}-\sqrt{x^2-1})\cdot{\color{red}\frac{\sqrt{x^2+1}+\sqrt{x^2-1}}{\sqrt{x^2+1}+\sqrt{x^2-1}}}\\
+    &=\ \frac{(x^2+1)-(x^2-1)}{\sqrt{x^2+1}+\sqrt{x^2-1}}\\
     &=\ \frac{2}{\sqrt{x^2+1}+\sqrt{x^2-1}}
 \end{align*}
-לכן
+המכנה שואף ל-$\infty$
+(סכום של שתי פונקציות ששואפות ל-$\infty$),
+ולכן לפי ״$\frac{c}{\infty}=0$״
 \begin{align*}
     \lim_{x \to \infty}(\sqrt{x^2+1}-\sqrt{x^2-1})
     &=\ \lim_{x \to \infty}\frac{2}{\sqrt{x^2+1}+\sqrt{x^2-1}}\\
@@ -158,15 +163,25 @@ $(\ast)$
     (2x+3)\lr{\ln(x + 2) - \ln(x)}=(2x+3)\ln(1+\tfrac{2}{x})
     = \ln\left((1+\tfrac{2}{x})^{2x+3}\right)
     \end{align*}
-    הביטוי בתוך ה-$\ln$ דומה לגבול המופלא המוכר, ולכן נמשיך לפשט רק אותו  ה-$\ln$-
+    הביטוי בתוך ה-$\ln$ דומה לגבול המופלא, ולכן נפשט רק אותו:
     \begin{align*}
     (1+\tfrac{2}{x})^{2x+3}
     &=\ (1+\tfrac{2}{x})^{{\color{red}\frac{x}{2}}\cdot(2x+3)\cdot{\color{red}\frac{2}{x}}}\\
     &=\ (1+\tfrac{2}{x})^{{\frac{x}{2}}\cdot{(4+\tfrac{6}{x})}}
 \end{align*}
-לכן
+לפי חוקי הלוגריתמים
+$$.(2x+3)\ln(1+\tfrac2x)=(4+\tfrac6x)\ln\left[(1+\tfrac2x)^{\frac x2}\right]$$
+כאשר
+$x\to\infty$
+מתקיים
+$\frac2x\to0$,
+ולכן לפי הגבול המופלא
+$(1+\tfrac2x)^{\frac x2}\to e$,
+ומרציפות
+$\ln$
+נקבל
 \begin{align*}
-    \lim_{x\to\infty}(2x+3)\lr{\ln(x + 2) - \ln(x)}&=\ \lim_{x\to\infty}(4+\tfrac{6}{x})\ln(1+\tfrac{2}{x})^{\frac{x}{2}}\\
+    \lim_{x\to\infty}(2x+3)\lr{\ln(x + 2) - \ln(x)}&=\ \lim_{x\to\infty}(4+\tfrac{6}{x})\ln\left[(1+\tfrac{2}{x})^{\frac{x}{2}}\right]\\
     &=\ 4\cdot\ln e
     = 4.
 \end{align*}
