@@ -272,5 +272,6 @@
 % ---- סעיף מאתגר: כוכבית כתומה (במקום "(*)"). באתר: make_site.py ----
 \usetikzlibrary{shapes.geometric}
 \definecolor{challengeorange}{HTML}{E46C0A}
-\newcommand{\challenge}{\tikz[baseline=-0.62ex]\node[star,star points=5,star point ratio=2.25,
-  fill=challengeorange,draw=challengeorange!75!black,line width=0.35pt,inner sep=0pt,minimum size=10pt]{};\ }
+% בתוך \mbox ובכיוון הטקסט, כדי שלא ייווצר רווח מיותר או גלישה מהעמודה ברשימה בשני טורים.
+\newcommand{\challenge}{\leavevmode\rlap{\tikz[baseline=-0.62ex]\node[star,star points=5,star point ratio=2.25,
+  fill=challengeorange,draw=challengeorange!75!black,line width=0.35pt,inner sep=0pt,minimum size=9pt]{};}\hspace{0.9em}}

@@ -118,6 +118,26 @@ def chapter_body(qs, item, subsections=True, lists=True, first_page=True):
 
 RELEASE_LINE = '---'     # in structure.txt: the release line (see release_cut and released)
 DIVIDER_LINE = '==='     # in structure.txt: '=== <id> <text>' prints a divider with the text after question <id>
+EXTRA_LINE = '@@'        # in structure.txt, under a subtopic: '@@ <משחק|סימולציה> <url> | <name> | <sentence>'
+
+
+def load_extras():
+    """structure.txt -> {subtopic: [(kind, url, name, sentence)]}: games and simulations shown at the start of the subtopic."""
+    out, sub = {}, None
+    with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith(EXTRA_LINE):
+                head, name, text = [x.strip() for x in line[len(EXTRA_LINE):].split('|')]
+                kind, url = head.split(None, 1)
+                if sub is None:
+                    raise SystemExit(f'structure.txt: {line!r} is not under a subtopic')
+                out.setdefault(sub, []).append((kind, url.strip(), name, text))
+            elif line.startswith('## ') or not line or line.startswith('#') or line.startswith(RELEASE_LINE) or line.startswith(DIVIDER_LINE):
+                continue
+            else:
+                sub = line
+    return out
 
 
 def load_dividers():
@@ -138,7 +158,7 @@ def load_structure():
     with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
         for line in f:
             line = line.strip()
-            if line.startswith(RELEASE_LINE) or line.startswith(DIVIDER_LINE):
+            if line.startswith(RELEASE_LINE) or line.startswith(DIVIDER_LINE) or line.startswith(EXTRA_LINE):
                 continue
             if line.startswith('## '):
                 chapter, ci = line[3:].strip(), ci + 1
@@ -161,7 +181,8 @@ def release_cut():
                     last = arg
                 else:
                     below = True
-            elif below and line and not line.startswith('#') and not line.startswith(DIVIDER_LINE):
+            elif below and line and not line.startswith('#') and not line.startswith(DIVIDER_LINE) \
+                    and not line.startswith(EXTRA_LINE):
                 hidden.add(line)
     return hidden, last
 
@@ -277,10 +298,18 @@ def write_booklet(qs):
     Suggested questions stay out until they are approved."""
     qs = [q for q in qs if q.get('suggested') != 'yes']
     sheets = load_sheets(qs)
+    extras, seen = load_extras(), set()
 
     def item(q, head):
         # an exercise of a submission sheet carries a small mark above it
         mark = '\\bksheet{%s}\n' % sheet_label(sheets[q['id']]) if q['id'] in sheets else ''
+        # a game or simulation of the subtopic comes before its first exercise
+        extra = ''
+        if q['subtopic'] not in seen:
+            seen.add(q['subtopic'])
+            extra = ''.join('\\bkextra{%s}{%s}{%s}{%s}\n' % e for e in extras.get(q['subtopic'], []))
+        if extra:   # the chapter heading (if any) then goes first, on its own
+            return head + '\n' + extra + mark + '\\bookq{%s}' % q['path'][:-4] + divider(q)
         return mark + '\\bookq[%s]{%s}' % (head, q['path'][:-4]) + divider(q)
     out = [BOOKLET_HEAD] + qref_defs(qs)
     out += chapter_body(qs, item, subsections=False, lists=False)

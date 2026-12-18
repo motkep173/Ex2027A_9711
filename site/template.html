@@ -272,7 +272,18 @@ button.badge.sheet { cursor: pointer; font: inherit; font-size: var(--step--1); 
 button.badge.sheet:hover { filter: brightness(0.96); text-decoration: underline; }
 /* A part of a question has its own small "solved" toggle */
 .part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.part-head .solved-btn { padding: 1px 10px; }
+/* The part's text and its small "solved" toggle share one line */
+.part-line { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.part-line > .q-text { flex: 1 1 auto; min-width: 0; }
+.part-line > .solved-btn { flex: none; padding: 1px 10px; margin-top: 2px; }
+/* A game or a simulation at the start of a subtopic */
+.extra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--brand-soft); border: 1.5px solid var(--brand-bright); border-radius: 12px; padding: 10px 16px; }
+.extra-text { flex: 1 1 260px; }
+.extra-text > b { display: block; color: var(--brand); }
+.extra-btn { flex: none; background: var(--brand); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 7px 18px; }
+.extra a.extra-btn, .extra a.extra-btn:visited { color: #fff; }
+.extra-btn:hover { background: #9a4600; }
+.nav-sub .game { margin-inline-start: 4px; }
 .part-item.is-solved { border-inline-start: 3px solid var(--brand-bright); padding-inline-start: 10px; }
 .link-btn { border: 1px solid var(--line); border-radius: 999px; background: transparent; padding: 1px 9px; cursor: pointer; font: inherit; font-size: var(--step--1); color: var(--muted); }
 .link-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -447,6 +458,7 @@ window.MathJax = {
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const QUESTIONS = DATA.questions;
 const TOPICS = DATA.taxonomy.topics;
+const EXTRAS = DATA.extras || {};   // games and simulations at the start of a subtopic
 const PAGE = 50;
 
 const topicSel = document.getElementById("topic");
@@ -660,7 +672,8 @@ function renderNav() {
       const range = lo ? (lo === hi ? `${lo}` : `${lo}–${hi}`) : `${n}`;
       const prog = allDone ? '<span class="done" title="פתרתם את כל התרגילים">✓</span>'
         : nDone ? `<span class="done" title="תרגילים שפתרתם">${nDone}/${ids.length}</span>` : "";
-      const b = el("button", "nav-sub", `<span>${sub}${prog}</span><b title="${lo ? "מספרי התרגילים" : "סעיפים"}" dir="ltr">${range}</b>`);
+      const game = (EXTRAS[sub] || []).length ? `<span class="game" title="${EXTRAS[sub].map(e => e.kind + ": " + e.name).join(" · ")}">${EXTRAS[sub].some(e => e.kind === "משחק") ? "🎮" : "🔭"}</span>` : "";
+      const b = el("button", "nav-sub", `<span>${sub}${game}${prog}</span><b title="${lo ? "מספרי התרגילים" : "סעיפים"}" dir="ltr">${range}</b>`);
       b.type = "button";
       b.setAttribute("aria-current", String(topicSel.value === t.name && subSel.value === sub));
       b.addEventListener("click", () => { topicSel.value = t.name; fillSubs(); subSel.value = sub; render(); scrollToList(); });
@@ -690,6 +703,7 @@ function card(q) {
   c.append(el("div", "q-text", q.text));
   if (q.notes) c.append(el("div", "note", q.notes));
   answer(q, c);
+  paintCard(c);
   return c;
 }
 
@@ -800,13 +814,14 @@ function groupCard(qs) {
   qs.forEach(p => {
     const box = el("section", "part-item");
     box.dataset.id = p.id;
-    const head = el("div", "part-head");
-    head.append(...sheetBadges(p));
-    solvedBtn([p.id], c, head, true);
-    if (head.childNodes.length) box.append(head);
+    const badges = sheetBadges(p);
+    if (badges.length) { const head = el("div", "part-head"); head.append(...badges); box.append(head); }
     const t = el("div", "", p.text);
     const part = t.querySelector(".part");
-    box.append(el("div", "q-text", part ? part.outerHTML : p.text));
+    const line = el("div", "part-line");
+    line.append(el("div", "q-text", part ? part.outerHTML : p.text));
+    solvedBtn([p.id], c, line, true);
+    box.append(line);
     answer(p, box);
     c.append(box);
   });
@@ -815,7 +830,17 @@ function groupCard(qs) {
 }
 
 // Items are shown in pages; a heading is inserted whenever the chapter changes.
-function renderList(items) {
+function extraBox(e) {
+  const box = el("aside", "extra");
+  box.append(el("div", "extra-text", `<b>${e.kind === "משחק" ? "🎮" : "🔭"} ${escapeHtml(e.kind)}: ${escapeHtml(e.name)}</b>${escapeHtml(e.text)}`));
+  const a = el("a", "extra-btn", e.kind === "משחק" ? "לשחק ←" : "לפתיחה ←");
+  a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+  box.append(a);
+  return box;
+}
+function renderList(items, opts) {
+  const withExtras = !(opts && opts.noExtras);
+  let lastSub = null;
   const list = el("div", "list");
   main.replaceChildren(list);
   let shown = 0, last = null;
@@ -838,6 +863,10 @@ function renderList(items) {
       if (key !== last) {
         last = key;
         chunk.append(el("h2", "chapter-head", key));
+      }
+      if (withExtras && g[0].sub !== lastSub) {
+        lastSub = g[0].sub;
+        (EXTRAS[lastSub] || []).forEach(e => chunk.append(extraBox(e)));
       }
       chunk.append(g.length > 1 || g[0].id !== g[0].qid ? groupCard(g) : card(g[0]));
       const dv = g[g.length - 1].divider;
@@ -885,7 +914,7 @@ function render() {
     all.addEventListener("click", () => jumpTo(num));
     note.append(all);
     count.append(note);
-    renderList(items);
+    renderList(items, { noExtras: true });
     return;
   }
   const topic = topicSel.value, sub = subSel.value, sheet = Number(sheetSel.value);
