@@ -326,7 +326,7 @@ def solution_steps(tex, ctx, refs):
             h = re.sub(r'(</(ol|ul)>)\s*(<br>\s*)+', r'\1', h)
             h = re.sub(r'^(<br>\s*)+|(<br>\s*)+$', '', h)
             h = re.sub('\x00(\\d+)\x00', lambda m: chunks[int(m.group(1))], h).strip()
-            if not re.sub(r'<[^>]+>|\s', '', h):
+            if not re.sub(r'<[^>]+>|\s', '', h) and '<img' not in h:   # a step that is only a figure is kept
                 continue
             if kind.startswith('li-'):
                 h = '<ul class="step-item"><li>' + h + '</li></ul>'
