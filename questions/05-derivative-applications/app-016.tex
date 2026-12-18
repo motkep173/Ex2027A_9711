@@ -84,7 +84,7 @@ $$,\lim_{x\to0}\frac{1}{1+\cos x\cdot\sqrt{1+x^2}}=\frac{1}{2}$$
     =\ \frac{1}{3}.
 \end{align*}
 \end{solbox}
-\item $\ds{\lim_{x \to +\infty} \left( x - x^2 \ln\left(1 + \frac{1}{x}\right) \right)}$
+\item $\ds{\lim_{x \to \infty} \left( x - x^2 \ln\left(1 + \frac{1}{x}\right) \right)}$
 \hint{הציבו $t=\frac1x$ כדי לעבור לגבול ב-$0$, ואז השתמשו בפיתוח של $\ln(1+t)$.}
 \begin{solbox}
 אין פיתוחי טיילור באינסוף, אבל מכיוון שמופיע ביטוי
@@ -98,7 +98,7 @@ $0$
 נסמן \(t=\frac1x\).
 מתקיים
 \begin{align*}
-    \lim_{x \to +\infty} \left( x - x^2 \ln\left(1 + \frac{1}{x}\right) \right)&=\ \lim_{t\to0^+}\left(\frac{1}{t}+\frac{1}{t^2}\ln(1+t)\right)\\
+    \lim_{x \to \infty} \left( x - x^2 \ln\left(1 + \frac{1}{x}\right) \right)&=\ \lim_{t\to0^+}\left(\frac{1}{t}+\frac{1}{t^2}\ln(1+t)\right)\\
     &=\ \lim_{t \to 0^+}\frac{t-\ln(1+t)}{t^2}\\
     &=\ \lim_{t \to 0^+}\frac{t-(t-\frac{t^2}{2}+o(t^2))}{t^2}\\
     &=\ \lim_{t \to 0^+}\frac{\frac{t^2}{2}+o(t^2)}{t^2}\\
