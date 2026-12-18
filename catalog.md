@@ -1,6 +1,6 @@
 # קטלוג מאגר השאלות
 
-נוצר אוטומטית ע"י `make_bank.py`. סה"כ **111** שאלות.
+נוצר אוטומטית ע"י `make_bank.py`. סה"כ **137** שאלות.
 
 
 ## מספרים ממשיים (7)
@@ -138,3 +138,34 @@
 | [der-008](questions/04-derivatives/der-008.tex) | גזירות ונגזרות חד־צדדיות | מלא | עבור אילו ערכים של הפרמטרים $a,b$ הפונקציה $ f(x)=\case{cc}{\frac{3x^3… |
 | [der-009](questions/04-derivatives/der-009.tex) | גזירות ונגזרות חד־צדדיות | מלא | נתבונן בפונקציה $ f(x)=\case{cc}{x^3+2x^2-5x+2 & x<1 \\ x^4-2x^3+4x & … |
 | [der-011](questions/04-derivatives/der-011.tex) | גזירות ונגזרות חד־צדדיות | מלא | מצאו $a,b$ כך שהפונקציה הבאה גזירה ב־$x=0$: $$f(x)=\case{cl}{\ln(1+2x)… |
+
+## שימושי הנגזרת (26)
+
+| מזהה | תת־נושא | פתרון | התחלת השאלה |
+|---|---|---|---|
+| [app-004](questions/05-derivative-applications/app-004.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | {מצאו את תחומי העליה והירידה ואת נקודות הקיצון המקומי של הפונקציות הבא… |
+| [app-035](questions/05-derivative-applications/app-035.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | תהי $f$ גזירה בכל $\rr$, ונתון ש- \[f'(x)=(x+2)(x-1)^{2}(x-3)^{3}\qqua… |
+| [app-006](questions/05-derivative-applications/app-006.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | עבור הפונקציה $ {f(x) =\case{cc}{1 + 4x - x^2, & x \leq 3 \\ \frac{x +… |
+| [app-042](questions/05-derivative-applications/app-042.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | הוכיחו שלכל $x\in[-2,2]$ מתקיים \[-6\le (x^{2}-3)e^{x}\le 9.\] |
+| [app-007](questions/05-derivative-applications/app-007.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | מבין כל המלבנים שהיקפם \(17\), מצאו את מידות המלבן ששטחו המקסימלי. |
+| [app-008](questions/05-derivative-applications/app-008.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | \challenge{}קופסת קרטון שבסיסה ריבוע וללא מכסה בעלת נפח של $ 500$ סמ"ק… |
+| [app-009](questions/05-derivative-applications/app-009.tex) | מונוטוניות, קיצון ובעיות קיצון | מלא | \challenge{}מצאו את המרחק הקצר ביותר בין הנקודה \(A(3,0)\) לבין נקודות… |
+| [app-001](questions/05-derivative-applications/app-001.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | תהא $f(x)$ פונקציה רציפה בקטע \([a, b]\), גזירה בקטע \((a, b)\) ומקיימ… |
+| [app-011](questions/05-derivative-applications/app-011.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | {איזה מההיגדים הבאים בהכרח נכון? מצאו דוגמה נגדית לכל היגד שגוי.} אם $… |
+| [app-038](questions/05-derivative-applications/app-038.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | הוכיחו שלכל $a,b\in\rr$, לפולינום $p(x)=x^4+ax+b$ יש לכל היותר שני שור… |
+| [app-002](questions/05-derivative-applications/app-002.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | תהא $f(x)$ פונקציה גזירה בקטע \([-1,1]\), כך שגם הנגזרת $f'(x)$ גזירה … |
+| [app-044](questions/05-derivative-applications/app-044.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | הוכיחו או הפריכו: אם $f$ גזירה וחסומה בקטע $(0,1)$, אז $f'$ חסומה ב-$(… |
+| [app-039](questions/05-derivative-applications/app-039.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | הוכיחו ש-$\ds10+\frac{1}{363}<\sqrt[3]{1001}<10+\frac{1}{300}$. |
+| [app-046](questions/05-derivative-applications/app-046.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | \challenge{}תהי $f$ גזירה בקרן $(0,\infty)$. נניח ש-$\lim\limits_{x\to… |
+| [app-041](questions/05-derivative-applications/app-041.tex) | משפטי ערך ממוצע (רול, לגרנז׳) | מלא | נתונה הסדרה \[S_n=1+\frac12+\frac13+\dots+\frac1n=\sum_{k=1}^{n}\frac1… |
+| [app-003](questions/05-derivative-applications/app-003.tex) | הוכחת אי־שוויונות | מלא | {הוכיחו את אי-השוויונות הבאים:} $ {\frac{x}{1 + x^2} < \arctan x < x}$… |
+| [app-005](questions/05-derivative-applications/app-005.tex) | הוכחת אי־שוויונות | מלא | הוכיחו כי לכל \(x \geq 1\) מתקיים $ {x \ln x \leq \frac{1}{2}(x^2 - 1)… |
+| [app-047](questions/05-derivative-applications/app-047.tex) | הוכחת אי־שוויונות | מלא | נתונה הפונקציה $g(x)=\frac{x}{e}-\ln(x)$ בקרן $(0,\infty)$. מצאו את תח… |
+| [app-012](questions/05-derivative-applications/app-012.tex) | פתרונות של משוואה | מלא | {הוכיחו כי לכל אחת מהמשוואות הבאות יש פתרון ממשי יחיד:} \bMs{2} $ { 2x… |
+| [app-043](questions/05-derivative-applications/app-043.tex) | פתרונות של משוואה | מלא | מצאו את כל הפתרונות של המשוואה $3^{x}+4^{x}=5^{x}$: הכריעו כמה פתרונות… |
+| [app-013](questions/05-derivative-applications/app-013.tex) | פתרונות של משוואה | מלא | האם למשוואה $\sin x = 2x$ קיים פתרון בתחום \((0, \infty)\)? |
+| [app-037](questions/05-derivative-applications/app-037.tex) | פתרונות של משוואה | מלא | {מצאו את מספר הפתרונות המדויק. הוכיחו גם את הקיום וגם שאין פתרונות נוס… |
+| [app-025](questions/05-derivative-applications/app-025.tex) | פתרונות של משוואה | מלא | לאילו ערכים של $a$ יש למשוואה $x^3-3x=a$ שלושה פתרונות שונים? |
+| [app-010](questions/05-derivative-applications/app-010.tex) | כלל לופיטל | מלא | חשבו את הגבולות הבאים: \bMs{2} $ {\lim_{x \to 0} \frac{x-\sin(x)}{x^3}… |
+| [app-048](questions/05-derivative-applications/app-048.tex) | כלל לופיטל | מלא | בשאלה הזו נחשב את הגבול של הסדרה $\sqrt[n]{n}$ בעזרת כלל לופיטל. חשבו … |
+| [app-040](questions/05-derivative-applications/app-040.tex) | כלל לופיטל | מלא | חשבו את הגבול $ \lim_{x\to\infty}\frac{2x-\sin(x)}{3x+\cos(x)}$, והסבי… |
