@@ -4,7 +4,6 @@
 % subtopic: כלל לופיטל
 % order:    1
 % solution: full
-% verified: no
 % ==================================================================
 חשבו את הגבולות הבאים:
 \begin{solbox}
@@ -14,7 +13,6 @@
 \item $\ds{\lim_{x \to 0} \frac{x-\sin(x)}{x^3}}$
 \hint{זהו גבול מהצורה ״$\frac00$״. אחרי הפעלה אחת של כלל לופיטל אפשר להשתמש בגבול מוכר.}
 \begin{solbox}
-\unverified
 נסמן $f(x)=x-\sin(x)$ ו-$g(x)=x^3$. שתיהן גזירות בכל $\rr$, $g'(x)=3x^2\ne0$ בסביבה נקובה של $0$, ו-
 $$\lim_{x\to0}\frac{f(x)}{g(x)}=\left[\frac{0}{0}\right] .$$
 ננסה את כלל לופיטל:
@@ -22,7 +20,7 @@ $$\lim_{x\to0}\frac{f'(x)}{g'(x)}=\lim_{x\to0}\frac{1-\cos(x)}{3x^2}=\frac13\cdo
 לפי הגבול המופלא $\lim\limits_{x\to0}\frac{1-\cos(x)}{x^2}=\frac12$ (אפשר גם להפעיל שוב את כלל לופיטל). הגבול של מנת הנגזרות קיים, ולכן לפי כלל לופיטל
 $$\lim_{x\to0}\frac{x-\sin(x)}{x^3}=\frac16 .$$
 \end{solbox}
-\item $\ds{\lim_{x \to +\infty} \frac{\ln x}{x^\eps} \quad (\eps > 0)}$
+\item $\ds{\lim_{x \to \infty} \frac{\ln x}{x^\eps} \quad (\eps > 0)}$
 \begin{solbox}
 נסמן
 $f(x)=\ln x$,
@@ -34,20 +32,20 @@ $g'(x)=\varepsilon x^{\varepsilon-1}\neq 0$
 לכל
 $x>0$,
 בנוסף
-$$,\lim_{x \to +\infty} \frac{\ln x}{x^\varepsilon}=\left[\frac{\infty}{\infty}\right]$$
+$$,\lim_{x \to \infty} \frac{\ln x}{x^\varepsilon}=\left[\frac{\infty}{\infty}\right]$$
 לכן ננסה להשתמש בכלל לופיטל,
 כלומר נחשב את הגבול
-$\displaystyle\lim_{x \to +\infty} \frac{f'(x)}{g'(x)}$
+$\displaystyle\lim_{x \to \infty} \frac{f'(x)}{g'(x)}$
 \begin{align*}
-    \displaystyle\lim_{x \to +\infty} \frac{f'(x)}{g'(x)}=\ \lim_{x \to +\infty} \frac{(\ln x)'}{(x^\varepsilon)'}
-    =\ \lim_{x \to +\infty}\frac{\frac{1}{x}}{\varepsilon \cdot x^{\varepsilon - 1}}
-=\ \frac{1}{\varepsilon} \lim_{x \to +\infty} \frac{1}{x^\varepsilon}
+    \displaystyle\lim_{x \to \infty} \frac{f'(x)}{g'(x)}=\ \lim_{x \to \infty} \frac{(\ln x)'}{(x^\varepsilon)'}
+    =\ \lim_{x \to \infty}\frac{\frac{1}{x}}{\varepsilon \cdot x^{\varepsilon - 1}}
+=\ \frac{1}{\varepsilon} \lim_{x \to \infty} \frac{1}{x^\varepsilon}
 =\ 0.
 \end{align*}
 מכיוון שקיים הגבול
-$\displaystyle\lim_{x \to +\infty} \frac{f'(x)}{g'(x)}$,
+$\displaystyle\lim_{x \to \infty} \frac{f'(x)}{g'(x)}$,
 נסיק מכלל לופיטל כי קיים גם הגבול המקורי ו-
-$$.\displaystyle\lim_{x \to +\infty} \frac{f(x)}{g(x)}=0$$
+$$.\displaystyle\lim_{x \to \infty} \frac{f(x)}{g(x)}=0$$
 \end{solbox}
 \item $\ds{\lim_{x \to 0} \lr{\cot x - \frac{1}{x}}}$
 \hint{כתבו את $\cot x$ כמנה ואחדו את שני השברים למכנה משותף.}
@@ -97,7 +95,6 @@ $0$.
 \item $\ds\lim_{x\to1^-}\ln(x)\cdot\ln(1-x)$
 \hint{זו צורה ״$0\cdot\infty$״. כתבו אותה כמנה $\frac{\ln(1-x)}{1/\ln(x)}$. אחרי הפעלה אחת מתקבלת צורה ״$\frac00$״.}
 \begin{solbox}
-\unverified
 הביטוי מוגדר עבור $0<x<1$. כאשר $x\to1^-$: $\ln(x)\to0$ ו-$\ln(1-x)\to-\infty$, צורה ״$0\cdot\infty$״. נכתוב אותו כמנה:
 $$\ln(x)\cdot\ln(1-x)=\frac{\ln(1-x)}{\frac{1}{\ln(x)}} .$$
 כאשר $x\to1^-$ מתקיים $\ln(x)\to0^-$, ולכן $\frac{1}{\ln(x)}\to-\infty$: צורה ״$\frac{\infty}{\infty}$״. המונה והמכנה גזירים ב-$(0,1)$, ונגזרת המכנה $\left(\frac{1}{\ln(x)}\right)'=-\frac{1}{x\ln^2(x)}\ne0$ שם. מנת הנגזרות:
@@ -106,18 +103,6 @@ $$\frac{-\frac{1}{1-x}}{-\frac{1}{x\ln^2(x)}}=\frac{x\ln^2(x)}{1-x} .$$
 $$\lim_{x\to1^-}\frac{\ln^2(x)+x\cdot\frac{2\ln(x)}{x}}{-1}=\lim_{x\to1^-}\bigl(-\ln^2(x)-2\ln(x)\bigr)=0 .$$
 הגבול האחרון קיים, ולכן לפי כלל לופיטל (פעמיים, מהסוף להתחלה)
 $$\lim_{x\to1^-}\frac{x\ln^2(x)}{1-x}=0,\qquad\lim_{x\to1^-}\ln(x)\cdot\ln(1-x)=0 .$$
-\end{solbox}
-\item $\ds{\lim_{x \to \infty} x^{\frac1x}}$
-\hint{זו צורה ״$\infty^0$״. כתבו $x^{\frac1x}=e^{\frac{\ln(x)}{x}}$, וחשבו את הגבול של המעריך.}
-\begin{solbox}
-\unverified
-לכל $x>0$ מתקיים
-$$x^{\frac1x}=e^{\ln\left(x^{\frac1x}\right)}=e^{\frac{\ln(x)}{x}} .$$
-המעריך הוא צורה ״$\frac\infty\infty$״. המונה והמכנה גזירים בקרן $(0,\infty)$, ונגזרת המכנה היא $1\ne0$. מנת הנגזרות:
-$$\lim_{x\to\infty}\frac{\frac1x}{1}=0 ,$$
-ולכן לפי כלל לופיטל $\lim\limits_{x\to\infty}\frac{\ln(x)}{x}=0$. מרציפות $e^t$ ב-$0$,
-$$\lim_{x\to\infty}x^{\frac1x}=e^0=1 .$$
-(לפי היינה, עם $x_n=n$, מקבלים שוב את הגבול המוכר $\sqrt[n]{n}\to1$.)
 \end{solbox}
 \item $\ds{\lim_{x \to 0^+} \left( \ln \frac{1}{x} \right)^x}$
 \hint{כתבו את הביטוי כ-$e^{x\ln\left(\ln\frac1x\right)}$, והציגו את המעריך (מהצורה $0\cdot\infty$) כמנה כדי להשתמש בכלל לופיטל.}
@@ -159,81 +144,66 @@ $0$.
 מכאן
 $$\lim_{x \to 0^+} \left( \ln \frac{1}{x} \right)^x=e^0=1$$
 \end{solbox}
-\item $\ds{\lim_{x \to 1} \left( 2 - x \right)^{\tan\frac{\pi x}{2}}}$
-\hint{זהו גבול מהצורה $1^\infty$: כתבו את הביטוי כ-$e$ בחזקת מכפלה, והציגו את המכפלה כמנה שמתאימה לכלל לופיטל.}
+\item $\ds{\lim_{x \to 1} \left( 2 - x \right)^{\tan\left(\frac{\pi x}{2}\right)}}$
+\hint{זהו גבול מהצורה ״$1^\infty$״: כתבו את הביטוי כ-$e$ בחזקת מכפלה, והציגו את המכפלה כמנה שמתאימה לכלל לופיטל.}
 \begin{solbox}
 בדומה לתרגילים אחרים, ננסה להיפטר מהחזקה:
-$$.\left( 2 - x \right)^{\tan\frac{\pi x}{2}}=e^{\ln\left( 2 - x \right)^{\tan\frac{\pi x}{2}}}=e^{\tan\frac{\pi x}{2}\ln\left( 2 - x \right)}=e^{\frac{\sin\frac{\pi x}{2}}{\cos\frac{\pi x}{2}}\ln\left( 2 - x \right)}$$
-אם נדע להתמודד עם הגבול ב-
-$x=1$
-של
-$\frac{1}{\cos\frac{\pi x}{2}}\ln\left( 2 - x \right)$,
-נדע גם להתמודד עם הגבול
-$\frac{\sin\frac{\pi x}{2}}{\cos\frac{\pi x}{2}}\ln\left( 2 - x \right)$
-ב-
-$x=1$,
-הרי ש-
-$$.\lim_{x\to1}\sin\frac{\pi x}{2}=1$$
-נסמן
-$$.f(x)=\ln\left( 2 - x \right),\ g(x)=\cos\frac{\pi x}{2}$$
+$$.\left( 2 - x \right)^{\tan\left(\frac{\pi x}{2}\right)}=e^{\ln\left(\left( 2 - x \right)^{\tan\left(\frac{\pi x}{2}\right)}\right)}=e^{\tan\left(\frac{\pi x}{2}\right)\ln( 2 - x )}=e^{\frac{\sin\left(\frac{\pi x}{2}\right)}{\cos\left(\frac{\pi x}{2}\right)}\ln( 2 - x )}$$
 מתקיים
+$\lim\limits_{x\to1}\sin\left(\frac{\pi x}{2}\right)=\sin\left(\frac\pi2\right)=1$,
+ולכן מספיק לחשב את הגבול ב-$x=1$ של
+$\frac{\ln( 2 - x )}{\cos\left(\frac{\pi x}{2}\right)}$.
+נסמן
+$$.f(x)=\ln( 2 - x ),\qquad g(x)=\cos\left(\frac{\pi x}{2}\right)$$
 $f,g$
 גזירות בסביבה נקובה של
 $x=1$,
-$g'(x)\neq0$
-בסביבה זו ו-
-$$,\lim_{x\to0}\frac{f(x)}{g(x)}=\left[\frac{0}{0}\right]$$
-לכן ננסה להשתמש בכלל לופיטל ונחשב את הגבול
-$$.\lim_{x\to1}\frac{f'(x)}{g'(x)}$$
-מתקיים
-\begin{align*}
-\lim_{x \to 1}\frac{f'(x)}{g'(x)}
-&=\ \lim_{x\to 1}\frac{-\frac{1}{2-x}}{-\frac{\pi}{2}\sin\left(\frac{\pi x}{2}\right)}\\[4pt]
-&=\ \frac{2}{\pi}.
-\end{align*}
-מכאן נסיק כי
-$$.\lim_{x\to 1}(2-x)^{\tan\left(\frac{\pi x}{2}\right)}
-=e^\frac{2}{\pi}$$
+$g'(x)=-\frac\pi2\sin\left(\frac{\pi x}{2}\right)\neq0$
+בסביבה זו, ו-
+$$,\lim_{x\to1}\frac{f(x)}{g(x)}=\left[\frac{0}{0}\right]$$
+לכן ננסה להשתמש בכלל לופיטל:
+$$.\lim_{x \to 1}\frac{f'(x)}{g'(x)}=\lim_{x\to 1}\frac{-\frac{1}{2-x}}{-\frac{\pi}{2}\sin\left(\frac{\pi x}{2}\right)}=\frac{2}{\pi}$$
+הגבול של מנת הנגזרות קיים, ולכן לפי כלל לופיטל גם $\lim\limits_{x\to1}\frac{f(x)}{g(x)}=\frac2\pi$, ומרציפות $e^t$:
+$$.\lim_{x\to 1}(2-x)^{\tan\left(\frac{\pi x}{2}\right)}=e^\frac{2}{\pi}$$
+
+\textbf{דרך נוספת, בגבולות מופלאים (התחלה).} נציב $t=1-x$, כך ש-$t\to0$ ו-$2-x=1+t$. מתקיים $\tan\left(\frac\pi2-\frac{\pi t}{2}\right)=\frac{\cos\left(\frac{\pi t}{2}\right)}{\sin\left(\frac{\pi t}{2}\right)}$, ולכן
+$$(2-x)^{\tan\left(\frac{\pi x}{2}\right)}=\left((1+t)^{\frac1t}\right)^{t\cdot\frac{\cos\left(\frac{\pi t}{2}\right)}{\sin\left(\frac{\pi t}{2}\right)}} .$$
+הבסיס שואף ל-$e$ (גבול מופלא), והמעריך הוא $\frac2\pi\cdot\frac{\frac{\pi t}{2}}{\sin\left(\frac{\pi t}{2}\right)}\cdot\cos\left(\frac{\pi t}{2}\right)\to\frac2\pi$. נסו להשלים את הנימוק.
 \end{solbox}
-\item $\ds{\lim_{x \to 0} \frac{\arcsin 2x - 2\arcsin x}{x^3}}$
+
+\item $\ds{\lim_{x \to 0} \frac{\arcsin(2x) - 2\arcsin(x)}{x^3}}$
 \hint{הפעילו את כלל לופיטל, ולאחר מכן הוציאו מהגבול גורמים ששואפים לגבול סופי ושונה מאפס לפני שממשיכים.}
 \begin{solbox}
+נזכיר את הנגזרת של $\arcsin$:
+$$,\left(\arcsin(t)\right)'=\frac{1}{\sqrt{1-t^2}},\qquad -1<t<1$$
+ולכן, לפי כלל השרשרת, $\left(\arcsin(2x)\right)'=\frac{2}{\sqrt{1-4x^2}}$.
+
 נסמן
-$.f(x)=\arcsin(2x)-2\arcsin x,\ g(x)=x^3$
+$f(x)=\arcsin(2x)-2\arcsin(x)$ ו-$g(x)=x^3$.
 שתי הפונקציות גזירות בסביבה נקובה של
 $x=0$,
 $g'(x)\neq0$
-בסביבה זו ו-
-$\displaystyle\lim_{x\to0}\frac{f(x)}{g(x)}=\left[\frac{0}{0}\right]$.
+בסביבה זו, ו-
+$\lim\limits_{x\to0}\frac{f(x)}{g(x)}=\left[\frac{0}{0}\right]$.
 ננסה להשתמש בכלל לופיטל ונחשב את
-$\displaystyle\lim_{x\to0}\frac{f'(x)}{g'(x)}$.
+$\lim\limits_{x\to0}\frac{f'(x)}{g'(x)}$:
+$$\lim_{x \to 0} \frac{f'(x)}{g'(x)}=\lim_{x \to 0} \frac{\frac{2}{\sqrt{1 - 4x^2}} - \frac{2}{\sqrt{1 - x^2}}}{3x^2}
+=\frac{2}{3} \lim_{x \to 0} \frac{\sqrt{1 - x^2} - \sqrt{1 - 4x^2}}{x^2 \cdot \sqrt{1 - 4x^2} \cdot \sqrt{1 - x^2}} .$$
 מתקיים
-\begin{align*}
-    \lim_{x \to 0} \frac{f'(x)}{g'(x)}&=\ \lim_{x \to 0} \frac{\frac{2}{\sqrt{1 - 4x^2}} - \frac{2}{\sqrt{1 - x^2}}}{3x^2}
-=\ \frac{2}{3} \lim_{x \to 0} \frac{\sqrt{1 - x^2} - \sqrt{1 - 4x^2}}{x^2 \cdot \sqrt{1 - 4x^2} \cdot \sqrt{1 - x^2}}.
-\end{align*}
-נשים לב כי אם נוכל להתמודד עם הגבול
-$\displaystyle\lim_{x\to0}\frac{\sqrt{1 - x^2} - \sqrt{1 - 4x^2}}{x^2}$,
-נתמודד גם עם הגבול האחרון, הרי
-$\displaystyle\lim_{x\to0}\sqrt{1 - 4x^2} \cdot \sqrt{1 - x^2}=1$.
+$\lim\limits_{x\to0}\sqrt{1 - 4x^2} \cdot \sqrt{1 - x^2}=1$,
+ולכן מספיק לחשב את
+$\lim\limits_{x\to0}\frac{\sqrt{1 - x^2} - \sqrt{1 - 4x^2}}{x^2}$.
 נסמן
-$$.h(x)=\sqrt{1 - x^2} - \sqrt{1 - 4x^2},\ k(x)=x^2$$
+$$.h(x)=\sqrt{1 - x^2} - \sqrt{1 - 4x^2},\qquad k(x)=x^2$$
 שוב, אנו נמצאים בתנאים של כלל לופיטל
 (נמקו).
 מתקיים
-\begin{align*}
-    \lim_{x\to0}\frac{h'(x)}{k'(x)}&=\ \lim_{x\to 0}\frac{-\frac{x}{\sqrt{1-x^2}}+\frac{4x}{\sqrt{1-4x^2}}}{2x}\\
-    &=\ \lim_{x\to 0}\frac{-\frac{1}{\sqrt{1-x^2}}+\frac{4}{\sqrt{1-4x^2}}}{2}
-    =\ \frac{-1+4}{2}
-    =\ \frac{3}{2}.
-\end{align*}
-מכלל לופיטל, נסיק כי קיים הגבול
-$\displaystyle\lim_{x\to0}\frac{h(x)}{k(x)}$
-וערכו הוא
-$\frac{3}{2}$.
-מכאן הגבול המקורי הוא
-$1$.
+$$\lim_{x\to0}\frac{h'(x)}{k'(x)}=\lim_{x\to 0}\frac{-\frac{x}{\sqrt{1-x^2}}+\frac{4x}{\sqrt{1-4x^2}}}{2x}
+=\lim_{x\to 0}\frac{-\frac{1}{\sqrt{1-x^2}}+\frac{4}{\sqrt{1-4x^2}}}{2}=\frac{-1+4}{2}=\frac{3}{2} .$$
+לפי כלל לופיטל, $\lim\limits_{x\to0}\frac{h(x)}{k(x)}=\frac32$, ולכן הגבול המקורי הוא
+$\frac23\cdot\frac32=1$.
 \end{solbox}
+
 \item $\ds{\lim_{x \to 1} \frac{x^x - x}{\ln x - x + 1}} $
 \hint{זהו גבול מהצורה $\frac00$. כדי לגזור את $x^x$ כתבו אותו כ-$e^{x\ln x}$; ייתכן שתצטרכו להפעיל את כלל לופיטל יותר מפעם אחת.}
 \begin{solbox}

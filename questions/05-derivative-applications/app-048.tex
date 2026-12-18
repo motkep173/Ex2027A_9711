@@ -1,0 +1,33 @@
+% ==================================================================
+% id:       app-048
+% topic:    שימושי הנגזרת
+% subtopic: כלל לופיטל
+% order:    2
+% solution: full
+% verified: no
+% ==================================================================
+בשאלה הזו נחשב את הגבול של הסדרה $\sqrt[n]{n}$ בעזרת כלל לופיטל.
+\bE
+\item חשבו את הגבול $\ds{\lim_{x \to \infty} x^{\frac1x}}$ בעזרת כלל לופיטל.
+\hint{זו צורה ״$\infty^0$״. כתבו $x^{\frac1x}=e^{\frac{\ln(x)}{x}}$, וחשבו את הגבול של המעריך.}
+\begin{solbox}
+\unverified
+\textbf{להיפטר מהחזקה.} לכל $x>0$ מתקיים
+$$.x^{\frac1x}=e^{\ln\left(x^{\frac1x}\right)}=e^{\frac{\ln(x)}{x}}$$
+לכן מספיק לחשב את הגבול של המעריך $\frac{\ln(x)}{x}$, ואחר כך להשתמש ברציפות של $e^t$.
+
+\textbf{הגבול של המעריך.} זו צורה ״$\frac\infty\infty$״. נסמן $f(x)=\ln(x)$ ו-$g(x)=x$. שתיהן גזירות בקרן $(0,\infty)$, ו-$g'(x)=1\ne0$. מנת הנגזרות:
+$$,\lim_{x\to\infty}\frac{f'(x)}{g'(x)}=\lim_{x\to\infty}\frac{\frac1x}{1}=0$$
+והגבול הזה קיים, ולכן לפי כלל לופיטל $\lim\limits_{x\to\infty}\frac{\ln(x)}{x}=0$.
+
+\textbf{מסקנה.} מרציפות $e^t$ ב-$0$,
+$$.\lim_{x\to\infty}x^{\frac1x}=e^0=1$$
+\end{solbox}
+\item הסיקו ש-$\ds{\lim_{n \to \infty} \sqrt[n]{n}=1}$.
+\hint{משפט היינה: מה הקשר בין $\sqrt[n]{n}$ לבין $x^{\frac1x}$?}
+\begin{solbox}
+\unverified
+מתקיים $\sqrt[n]{n}=n^{\frac1n}$, כלומר זו הפונקציה $x^{\frac1x}$ מהסעיף הקודם, בנקודות $x=n$. הסדרה $x_n=n$ שואפת ל-$\infty$, ולכן לפי משפט היינה (לגבול באינסוף) והסעיף הקודם,
+$$.\lim_{n\to\infty}\sqrt[n]{n}=\lim_{n\to\infty}x_n^{\frac{1}{x_n}}=1$$
+\end{solbox}
+\eE
