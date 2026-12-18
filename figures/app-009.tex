@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+  \draw[->] (-0.6,0) -- (5,0) node[right] {$x$};
+  \draw[->] (0,-3.4) -- (0,3.6) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-3:3,samples=80] plot ({\x*\x/2},\x);
+  \node[blue!70!black,right] at (4.5,3) {$y^2=2x$};
+  \fill (3,0) circle (2.2pt) node[below right] {$A(3,0)$};
+  \draw[dashed,gray] (3,0) -- (0.9,1.342);
+  \draw[dashed,gray] (3,0) -- (4.05,2.846);
+  \fill[gray] (0.9,1.342) circle (1.6pt);
+  \fill[gray] (4.05,2.846) circle (1.6pt);
+\end{tikzpicture}
+\end{document}
