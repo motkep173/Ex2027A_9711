@@ -155,6 +155,7 @@
 \expandafter\def\csname qref@app-010\endcsname{135}
 \expandafter\def\csname qref@app-048\endcsname{136}
 \expandafter\def\csname qref@app-040\endcsname{137}
+\expandafter\def\csname qref@app-049\endcsname{138}
 \renewcommand{\qref}[1]{\ifcsname qref@#1\endcsname\csname qref@#1\endcsname\else\textenglish{#1}\fi}
 
 \newpage
@@ -477,6 +478,10 @@
 \noindent \bknum{136}\ (א)\enskip זו צורה ״$\infty^0$״. כתבו $x^{\frac1x}=e^{\frac{\ln(x)}{x}}$, וחשבו את הגבול של המעריך.\par\smallskip
 \noindent \bknum{136}\ (ב)\enskip משפט היינה: מה הקשר בין $\sqrt[n]{n}$ לבין $x^{\frac1x}$?\par\smallskip
 \noindent \bknum{137}\enskip בדקו אם למנת הנגזרות יש גבול (נסו שתי סדרות שונות ששואפות ל-$\infty$). את הגבול עצמו חשבו בחלוקה של המונה והמכנה ב-$x$.\par\smallskip
+\noindent \bknum{138}\ (א)\enskip זהו את ההפרש כ-$f(b)-f(a)$ עבור $f(x)=\cos\bigl(\sqrt x\bigr)$ בקטע $[n,n+2]$. שימו לב: החסם $\abs{\cos(a)-\cos(b)}\le2$ לא מספיק כדי לקבל גבול.\par\smallskip
+\noindent \bknum{138}\ (ב)\enskip הפעילו את משפט לגרנז׳ על $e^x$ בקטע $\left[\frac{1}{n+1},\frac1n\right]$. מה אורך הקטע?\par\smallskip
+\noindent \bknum{138}\ (ג)\enskip הפעילו את משפט לגרנז׳ על $\sqrt[3]{x}$ בקטע $[n,n+1]$, ואז חסמו את הנקודה $c_n$ משני הצדדים.\par\smallskip
+\noindent \bknum{138}\ (ד)\enskip הפעילו את משפט לגרנז׳ על $f(x)=x^{\frac1x}=e^{\frac{\ln(x)}{x}}$ בקטע $[n,n+1]$. פרקו את הביטוי שמתקבל למכפלה של שלושה גורמים, וחשבו את הגבול של כל אחד. לאחד מהם תצטרכו את כלל לופיטל.\par\smallskip
 
 \newpage
 \section*{פתרונות}
@@ -633,5 +638,6 @@
 \bookq[]{questions/05-derivative-applications/app-010}
 \bookq[]{questions/05-derivative-applications/app-048}
 \bookq[]{questions/05-derivative-applications/app-040}
+\bookq[]{questions/05-derivative-applications/app-049}
 
 \end{document}

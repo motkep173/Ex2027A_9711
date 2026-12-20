@@ -1,6 +1,8 @@
 # קטלוג מאגר השאלות
 
-נוצר אוטומטית ע"י `make_bank.py`. סה"כ **137** שאלות.
+נוצר אוטומטית ע"י `make_bank.py`. סה"כ **138** שאלות.
+
+**פתרונות שטרם נבדקו (1):** [app-049](questions/05-derivative-applications/app-049.tex)
 
 
 ## מספרים ממשיים (7)
@@ -139,7 +141,7 @@
 | [der-009](questions/04-derivatives/der-009.tex) | גזירות ונגזרות חד־צדדיות | מלא | נתבונן בפונקציה $ f(x)=\case{cc}{x^3+2x^2-5x+2 & x<1 \\ x^4-2x^3+4x & … |
 | [der-011](questions/04-derivatives/der-011.tex) | גזירות ונגזרות חד־צדדיות | מלא | מצאו $a,b$ כך שהפונקציה הבאה גזירה ב־$x=0$: $$f(x)=\case{cl}{\ln(1+2x)… |
 
-## שימושי הנגזרת (26)
+## שימושי הנגזרת (27)
 
 | מזהה | תת־נושא | פתרון | התחלת השאלה |
 |---|---|---|---|
@@ -169,3 +171,4 @@
 | [app-010](questions/05-derivative-applications/app-010.tex) | כלל לופיטל | מלא | חשבו את הגבולות הבאים: \bMs{2} $ {\lim_{x \to 0} \frac{x-\sin(x)}{x^3}… |
 | [app-048](questions/05-derivative-applications/app-048.tex) | כלל לופיטל | מלא | בשאלה הזו נחשב את הגבול של הסדרה $\sqrt[n]{n}$ בעזרת כלל לופיטל. חשבו … |
 | [app-040](questions/05-derivative-applications/app-040.tex) | כלל לופיטל | מלא | חשבו את הגבול $ \lim_{x\to\infty}\frac{2x-\sin(x)}{3x+\cos(x)}$, והסבי… |
+| [app-049](questions/05-derivative-applications/app-049.tex) | כלל לופיטל | מלא ⚠️ טרם נבדק | {חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:} $ \limn\Bigl(\cos\bigl(\sqr… |
