@@ -4,14 +4,13 @@
 % subtopic: כלל לופיטל
 % order:    4
 % solution: full
-% verified: no
 % ==================================================================
 \textbf{חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:}
 \begin{enumerate}
 \item $\ds\limn\Bigl(\cos\bigl(\sqrt{n+2}\bigr)-\cos\bigl(\sqrt{n}\bigr)\Bigr)$
 \hint{זהו את ההפרש כ-$f(b)-f(a)$ עבור $f(x)=\cos\bigl(\sqrt x\bigr)$ בקטע $[n,n+2]$. שימו לב: החסם $\abs{\cos(a)-\cos(b)}\le2$ לא מספיק כדי לקבל גבול.}
 \begin{solbox}
-\unverified
+
 נגדיר $f(x)=\cos\bigl(\sqrt x\bigr)$. זו הרכבה של פונקציות מוכרות, והיא רציפה וגזירה בקרן $(0,\infty)$, ובפרט רציפה בקטע $[n,n+2]$ וגזירה בקטע $(n,n+2)$. לפי כלל השרשרת
 \[f'(x)=-\frac{\sin\bigl(\sqrt x\bigr)}{2\sqrt x}.\]
 לפי משפט לגרנז׳ קיימת $c_n\in(n,n+2)$ כך ש-
@@ -24,7 +23,7 @@
 \item $\ds\limn n^2\lr{e^{\frac1n}-e^{\frac{1}{n+1}}}$
 \hint{הפעילו את משפט לגרנז׳ על $e^x$ בקטע $\left[\frac{1}{n+1},\frac1n\right]$. מה אורך הקטע?}
 \begin{solbox}
-\unverified
+
 הפונקציה $e^x$ רציפה וגזירה בכל $\rr$, ו-$\lr{e^x}'=e^x$. לפי משפט לגרנז׳ בקטע $\left[\frac{1}{n+1},\frac1n\right]$ קיימת $c_n\in\lr{\frac{1}{n+1},\frac1n}$ כך ש-
 \[e^{\frac1n}-e^{\frac{1}{n+1}}=e^{c_n}\lr{\frac1n-\frac{1}{n+1}}=\frac{e^{c_n}}{n(n+1)}.\]
 לכן
@@ -37,7 +36,7 @@
 \item $\ds\limn n^{\frac23}\lr{\sqrt[3]{n+1}-\sqrt[3]{n}}$
 \hint{הפעילו את משפט לגרנז׳ על $\sqrt[3]{x}$ בקטע $[n,n+1]$, ואז חסמו את הנקודה $c_n$ משני הצדדים.}
 \begin{solbox}
-\unverified
+
 הפונקציה $f(x)=\sqrt[3]{x}=x^{\frac13}$ רציפה בקטע $[n,n+1]$ וגזירה בקטע $(n,n+1)$, ו-
 \[f'(x)=\frac{1}{3x^{\frac23}}.\]
 לפי משפט לגרנז׳ קיימת $c_n\in(n,n+1)$ כך ש-
@@ -52,7 +51,7 @@
 \item \challenge{}$\ds\limn\frac{n^2}{\ln(n)}\lr{\sqrt[n]{n}-\sqrt[n+1]{n+1}}$
 \hint{הפעילו את משפט לגרנז׳ על $f(x)=x^{\frac1x}=e^{\frac{\ln(x)}{x}}$ בקטע $[n,n+1]$. פרקו את הביטוי שמתקבל למכפלה של שלושה גורמים, וחשבו את הגבול של כל אחד. לאחד מהם תצטרכו את כלל לופיטל.}
 \begin{solbox}
-\unverified
+
 \textbf{לגרנז׳.} נגדיר $f(x)=x^{\frac1x}=e^{\frac{\ln(x)}{x}}$ עבור $x>0$. זו הרכבה של פונקציות מוכרות, והיא רציפה וגזירה בקרן $(0,\infty)$. לפי כלל השרשרת וכלל המנה
 \[f'(x)=e^{\frac{\ln(x)}{x}}\cdot\frac{\frac1x\cdot x-\ln(x)}{x^2}=x^{\frac1x}\cdot\frac{1-\ln(x)}{x^2}.\]
 לפי משפט לגרנז׳ בקטע $[n,n+1]$ קיימת $c_n\in(n,n+1)$ כך ש-
