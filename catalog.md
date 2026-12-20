@@ -2,8 +2,6 @@
 
 נוצר אוטומטית ע"י `make_bank.py`. סה"כ **138** שאלות.
 
-**פתרונות שטרם נבדקו (1):** [app-049](questions/05-derivative-applications/app-049.tex)
-
 
 ## מספרים ממשיים (7)
 
@@ -171,4 +169,4 @@
 | [app-010](questions/05-derivative-applications/app-010.tex) | כלל לופיטל | מלא | חשבו את הגבולות הבאים: \bMs{2} $ {\lim_{x \to 0} \frac{x-\sin(x)}{x^3}… |
 | [app-048](questions/05-derivative-applications/app-048.tex) | כלל לופיטל | מלא | בשאלה הזו נחשב את הגבול של הסדרה $\sqrt[n]{n}$ בעזרת כלל לופיטל. חשבו … |
 | [app-040](questions/05-derivative-applications/app-040.tex) | כלל לופיטל | מלא | חשבו את הגבול $ \lim_{x\to\infty}\frac{2x-\sin(x)}{3x+\cos(x)}$, והסבי… |
-| [app-049](questions/05-derivative-applications/app-049.tex) | כלל לופיטל | מלא ⚠️ טרם נבדק | {חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:} $ \limn\Bigl(\cos\bigl(\sqr… |
+| [app-049](questions/05-derivative-applications/app-049.tex) | כלל לופיטל | מלא | {חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:} $ \limn\Bigl(\cos\bigl(\sqr… |
