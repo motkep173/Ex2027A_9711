@@ -1,0 +1,81 @@
+% ==================================================================
+% id:       app-049
+% topic:    שימושי הנגזרת
+% subtopic: כלל לופיטל
+% order:    4
+% solution: full
+% verified: no
+% ==================================================================
+\textbf{חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:}
+\begin{enumerate}
+\item $\ds\limn\Bigl(\cos\bigl(\sqrt{n+2}\bigr)-\cos\bigl(\sqrt{n}\bigr)\Bigr)$
+\hint{זהו את ההפרש כ-$f(b)-f(a)$ עבור $f(x)=\cos\bigl(\sqrt x\bigr)$ בקטע $[n,n+2]$. שימו לב: החסם $\abs{\cos(a)-\cos(b)}\le2$ לא מספיק כדי לקבל גבול.}
+\begin{solbox}
+\unverified
+נגדיר $f(x)=\cos\bigl(\sqrt x\bigr)$. זו הרכבה של פונקציות מוכרות, והיא רציפה וגזירה בקרן $(0,\infty)$, ובפרט רציפה בקטע $[n,n+2]$ וגזירה בקטע $(n,n+2)$. לפי כלל השרשרת
+\[f'(x)=-\frac{\sin\bigl(\sqrt x\bigr)}{2\sqrt x}.\]
+לפי משפט לגרנז׳ קיימת $c_n\in(n,n+2)$ כך ש-
+\[\cos\bigl(\sqrt{n+2}\bigr)-\cos\bigl(\sqrt{n}\bigr)=f'(c_n)\cdot\bigl((n+2)-n\bigr)=-\frac{\sin\bigl(\sqrt{c_n}\bigr)}{\sqrt{c_n}}.\]
+מכיוון ש-$\abs{\sin\bigl(\sqrt{c_n}\bigr)}\le1$ ו-$c_n>n$, מתקיים
+\[0\le\abs{\cos\bigl(\sqrt{n+2}\bigr)-\cos\bigl(\sqrt{n}\bigr)}\le\frac{1}{\sqrt{c_n}}<\frac{1}{\sqrt n}.\]
+החסם הימני שואף ל-$0$, ולכן לפי כלל הסנדוויץ׳ הערך המוחלט של ההפרש שואף ל-$0$, ולכן
+\[\limn\Bigl(\cos\bigl(\sqrt{n+2}\bigr)-\cos\bigl(\sqrt{n}\bigr)\Bigr)=0.\]
+\end{solbox}
+\item $\ds\limn n^2\lr{e^{\frac1n}-e^{\frac{1}{n+1}}}$
+\hint{הפעילו את משפט לגרנז׳ על $e^x$ בקטע $\left[\frac{1}{n+1},\frac1n\right]$. מה אורך הקטע?}
+\begin{solbox}
+\unverified
+הפונקציה $e^x$ רציפה וגזירה בכל $\rr$, ו-$\lr{e^x}'=e^x$. לפי משפט לגרנז׳ בקטע $\left[\frac{1}{n+1},\frac1n\right]$ קיימת $c_n\in\lr{\frac{1}{n+1},\frac1n}$ כך ש-
+\[e^{\frac1n}-e^{\frac{1}{n+1}}=e^{c_n}\lr{\frac1n-\frac{1}{n+1}}=\frac{e^{c_n}}{n(n+1)}.\]
+לכן
+\[n^2\lr{e^{\frac1n}-e^{\frac{1}{n+1}}}=\frac{n}{n+1}\cdot e^{c_n}.\]
+הפונקציה $e^x$ עולה, ולכן
+\[e^{\frac{1}{n+1}}<e^{c_n}<e^{\frac1n}.\]
+מתקיים $\lim\limits_{x\to0}e^x=e^0=1$, ו-$\frac1n\goes0$, $\frac{1}{n+1}\goes0$. לכן לפי היינה שני החסמים שואפים ל-$1$, ולפי כלל הסנדוויץ׳ גם $e^{c_n}\goes1$. בנוסף $\frac{n}{n+1}\goes1$, ולכן
+\[\limn n^2\lr{e^{\frac1n}-e^{\frac{1}{n+1}}}=1\cdot1=1.\]
+\end{solbox}
+\item $\ds\limn n^{\frac23}\lr{\sqrt[3]{n+1}-\sqrt[3]{n}}$
+\hint{הפעילו את משפט לגרנז׳ על $\sqrt[3]{x}$ בקטע $[n,n+1]$, ואז חסמו את הנקודה $c_n$ משני הצדדים.}
+\begin{solbox}
+\unverified
+הפונקציה $f(x)=\sqrt[3]{x}=x^{\frac13}$ רציפה בקטע $[n,n+1]$ וגזירה בקטע $(n,n+1)$, ו-
+\[f'(x)=\frac{1}{3x^{\frac23}}.\]
+לפי משפט לגרנז׳ קיימת $c_n\in(n,n+1)$ כך ש-
+\[\sqrt[3]{n+1}-\sqrt[3]{n}=\frac{1}{3c_n^{\frac23}},\]
+ולכן
+\[n^{\frac23}\lr{\sqrt[3]{n+1}-\sqrt[3]{n}}=\frac13\lr{\frac{n}{c_n}}^{\frac23}.\]
+מכיוון ש-$n<c_n<n+1$, מתקיים $\frac{n}{n+1}<\frac{n}{c_n}<1$, ולכן
+\[\frac13\lr{\frac{n}{n+1}}^{\frac23}<n^{\frac23}\lr{\sqrt[3]{n+1}-\sqrt[3]{n}}<\frac13.\]
+מכיוון ש-$\frac{n}{n+1}\goes1$, לפי גבול של חזקה החסם השמאלי שואף ל-$\frac13\cdot1^{\frac23}=\frac13$. לפי כלל הסנדוויץ׳
+\[\limn n^{\frac23}\lr{\sqrt[3]{n+1}-\sqrt[3]{n}}=\frac13.\]
+\end{solbox}
+\item \challenge{}$\ds\limn\frac{n^2}{\ln(n)}\lr{\sqrt[n]{n}-\sqrt[n+1]{n+1}}$
+\hint{הפעילו את משפט לגרנז׳ על $f(x)=x^{\frac1x}=e^{\frac{\ln(x)}{x}}$ בקטע $[n,n+1]$. פרקו את הביטוי שמתקבל למכפלה של שלושה גורמים, וחשבו את הגבול של כל אחד. לאחד מהם תצטרכו את כלל לופיטל.}
+\begin{solbox}
+\unverified
+\textbf{לגרנז׳.} נגדיר $f(x)=x^{\frac1x}=e^{\frac{\ln(x)}{x}}$ עבור $x>0$. זו הרכבה של פונקציות מוכרות, והיא רציפה וגזירה בקרן $(0,\infty)$. לפי כלל השרשרת וכלל המנה
+\[f'(x)=e^{\frac{\ln(x)}{x}}\cdot\frac{\frac1x\cdot x-\ln(x)}{x^2}=x^{\frac1x}\cdot\frac{1-\ln(x)}{x^2}.\]
+לפי משפט לגרנז׳ בקטע $[n,n+1]$ קיימת $c_n\in(n,n+1)$ כך ש-
+\[\sqrt[n]{n}-\sqrt[n+1]{n+1}=f(n)-f(n+1)=-f'(c_n)=c_n^{\frac{1}{c_n}}\cdot\frac{\ln(c_n)-1}{c_n^2}.\]
+לכן
+\[\frac{n^2}{\ln(n)}\lr{\sqrt[n]{n}-\sqrt[n+1]{n+1}}=c_n^{\frac{1}{c_n}}\cdot\lr{\frac{n}{c_n}}^2\cdot\frac{\ln(c_n)-1}{\ln(n)}.\]
+נראה שכל אחד משלושת הגורמים שואף ל-$1$.
+
+\textbf{הגורם השני.} מכיוון ש-$n<c_n<n+1$, מתקיים $\lr{\frac{n}{n+1}}^2<\lr{\frac{n}{c_n}}^2<1$. החסם השמאלי שואף ל-$1$, ולפי כלל הסנדוויץ׳ גם הגורם השני.
+
+\textbf{הגורם השלישי.} הפונקציה $\ln(x)$ עולה, ולכן
+\[\frac{\ln(n)-1}{\ln(n)}<\frac{\ln(c_n)-1}{\ln(n)}<\frac{\ln(n+1)-1}{\ln(n)}.\]
+החסם השמאלי הוא $1-\frac{1}{\ln(n)}\goes1$. בחסם הימני, לפי חוקי הלוגריתמים,
+\[\frac{\ln(n+1)-1}{\ln(n)}=1+\frac{\ln\lr{1+\frac1n}-1}{\ln(n)}.\]
+לפי היינה $\ln\lr{1+\frac1n}\goes\ln(1)=0$, ולכן השבר שואף ל-$0$ (המונה שואף ל-$-1$ והמכנה לאינסוף). לפי כלל הסנדוויץ׳ הגורם השלישי שואף ל-$1$.
+
+\textbf{הגורם הראשון.} נכתוב
+\[c_n^{\frac{1}{c_n}}=e^{\frac{\ln(c_n)}{c_n}}.\]
+נחשב קודם את $\lim\limits_{x\to\infty}\frac{\ln(x)}{x}$ בעזרת כלל לופיטל. זו צורה ״$\frac\infty\infty$״, נגזרת המכנה היא $1\ne0$, ו-
+\[\lim_{x\to\infty}\frac{\lr{\ln(x)}'}{(x)'}=\lim_{x\to\infty}\frac{\frac1x}{1}=0.\]
+לכן לפי כלל לופיטל $\lim\limits_{x\to\infty}\frac{\ln(x)}{x}=0$. מכיוון ש-$c_n>n$, מתקיים $c_n\goes\infty$, ולפי היינה $\frac{\ln(c_n)}{c_n}\goes0$. שוב לפי היינה, $e^{\frac{\ln(c_n)}{c_n}}\goes e^0=1$.
+
+\textbf{מסקנה.} לפי אריתמטיקה של גבולות
+\[\limn\frac{n^2}{\ln(n)}\lr{\sqrt[n]{n}-\sqrt[n+1]{n+1}}=1\cdot1\cdot1=1.\]
+\end{solbox}
+\end{enumerate}
