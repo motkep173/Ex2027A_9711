@@ -44,21 +44,21 @@ e^{x^2}&=\
 \begin{solbox}
 מתקיים
 \[
-,\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)
+,\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)
 \]
 נסמן
-$$.t=-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$$
+$$.t=-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)$$
 מתקיים
 \begin{align*}
     \ln\cos x&=\ \ln(1+t)\\
-    &=\ t-\frac{t^2}{2}+o(t^2)
+    &=\ t-\frac{t^2}{2}+\frac{t^3}{3}+o(t^3)
 \end{align*}
 נחשב
-$$,t^2=\left(-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\right)^2=\frac{x^4}{4}+o(x^4)$$
-לכן
+$$,t^2=\left(-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)\right)^2=\frac{x^4}{4}+o(x^5)$$
+והמחוברים $\frac{t^3}{3}$ ו-$o(t^3)$ הם מסדר $x^6$ ומעלה, ולכן גם הם $o(x^5)$. לכן
 \begin{align*}
-    \ln\cos x&=\ -\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)-\frac{x^4}{8}+o(x^4)\\
-    &=\ -\frac{x^2}{2}-\frac{x^4}{12}+o(x^4),
+    \ln\cos x&=\ -\frac{x^2}{2}+\frac{x^4}{24}-\frac{x^4}{8}+o(x^5)\\
+    &=\ -\frac{x^2}{2}-\frac{x^4}{12}+o(x^5),
 \end{align*}
 מכאן הפולינום המבוקש הוא
 $$.P_5(x)=-\frac{x^2}{2}-\frac{x^4}{12}$$
@@ -70,37 +70,22 @@ $$.P_5(x)=-\frac{x^2}{2}-\frac{x^4}{12}$$
 \[
 .(\cos(2x))^{\sin(3x)}=\exp\bigl(\sin(3x)\cdot\ln(\cos(2x))\bigr)
 \]
-נפתח
+נפתח את המעריך עד סדר $4$. מתקיים
 \[
-,\sin(3x)=3x-\frac{(3x)^3}{6}+o(x^4)=3x-\frac{9}{2}x^3+o(x^3)
+,\sin(3x)=3x+o(x^2),\qquad \cos(2x)=1-2x^2+o(x^3)
 \]
+בפיתוח $\ln(1+t)=t+o(t)$ נציב $t=\cos(2x)-1=-2x^2+o(x^3)$. המחובר הבא בפיתוח, $-\frac{t^2}{2}$, הוא מסדר $x^4$, ולכן
 \[
-.\cos(2x)=1-2x^2+\frac{2}{3}x^4+o(x^4)
+.\ln(\cos(2x))=-2x^2+o(x^3)
 \]
-כזכור
-$$,\ln(1+t)=t-\frac{t^2}{2}+\frac{t^3}{3}-\frac{t^4}{4}+o(t^4)$$
-מכאן
-\begin{align*}
-.\ln(\cos(2x))&=\ \ln\!\left(1-2x^2+\frac{2}{3}x^4+o(x^5)\right)\\
-&=\ \left(-2x^2+\frac{2}{3}x^4+o(x^5)\right)\\
-&\quad\ -\ \frac{\left(-2x^2+\frac{2}{3}x^4+o(x^5)\right)^2}{2}\\
-&\quad\ +\ o\left(\left(-2x^2+\frac{2}{3}x^4+o(x^5)\right)^2\right),
-\end{align*}
-לאחר פתיחת סוגריים נקבל כי
-$$\ln(\cos(2x))=-2x^2-\frac{4}{3}x^4+o(x^4)$$
-מכאן
+נכפול. המכפלה הראשונה היא $-6x^3$, וכל השאר הוא $o(x^4)$:
 \[
-.\sin(3x)\ln(\cos(2x))=(3x)\cdot(-2x^2)+o(x^3)=-6x^3+o(x^3)
+.\sin(3x)\ln(\cos(2x))=\left(3x+o(x^2)\right)\left(-2x^2+o(x^3)\right)=-6x^3+o(x^4)
 \]
-כזכור
-$$,e^t=1+t+o(t)$$
-ולכן
-\begin{align*}
-(\cos(2x))^{\sin(3x)}&=\ e^{\sin(3x)\ln(\cos(2x))}\\
-&=\ e^{-6x^3+o(x^3)}\\
-&=\ 1+(-6x^3+o(x^3))+o(-6x^3+o(x^4)\\
-&=\ 1-6x^3+o(x^3)
-\end{align*}
+כעת נציב $t=-6x^3+o(x^4)$ בפיתוח $e^t=1+t+\frac{t^2}{2}+o(t^2)$. המחוברים מ-$\frac{t^2}{2}$ והלאה הם מסדר $x^6$ ומעלה, ולכן
+\[
+.(\cos(2x))^{\sin(3x)}=e^{\sin(3x)\ln(\cos(2x))}=1-6x^3+o(x^4)
+\]
 מכאן
 \[
 .P_4(x)=1-6x^3
@@ -113,14 +98,6 @@ $$,e^t=1+t+o(t)$$
 ,(\cos(2x))^{\sin(3x)}=1-6x^3+o(x^4)
 \]
 ולכן
-\begin{align*}
-    \lim_{x\to0}\frac{1-(\cos(2x))^{\sin(3x)}}{x^3}&
-=\ \lim_{x\to0}\frac{6x^3+o(x^4)}{x^3}\\
-=&\ \lim_{x\to0}\frac{6x^3}{x^3}+\lim_{x\to0}\frac{o(x^4)}{x^3}\\
-&=\ 6+\lim_{x\to0}\frac{o(x^4){\color{red}\cdot x}}{x^3{\color{red}\cdot x}}\\
-&=\ 6+\lim_{x\to0}x\cdot\frac{o(x^4)}{x^4}\\
-&=\ 6+0\cdot0\\
-&=\ 6.
-\end{align*}
+$$.\lim_{x\to0}\frac{1-(\cos(2x))^{\sin(3x)}}{x^3}=\lim_{x\to0}\frac{6x^3+o(x^4)}{x^3}=\lim_{x\to0}\left(6+x\cdot\frac{o(x^4)}{x^4}\right)=6+0\cdot0=6$$
 \end{solbox}
 \eE
