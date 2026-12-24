@@ -1,6 +1,6 @@
 # קטלוג מאגר השאלות
 
-נוצר אוטומטית ע"י `make_bank.py`. סה"כ **138** שאלות.
+נוצר אוטומטית ע"י `make_bank.py`. סה"כ **151** שאלות.
 
 
 ## מספרים ממשיים (7)
@@ -139,7 +139,7 @@
 | [der-009](questions/04-derivatives/der-009.tex) | גזירות ונגזרות חד־צדדיות | מלא | נתבונן בפונקציה $ f(x)=\case{cc}{x^3+2x^2-5x+2 & x<1 \\ x^4-2x^3+4x & … |
 | [der-011](questions/04-derivatives/der-011.tex) | גזירות ונגזרות חד־צדדיות | מלא | מצאו $a,b$ כך שהפונקציה הבאה גזירה ב־$x=0$: $$f(x)=\case{cl}{\ln(1+2x)… |
 
-## שימושי הנגזרת (27)
+## שימושי הנגזרת (40)
 
 | מזהה | תת־נושא | פתרון | התחלת השאלה |
 |---|---|---|---|
@@ -170,3 +170,16 @@
 | [app-048](questions/05-derivative-applications/app-048.tex) | כלל לופיטל | מלא | בשאלה הזו נחשב את הגבול של הסדרה $\sqrt[n]{n}$ בעזרת כלל לופיטל. חשבו … |
 | [app-040](questions/05-derivative-applications/app-040.tex) | כלל לופיטל | מלא | חשבו את הגבול $ \lim_{x\to\infty}\frac{2x-\sin(x)}{3x+\cos(x)}$, והסבי… |
 | [app-049](questions/05-derivative-applications/app-049.tex) | כלל לופיטל | מלא | {חשבו את הגבולות הבאים בעזרת משפט לגרנז׳:} $ \limn\Bigl(\cos\bigl(\sqr… |
+| [app-050](questions/05-derivative-applications/app-050.tex) | פולינום טיילור | מלא | נכון או לא נכון (כאשר $x\to0$)? נמקו, או תנו דוגמה נגדית. אם $f(x)=o(x… |
+| [app-051](questions/05-derivative-applications/app-051.tex) | פולינום טיילור | מלא | נתונה הפונקציה $f(x)=\ln(1+x)$ בקרן $(-1,\infty)$. הוכיחו באינדוקציה ש… |
+| [app-014](questions/05-derivative-applications/app-014.tex) | פולינום טיילור | מלא | מצאו את פולינום מקלורן מסדר \(3\) של הפונקציה $f(x)=\sin(2x)+e^{3x}$. … |
+| [app-015](questions/05-derivative-applications/app-015.tex) | פולינום טיילור | מלא | תהא $ f(x)=\ln\lr{1+2x^4}\cdot\sin\lr{3x^5}$. מצאו פולינום מקלורן מסדר… |
+| [app-016](questions/05-derivative-applications/app-016.tex) | פולינום טיילור | מלא | {חשבו תוך שימוש בפיתוחי מקלורן:} \bMs{2} $ {\lim_{x\to0}\frac{\sin(3x)… |
+| [app-053](questions/05-derivative-applications/app-053.tex) | פולינום טיילור | מלא | חשבו את הגבולות הבאים בעזרת פיתוחי מקלורן: $ \lim_{x\to0}\frac{e^x-e^{… |
+| [app-017](questions/05-derivative-applications/app-017.tex) | פולינום טיילור | מלא | חשבו את הגבול $ {\lim_{n\to\infty}6n^3\lr{\ln\lr{1+\frac1n}-\frac1n+\f… |
+| [app-018](questions/05-derivative-applications/app-018.tex) | פולינום טיילור | מלא | ידוע שהגבול $ {\lim_{x\to 0}\frac{e^{2x}-\cos x-\sin(2x)+ax^2}{x^3}}$ … |
+| [app-019](questions/05-derivative-applications/app-019.tex) | פולינום טיילור | מלא | רוצים לחשב את הערך של \(\ln (1.04)\) בדיוק של 3 ספרות לפחות. קבעו את ה… |
+| [app-020](questions/05-derivative-applications/app-020.tex) | פולינום טיילור | מלא | רוצים לחשב את \(\sin (0.3)\) בדיוק של 5 ספרות לפחות. קבעו את המעלה של … |
+| [app-021](questions/05-derivative-applications/app-021.tex) | פולינום טיילור | מלא | רוצים לקרב את הערך של $\sqrt{18}$ על ידי קירוב מקלורן מסדר $1$ (לינארי… |
+| [app-032](questions/05-derivative-applications/app-032.tex) | פולינום טיילור | מלא | הוכיחו, בעזרת פולינומי מקלורן ושארית לגרנז׳, שלכל $x>0$ מתקיים $$.1+\f… |
+| [app-056](questions/05-derivative-applications/app-056.tex) | פולינום טיילור | מלא | מצאו קירוב ל-$e$ עם שגיאה הקטנה מ-$\frac{1}{1000}$. (מותר להשתמש בכך ש… |
