@@ -16,8 +16,10 @@ $$g(x)=\frac{6\left(\ln(1+x)-x+\frac{x^2}{2}\right)}{x^3}$$
 $x=0$
 ואז נשתמש בהיינה כי
 $\displaystyle\lim_{n\to\infty}a_n=0$.
-מתקיים
-    $$,\frac{6(x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)-x+\frac{x^2}{2})}{x^3}=\frac{2x^3+o(x^3)}{x^3}$$
+במכנה $x^3$, ולכן נשתמש בפולינום מקלורן מסדר $3$ של $\ln(1+x)$:
+$$,\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$$
+ונקבל
+    $$,g(x)=\frac{6(x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)-x+\frac{x^2}{2})}{x^3}=\frac{2x^3+o(x^3)}{x^3}$$
 מכאן
 \begin{align*}
     \lim_{x\to0}\frac{6\left(\ln(1+x)-x+\frac{x^2}{2}\right)}{x^3}

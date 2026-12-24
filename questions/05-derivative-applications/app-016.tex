@@ -8,64 +8,34 @@
 \bE\bMs{2}
 \item $\ds{\lim_{x \to 0} \frac{e^x \sin x - x(x+1)}{x^3}} $
 \begin{solbox}
-בגלל שבמכנה מופיע
-$x^3$,
-נפתח
-\[
-e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3),\qquad
-\sin x=x-\frac{x^3}{6}+o(x^3).
-\]
-נכפול ביניהם
-\[
-,e^x\sin x=x+x^2+\frac{1}{3}x^3+o(x^3)
-\]
-כאשר כל המחוברים שיש בהם
-$x$
-בחזקה גבוהה מ-
-$3$
-"הוכנסו" ל-
-$o(x^3)$.
-ולכן
+במכנה מופיע $x^3$, ולכן נשתמש בפולינומי מקלורן מסדר $3$ של $e^x$ ושל $\sin(x)$:
+$$.e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3),\qquad \sin(x)=x-\frac{x^3}{6}+o(x^3)$$
+\textbf{הכפל.} נכפול כל מחובר של $e^x$ ב-$x-\frac{x^3}{6}$:
 \begin{align*}
-\lim_{x\to0}\frac{e^x\sin x-x(x+1)}{x^3}&=\lim_{x\to0}\frac{x+x^2+\frac{1}{3}x^3+o(x^3)-x(x+1)}{x^3}\\
-&=\lim_{x\to0}\frac{\frac{1}{3}x^3+o(x^3)}{x^3}
-=\lim_{x\to0}\frac{1}{3}+\frac{o(x^3)}{x^3}=\ \frac13.
+1\cdot\left(x-\frac{x^3}{6}\right)&=x-\frac{x^3}{6}\\
+x\cdot\left(x-\frac{x^3}{6}\right)&=x^2-\frac{x^4}{6}\\
+\frac{x^2}{2}\cdot\left(x-\frac{x^3}{6}\right)&=\frac{x^3}{2}-\frac{x^5}{12}\\
+\frac{x^3}{6}\cdot\left(x-\frac{x^3}{6}\right)&=\frac{x^4}{6}-\frac{x^6}{36}
 \end{align*}
+\textbf{מה נבלע ב-$o(x^3)$?} כל המחוברים עם חזקה גדולה מ-$3$, כלומר $x^4$, $x^5$ ו-$x^6$: אם מחלקים אותם ב-$x^3$, הם שואפים ל-$0$. כך גם כל מכפלה שאחד הגורמים בה הוא $o(x^3)$, כי הגורם השני חסום ליד $0$. לכן אין צורך לחשב אותם, ונשארים רק $x$, $x^2$ ו-$x^3$:
+$$.e^x\sin(x)=x+x^2+\left(\frac12-\frac16\right)x^3+o(x^3)=x+x^2+\frac{x^3}{3}+o(x^3)$$
+\textbf{הגבול.} נציב, ונזכור ש-$x(x+1)=x+x^2$:
+$$.\lim_{x\to0}\frac{e^x\sin(x)-x(x+1)}{x^3}=\lim_{x\to0}\frac{\frac{x^3}{3}+o(x^3)}{x^3}=\lim_{x\to0}\left(\frac13+\frac{o(x^3)}{x^3}\right)=\frac13$$
 \end{solbox}
 \item $\ds{\lim_{x \to 0} \frac{1 - \cos x \cdot \sqrt{1 + x^2}}{x^4}}$
 \begin{solbox}
-נרשום
-\[
-.\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)
-\]
-נפתח את
-$g(t)=\sqrt{1+t}$
-עד סדר
-$2$.
-מתקיים
-$$,g'(t)=\frac{1}{2\sqrt{1+t}},\ g''(t)=-\frac{1}{4\sqrt{(1+t)^3}}$$
-מכאן
-$$,g(0)=1,\ g'(0)=\frac{1}{2},\ g''(0)=-\frac{1}{4}$$
-נציב
-$t=x^2$:
-\begin{align*}
-    g(t)=\ 1+\frac{t}{2}-\frac{t^2}{8}+o(x^4)
-    =\ 1+\frac{x^2}{2}-\frac{x^4}{8}+o(x^4).
-\end{align*}
-נכפול את התוצאות
-\[
-\cos x\sqrt{1+x^2}\overset{(\ast)}{=}1-\frac{1}{3}x^4+o(x^4),
-\]
-מתקיים
-\begin{align*}
-    \lim_{x \to 0} \frac{1 - \cos x \cdot \sqrt{1 + x^2}}{x^4}=\ \lim_{x \to 0} \frac{\frac{1}{3}x^4+o(x^4)}{x^4}
-    =\ \lim_{x \to 0}\frac{1}{3}+\frac{o(x^4)}{x^4}
-    =\ \frac{1}{3}.
-\end{align*}
-$(\ast)$ כל המחוברים שכללו חזקות גדולות מ-
-$4$
-"הוכנסו" ל-
-$o(x^4)$.
+במכנה מופיע $x^4$, ולכן נפתח עד סדר $4$. את $\cos(x)$ אנחנו מכירים:
+$$.\cos(x)=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$$
+\textbf{הפיתוח של $\sqrt{1+x^2}$.} הפונקציה הזו אינה אחת מהפונקציות שאת פולינום מקלורן שלהן אנחנו כבר מכירים, ולכן כאן צריך לעבוד: נחשב את הפולינום לפי ההגדרה. כדי לגזור פחות, נפתח את $g(t)=\sqrt{1+t}$ עד סדר $2$, ואחר כך נציב $t=x^2$. הנגזרות:
+$$,g'(t)=\frac{1}{2\sqrt{1+t}},\qquad g''(t)=-\frac{1}{4\sqrt{(1+t)^3}}$$
+ולכן
+$$.g(0)=1,\qquad g'(0)=\frac12,\qquad g''(0)=-\frac14$$
+מכאן $g(t)=1+\frac t2-\frac{t^2}{8}+o(t^2)$, ואחרי ההצבה $t=x^2$:
+$$.\sqrt{1+x^2}=1+\frac{x^2}{2}-\frac{x^4}{8}+o(x^4)$$
+\textbf{הכפל.} שומרים חזקות עד $x^4$, וכל השאר נבלע ב-$o(x^4)$:
+$$.\cos(x)\sqrt{1+x^2}=1+\left(\frac12-\frac12\right)x^2+\left(-\frac18-\frac14+\frac1{24}\right)x^4+o(x^4)=1-\frac{x^4}{3}+o(x^4)$$
+\textbf{הגבול.}
+$$.\lim_{x\to0}\frac{1-\cos(x)\sqrt{1+x^2}}{x^4}=\lim_{x\to0}\frac{\frac{x^4}{3}+o(x^4)}{x^4}=\lim_{x\to0}\left(\frac13+\frac{o(x^4)}{x^4}\right)=\frac13$$
 
 להלן דרך חלופית אשר לא מצריכה פיתוחים "מסתוריים".
 מתקיים
@@ -94,29 +64,22 @@ $t=\frac{1}{x}$,
 אז המשתנה החדש ישאף ל-
 $0$
 ונוכל לפתור את התרגיל ע"י שימוש בפיתוחי מקלורן.
-כאמור,
-נסמן \(t=\frac1x\).
-מתקיים
-\begin{align*}
-    \lim_{x \to \infty} \left( x - x^2 \ln\left(1 + \frac{1}{x}\right) \right)&=\ \lim_{t\to0^+}\left(\frac{1}{t}-\frac{1}{t^2}\ln(1+t)\right)\\
-    &=\ \lim_{t \to 0^+}\frac{t-\ln(1+t)}{t^2}\\
-    &=\ \lim_{t \to 0^+}\frac{t-(t-\frac{t^2}{2}+o(t^2))}{t^2}\\
-    &=\ \lim_{t \to 0^+}\frac{\frac{t^2}{2}+o(t^2)}{t^2}\\
-    &=\ \lim_{t \to 0^+}\left(\frac{1}{2}+\frac{o(t^2)}{t^2}\right)\\
-    &=\ \frac{1}{2}.
-\end{align*}
+כאמור, נסמן $t=\frac1x$:
+$$.\lim_{x\to\infty}\left(x-x^2\ln\left(1+\frac1x\right)\right)=\lim_{t\to0^+}\left(\frac1t-\frac{1}{t^2}\ln(1+t)\right)=\lim_{t\to0^+}\frac{t-\ln(1+t)}{t^2}$$
+במכנה $t^2$, ולכן נשתמש בפולינום מקלורן מסדר $2$ של $\ln(1+t)$:
+$$.\ln(1+t)=t-\frac{t^2}{2}+o(t^2)$$
+נציב:
+$$.\lim_{t\to0^+}\frac{t-\left(t-\frac{t^2}{2}+o(t^2)\right)}{t^2}=\lim_{t\to0^+}\frac{\frac{t^2}{2}+o(t^2)}{t^2}=\lim_{t\to0^+}\left(\frac12+\frac{o(t^2)}{t^2}\right)=\frac12$$
 \end{solbox}
 \item $\ds{\lim_{x\to\infty}x^3\lr{e^{\frac1x}-1-\frac1x-\frac{1}{2x^2}}}$
 \hint{הציבו $t=\frac1x$ כדי לעבור לגבול ב-$0$, ואז השתמשו בפיתוח של $e^t$.}
 \begin{solbox}
-נסמן \(t=\frac1x\). אז
-\begin{align*}
-    \lim_{x\to\infty}x^3\lr{e^{\frac1x}-1-\frac1x-\frac{1}{2x^2}}&=\ \lim_{t\to0^+}\frac{e^t-1-t-\frac{t^2}{2}}{t^3}\\
-    &=\ \lim_{t\to0^+}\frac{1+t+\frac{t^2}{2}+\frac{t^3}{3!}+o(t^3)-1-t-\frac{t^2}{2}}{t^3}\\
-    &=\ \lim_{t\to0^+}\frac{\frac{t^3}{6}+o(t^3)}{t^3}\\
-    &=\ \lim_{t\to0^+}\left(\frac{1}{6}+\frac{o(t^3)}{t^3}\right)\\
-    &=\ \frac{1}{6}.
-\end{align*}
+נסמן $t=\frac1x$:
+$$.\lim_{x\to\infty}x^3\lr{e^{\frac1x}-1-\frac1x-\frac{1}{2x^2}}=\lim_{t\to0^+}\frac{e^t-1-t-\frac{t^2}{2}}{t^3}$$
+במכנה $t^3$, ולכן נשתמש בפולינום מקלורן מסדר $3$ של $e^t$:
+$$.e^t=1+t+\frac{t^2}{2}+\frac{t^3}{6}+o(t^3)$$
+נציב:
+$$.\lim_{t\to0^+}\frac{e^t-1-t-\frac{t^2}{2}}{t^3}=\lim_{t\to0^+}\frac{\frac{t^3}{6}+o(t^3)}{t^3}=\lim_{t\to0^+}\left(\frac16+\frac{o(t^3)}{t^3}\right)=\frac16$$
 \end{solbox}
 \eMs
 \eE
