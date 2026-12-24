@@ -7,6 +7,32 @@
 % ==================================================================
 \textbf{חשבו תוך שימוש בפיתוחי מקלורן:}
 \bE\bMs{2}
+\item $\ds{\lim_{x\to0}\frac{\sin(3x)-3x}{x^3}}$
+\hint{במכנה $x^3$. הציבו $t=3x$ בפולינום מקלורן מסדר $3$ של $\sin(t)$.}
+\begin{solbox}
+\unverified
+במכנה מופיע $x^3$, ולכן נשתמש בפולינום מקלורן מסדר $3$ של $\sin(t)$:
+$$.\sin(t)=t-\frac{t^3}{6}+o(t^3)$$
+נציב $t=3x$. כאשר $x\to0$ גם $t\to0$, ולכן
+$$.\sin(3x)=3x-\frac{(3x)^3}{6}+o(x^3)=3x-\frac{27x^3}{6}+o(x^3)=3x-\frac{9x^3}{2}+o(x^3)$$
+נחסיר $3x$, ונשאר
+$$.\sin(3x)-3x=-\frac{9x^3}{2}+o(x^3)$$
+\textbf{הגבול.} נציב, ונחלק כל מחובר ב-$x^3$:
+$$.\lim_{x\to0}\frac{\sin(3x)-3x}{x^3}=\lim_{x\to0}\frac{-\frac{9x^3}{2}+o(x^3)}{x^3}=\lim_{x\to0}\left(-\frac92+\frac{o(x^3)}{x^3}\right)=-\frac92$$
+\end{solbox}
+\item $\ds{\lim_{x\to0}\frac{e^x-1-\sin(x)}{x^2}}$
+\hint{במכנה $x^2$, ולכן מספיק לפתח את $e^x$ ואת $\sin(x)$ עד סדר $2$.}
+\begin{solbox}
+\unverified
+במכנה מופיע $x^2$, ולכן נשתמש בפולינומי מקלורן מסדר $2$ של $e^x$ ושל $\sin(x)$:
+$$.e^x=1+x+\frac{x^2}{2}+o(x^2),\qquad \sin(x)=x+o(x^2)$$
+(בפולינום של $\sin(x)$ המקדם של $x^2$ הוא $0$, ולכן גם הפולינום מסדר $2$ הוא $x$.)
+
+נציב במונה. המחוברים $1$ ו-$x$ מצטמצמים:
+$$.e^x-1-\sin(x)=\left(1+x+\frac{x^2}{2}+o(x^2)\right)-1-\left(x+o(x^2)\right)=\frac{x^2}{2}+o(x^2)$$
+\textbf{הגבול.} נחלק כל מחובר ב-$x^2$:
+$$.\lim_{x\to0}\frac{e^x-1-\sin(x)}{x^2}=\lim_{x\to0}\frac{\frac{x^2}{2}+o(x^2)}{x^2}=\lim_{x\to0}\left(\frac12+\frac{o(x^2)}{x^2}\right)=\frac12$$
+\end{solbox}
 \item $\ds{\lim_{x \to 0} \frac{e^x \sin x - x(x+1)}{x^3}} $
 \begin{solbox}
 במכנה מופיע $x^3$, ולכן נשתמש בפולינומי מקלורן מסדר $3$ של $e^x$ ושל $\sin(x)$:
