@@ -8,6 +8,7 @@
 $\ds f(x)=x^{n}\ln x$
 \hint{השתמשו באינטגרציה בחלקים, וגזרו את הגורם הלוגריתמי. שימו לב לערך של $n$ שדורש טיפול נפרד.}
 \begin{solbox}
+\textbf{המקרה $n\ne-1$.}
 נבצע אינטגרציה בחלקים עם $$,u=\ln x,\ v'=x^n$$
 מכאן
 $$.u'=\frac{1}{x},\ v=\frac{x^{n+1}}{n+1}$$
@@ -16,7 +17,17 @@ $$.u'=\frac{1}{x},\ v=\frac{x^{n+1}}{n+1}$$
     \int x^{n}\ln xdx&=\ \frac{x^{n+1}}{n+1}\ln x-\frac{1}{n+1}\int\frac{x^{n+1}}{x}dx\\
     &=\ \frac{x^{n+1}}{n+1}\ln x-\frac{x^{n+1}}{(n+1)^2}+C.
 \end{align*}
-%\begin{align*}
-%\boxed{\frac{x^{n+1}}{n+1}\ln x-\frac{x^{n+1}}{\lr{n+1}^2}+C}
-%\end{align*}
+
+\textbf{המקרה $n=-1$.}
+כאן אי אפשר להשתמש בנוסחה הקודמת, כי
+$n+1=0$.
+הפונקציה היא
+$\frac{\ln x}{x}$,
+ובהצבה
+$t=\ln x$,
+$dt=\frac{dx}{x}$
+מתקבל
+\begin{align*}
+\int \frac{\ln x}{x}\,dx=\int t\,dt=\frac{t^2}{2}+C=\frac{\lr{\ln x}^2}{2}+C.
+\end{align*}
 \end{solbox}
