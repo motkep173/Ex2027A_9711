@@ -37,6 +37,8 @@
 - דף פרטי ב-claude.ai (בחשבון האישי של המרצה האחראי): https://claude.ai/artifact/515sbgsiyAeNpymwnhnBt5. בו הוא מאשר כל רמז וכל פתרון, רשמי או כזה שכתב Claude.
 - הסימונים נשמרים במסד הנתונים של הדף, באוסף `reviews`, מסמך לכל כרטיס (מזהה הכרטיס כמו באתר, למשל `seq-007b`). השדות: `status` (ok / problem / unsure / fixed / remove), `comment`, `hintStatus` (ok / problem / fixed), `hintComment`, ו-`claudeNote` / `hintClaudeNote` להסבר מה תוקן.
 - **בנייה:** `python3 tools/build_review.py ../exercises-9711 <קובץ>`, ופרסום לאותה כתובת (`url`). הקובץ כולל מקורות ושאלות מוצעות, ולכן לא נשמר ב-git.
+- **המלצות לסעיפים (מ-28.12.2026):** הקובץ `exercises/review-recs.json` ב-repo הפרטי: לכל כרטיס `rec` (keep / star / fix / time / drop), `why` ו-`lec` (מספר הרצאה). הדף מציג אותן, מסנן לפיהן, ויש בו כפתור שמסמן "הורד" לכל מה שמומלץ להוריד. עם `--topic=אינטגרלים` הדף נפתח על הנושא הזה.
+- סימון `remove` אפשרי בכל סעיף, גם בשאלות שכבר במאגר. סעיף שסומן כך נחשב גמור.
 - **"תיישם את הסימונים":**
   1. קוראים את `reviews`.
   2. לכל `problem` / `unsure` עם הערה, ולכל רמז `problem`, מתקנים את קובץ השאלה (מוצעת: ב-repo הפרטי).
