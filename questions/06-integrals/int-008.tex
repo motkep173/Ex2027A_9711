@@ -7,7 +7,13 @@
 חשבו את האינטגרל
 $\ds \int \frac{dx}{\sqrt{9-x^2}}$
 \begin{solbox}
-ניתן להוציא
+הביטוי דומה לאינטגרל המוכר
+$$,\int\frac{dx}{\sqrt{1-x^2}}=\arcsin(x)+C$$
+אלא שכאן מופיע בשורש
+$9$
+במקום
+$1$.
+לכן נוציא
 $9$
 מהשורש:
 $$.\sqrt{9-x^2}=\sqrt{9\lr{1-\frac{x^2}{9}}}=3\sqrt{1-\lr{\frac{x}{3}}^2}$$
@@ -21,7 +27,7 @@ $dx=3\,dt$,
 &=\int \frac{dx}{3\sqrt{1-\lr{\frac{x}{3}}^2}}
 =\int \frac{3\,dt}{3\sqrt{1-t^2}}\\
 &=\int \frac{dt}{\sqrt{1-t^2}}
-=\arcsin t+C
+=\arcsin(t)+C
 =\arcsin\lr{\frac{x}{3}}+C.
 \end{align*}
 \end{solbox}

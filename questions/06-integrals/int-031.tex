@@ -5,29 +5,29 @@
 % solution: full
 % ==================================================================
 מצאו פונקציה קדומה לפונקציה
-$\ds f(x)=x^{n}\ln x$
+$\ds f(x)=x^{n}\ln(x)$
 \hint{השתמשו באינטגרציה בחלקים, וגזרו את הגורם הלוגריתמי. שימו לב לערך של $n$ שדורש טיפול נפרד.}
 \begin{solbox}
 \textbf{המקרה $n\ne-1$.}
-נבצע אינטגרציה בחלקים עם $$,u=\ln x,\ v'=x^n$$
+נבצע אינטגרציה בחלקים עם $$,u=\ln(x),\ v'=x^n$$
 מכאן
 $$.u'=\frac{1}{x},\ v=\frac{x^{n+1}}{n+1}$$
 מתקיים
 \begin{align*}
-    \int x^{n}\ln xdx&=\ \frac{x^{n+1}}{n+1}\ln x-\frac{1}{n+1}\int\frac{x^{n+1}}{x}dx\\
-    &=\ \frac{x^{n+1}}{n+1}\ln x-\frac{x^{n+1}}{(n+1)^2}+C.
+    \int x^{n}\ln(x)\,dx&=\ \frac{x^{n+1}}{n+1}\ln(x)-\frac{1}{n+1}\int\frac{x^{n+1}}{x}dx\\
+    &=\ \frac{x^{n+1}}{n+1}\ln(x)-\frac{x^{n+1}}{(n+1)^2}+C.
 \end{align*}
 
 \textbf{המקרה $n=-1$.}
 כאן אי אפשר להשתמש בנוסחה הקודמת, כי
 $n+1=0$.
 הפונקציה היא
-$\frac{\ln x}{x}$,
+$\frac{\ln(x)}{x}$,
 ובהצבה
-$t=\ln x$,
+$t=\ln(x)$,
 $dt=\frac{dx}{x}$
 מתקבל
 \begin{align*}
-\int \frac{\ln x}{x}\,dx=\int t\,dt=\frac{t^2}{2}+C=\frac{\lr{\ln x}^2}{2}+C.
+\int \frac{\ln(x)}{x}\,dx=\int t\,dt=\frac{t^2}{2}+C=\frac{\lr{\ln(x)}^2}{2}+C.
 \end{align*}
 \end{solbox}

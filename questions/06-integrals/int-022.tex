@@ -5,32 +5,32 @@
 % solution: full
 % ==================================================================
 מצאו פונקציה קדומה לפונקציה
-$\ds f(x)=x(\ln x)^2$
+$\ds f(x)=x(\ln(x))^2$
 \hint{השתמשו באינטגרציה בחלקים פעמיים, ובכל פעם גזרו את הגורם הלוגריתמי.}
 \begin{solbox}
 נבצע אינטגרציה בחלקים פעמיים. תחילה נסמן
-$$,u=\lr{\ln x}^2,\ v'=x$$
+$$,u=\lr{\ln(x)}^2,\ v'=x$$
 מכאן
-$$,u'=\frac{2\ln x}{x},\ v=\frac{x^2}{2}$$
+$$,u'=\frac{2\ln(x)}{x},\ v=\frac{x^2}{2}$$
 ולכן
 \begin{align*}
-\int x\lr{\ln x}^2\,dx
-=\frac{x^2}{2}\lr{\ln x}^2-\int \frac{x^2}{2}\cdot\frac{2\ln x}{x}\,dx
-=\frac{x^2}{2}\lr{\ln x}^2-\int x\ln x\,dx.
+\int x\lr{\ln(x)}^2\,dx
+=\frac{x^2}{2}\lr{\ln(x)}^2-\int \frac{x^2}{2}\cdot\frac{2\ln(x)}{x}\,dx
+=\frac{x^2}{2}\lr{\ln(x)}^2-\int x\ln(x)\,dx.
 \end{align*}
 באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
-$$,u=\ln x,\ v'=x$$
+$$,u=\ln(x),\ v'=x$$
 מכאן
 $$,u'=\frac{1}{x},\ v=\frac{x^2}{2}$$
 ולכן
 \begin{align*}
-\int x\ln x\,dx
-=\frac{x^2}{2}\ln x-\int \frac{x^2}{2}\cdot\frac1x\,dx
-=\frac{x^2}{2}\ln x-\frac12\int x\,dx
-=\frac{x^2}{2}\ln x-\frac{x^2}{4}+C.
+\int x\ln(x)\,dx
+=\frac{x^2}{2}\ln(x)-\int \frac{x^2}{2}\cdot\frac1x\,dx
+=\frac{x^2}{2}\ln(x)-\frac12\int x\,dx
+=\frac{x^2}{2}\ln(x)-\frac{x^2}{4}+C.
 \end{align*}
 בסך הכול קיבלנו
 \begin{align*}
-\boxed{\int x\lr{\ln x}^2\,dx=\frac{x^2}{2}\lr{\ln x}^2-\frac{x^2}{2}\ln x+\frac{x^2}{4}+C}
+\boxed{\int x\lr{\ln(x)}^2\,dx=\frac{x^2}{2}\lr{\ln(x)}^2-\frac{x^2}{2}\ln(x)+\frac{x^2}{4}+C}
 \end{align*}
 \end{solbox}

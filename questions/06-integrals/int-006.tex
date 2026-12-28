@@ -5,21 +5,21 @@
 % solution: full
 % ==================================================================
 חשבו את האינטגרל
-$\ds \int \tan x \, dx$
-\hint{כתבו את $\tan x$ כמנה ושימו לב שהמונה הוא, עד כדי סימן, הנגזרת של המכנה.}
+$\ds \int \tan(x) \, dx$
+\hint{כתבו את $\tan(x)$ כמנה ושימו לב שהמונה הוא, עד כדי סימן, הנגזרת של המכנה.}
 \begin{solbox}
 נציג
-$$.\int \tan x\,dx=\int \frac{\sin x}{\cos x}\,dx$$
+$$.\int \tan(x)\,dx=\int \frac{\sin(x)}{\cos(x)}\,dx$$
 נשים לב כי הקשר בין המונה למכנה הוא
-$\lr{\cos x}'=-\sin x$,
+$\lr{\cos(x)}'=-\sin(x)$,
 כלומר המונה הוא, עד כדי סימן, הנגזרת של המכנה. ולכן
 \begin{align*}
-\int \frac{\sin x}{\cos x}\,dx=-\int \frac{\lr{\cos x}'}{\cos x}\,dx=-\ln\abs{\cos x}+C.
+\int \frac{\sin(x)}{\cos(x)}\,dx=-\int \frac{\lr{\cos(x)}'}{\cos(x)}\,dx=-\ln\abs{\cos(x)}+C.
 \end{align*}
 אפשר גם לכתוב זאת בהצבה
-$u=\cos x$,
-$du=-\sin x\,dx$:
+$u=\cos(x)$,
+$du=-\sin(x)\,dx$:
 \begin{align*}
-\int \frac{\sin x}{\cos x}\,dx=-\int \frac{du}{u}=-\ln|u|+C=-\ln\abs{\cos x}+C.
+\int \frac{\sin(x)}{\cos(x)}\,dx=-\int \frac{du}{u}=-\ln|u|+C=-\ln\abs{\cos(x)}+C.
 \end{align*}
 \end{solbox}
