@@ -1,4 +1,5 @@
 <title>בדיקת מאגר התרגילים</title>
+<meta name="claude:search" content="דף בדיקה של מאגר תרגילים בחדו״א: כרטיס לכל סעיף עם הרמז והפתרון, כפתורי אישור, תיקון והורדה, וסינון לפי נושא, מצב, המלצה והרצאה.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap">
 <style>
@@ -68,7 +69,7 @@ select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; b
 .card[data-status="fixed"] { border-color: var(--fix); }
 /* Suggested questions (written to close gaps against the exam bank) sit on pink until approved or removed */
 .card.suggested { border-color: var(--pink); box-shadow: inset 0 0 0 1px var(--pink); background: var(--pink-soft); }
-.card.suggested[data-status="remove"] { opacity: 0.6; }
+.card[data-status="remove"] { opacity: 0.6; }
 .lock { font-size: 0.8rem; font-weight: 700; padding: 0 9px; border-radius: 999px; background: var(--good); color: var(--sheet); }
 .card.locked { border-color: var(--good); background: var(--good-soft); }
 .chip.sugg { background: var(--pink); color: var(--sheet); }
@@ -82,6 +83,12 @@ select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; b
 .pre.wrong { background: var(--bad-soft); color: var(--bad); }
 .pre.check { background: var(--warn-soft); color: var(--warn); }
 .pre .fixline { margin-top: 4px; }
+.rec { border-radius: 8px; padding: 6px 12px; font-size: 0.92rem; background: var(--accent-soft); }
+.rec[data-r="keep"] { background: var(--good-soft); color: var(--good); }
+.rec[data-r="drop"] { background: var(--pink-soft); color: var(--pink-ink); border: 1px solid var(--pink); }
+.rec[data-r="fix"] { background: var(--bad-soft); color: var(--bad); }
+.rec[data-r="star"], .rec[data-r="time"] { background: var(--warn-soft); color: var(--warn); }
+.bulk { border: 1px solid var(--pink); color: var(--pink-ink); background: var(--sheet); border-radius: 6px; padding: 8px 16px; cursor: pointer; font-weight: 700; justify-self: start; }
 .auto { font-size: 0.8rem; color: var(--muted); }
 .qtext { overflow-wrap: anywhere; }
 .qtext .intro { margin-bottom: 0.6em; }
@@ -129,7 +136,7 @@ mjx-utext[variant="-explicitFont"] { width: auto !important; }
 /* Wide display math starts at its left edge and scrolls, instead of centering past the reachable edge. */
 mjx-container[display="true"] { display: flex !important; min-width: 0 !important; overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 0.2em; }
 mjx-container[display="true"] > mjx-math { margin-inline: auto !important; flex: none; }
-@media (max-width: 480px) { .card { padding: 14px; } .count { margin-inline-start: 0; flex-basis: 100%; } }
+@media (max-width: 480px) { .bar { position: static; } .card { padding: 14px; } .count { margin-inline-start: 0; flex-basis: 100%; } }
 </style>
 
 <div class="wrap" dir="rtl" lang="he">
@@ -166,10 +173,22 @@ mjx-container[display="true"] > mjx-math { margin-inline: auto !important; flex:
       </select>
       <label for="f-topic" hidden>נושא</label>
       <select id="f-topic"></select>
+      <label for="f-rec" hidden>ההמלצה של Claude</label>
+      <select id="f-rec">
+        <option value="">כל ההמלצות</option>
+        <option value="keep">מומלץ להשאיר</option>
+        <option value="star">מומלץ עם כוכבית</option>
+        <option value="fix">להשאיר ולתקן פתרון</option>
+        <option value="time">רק אם נשאר זמן</option>
+        <option value="drop">מומלץ להוריד</option>
+      </select>
+      <label for="f-lec" hidden>הרצאה</label>
+      <select id="f-lec"><option value="">כל ההרצאות</option></select>
       <span class="count" id="count"></span>
     </div>
   </header>
   <div class="banner" id="banner" hidden>השמירה לא זמינה בתצוגה הזו, ולכן אפשר לעיין ברמזים ובפתרונות אבל לא לסמן אותם.</div>
+  <button type="button" class="bulk" id="bulk" hidden></button>
   <main id="list" class="wrap" style="padding:0"></main>
 </div>
 
@@ -221,7 +240,7 @@ const $ = id => document.getElementById(id);
 const statusOf = id => (reviews[id] && reviews[id].status) || "todo";
 const hintStatusOf = id => (reviews[id] && reviews[id].hintStatus) || "todo";
 // Finished: the reviewer approved the solution (or chose to drop the part) and, when there is a hint, approved it too.
-const isDone = it => ["ok", "remove"].includes(statusOf(it.id)) && (!it.hint || hintStatusOf(it.id) === "ok");
+const isDone = it => statusOf(it.id) === "remove" || (statusOf(it.id) === "ok" && (!it.hint || hintStatusOf(it.id) === "ok"));
 function el(tag, cls, htmlText) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -231,7 +250,22 @@ function el(tag, cls, htmlText) {
 
 $("f-topic").append(new Option("כל הנושאים", ""), ...D.topics.filter(t => ITEMS.some(i => i.topic === t)).map(t => new Option(t, t)));
 
+if (D.start) $("f-topic").value = D.start;
+const REC = { keep: "להשאיר", star: "להשאיר עם כוכבית", fix: "להשאיר, ולתקן את הפתרון", time: "רק אם נשאר זמן", drop: "להוריד" };
+// The recommendation and lecture filters appear only when the shown topic has recommendations.
+function recFilters() {
+  const t = $("f-topic").value, its = ITEMS.filter(i => i.rec && (!t || i.topic === t));
+  const lecs = [...new Set(its.map(i => i.lec).filter(Boolean))].sort((a, b) => a - b), old = $("f-lec").value;
+  $("f-lec").replaceChildren(new Option("כל ההרצאות", ""), ...lecs.map(n => new Option("הרצאה " + n, n)));
+  $("f-lec").value = lecs.includes(+old) ? old : "";
+  $("f-rec").hidden = $("f-lec").hidden = !its.length;
+  if (!its.length) $("f-rec").value = "";
+}
+recFilters();
+
+// The counters follow the chosen topic.
 function renderProgress() {
+  const T = $("f-topic").value, ITEMS = T ? D.items.filter(i => i.topic === T) : D.items;
   const n = { ok: 0, problem: 0, unsure: 0, fixed: 0, remove: 0, todo: 0 };
   ITEMS.forEach(i => { n[statusOf(i.id)] = (n[statusOf(i.id)] || 0) + 1; });
   $("progress").replaceChildren(...["ok", "fixed", "unsure", "problem", "remove"].map(k => {
@@ -250,6 +284,8 @@ function renderProgress() {
 function matches(it) {
   const f = $("f-status").value, t = $("f-topic").value, k = $("f-kind").value, s = statusOf(it.id);
   if (t && it.topic !== t) return false;
+  if ($("f-rec").value && it.rec !== $("f-rec").value) return false;
+  if ($("f-lec").value && String(it.lec) !== $("f-lec").value) return false;
   if (k === "suggested" ? !it.suggested : k && (k === "official") !== it.official) return false;
   if (f === "suggested") return !!it.suggested;
   if (f === "suggtodo") return !!it.suggested && s === "todo";
@@ -277,6 +313,11 @@ function card(it) {
   head.prepend(lock);
   c.append(head);
   if (it.where) c.append(el("div", "where", "שאלה חדשה שנכתבה כדי לסגור פער מול מאגר המבחנים. " + it.where));
+  if (it.rec) {
+    const p = el("div", "rec", `<b>ההמלצה של Claude: ${REC[it.rec]}</b>${it.why ? ". " + it.why : ""}`);
+    p.dataset.r = it.rec; c.append(p);
+    if (it.lec) head.append(el("span", "chip", "הרצאה " + it.lec));
+  }
   if (it.pre === "wrong" || it.pre === "check") {
     const p = el("div", "pre " + it.pre, `<b>${it.pre === "wrong" ? "חשד לטעות (בדיקה אוטומטית)" : "לבדוק בעיון (בדיקה אוטומטית)"}</b>${it.preReason}`);
     if (it.preFix) p.append(el("div", "fixline", "הצעה: " + it.preFix));
@@ -321,8 +362,7 @@ function card(it) {
   const claude = el("div", "claude"); claude.hidden = true; c.append(claude);
 
   const actions = el("div", "actions");
-  // Suggested questions get a fourth choice: drop this part from the bank.
-  const btns = (it.suggested ? ["ok", "problem", "unsure", "remove"] : ["ok", "problem", "unsure"]).map(s => {
+  const btns = ["ok", "problem", "unsure", "remove"].map(s => {
     const b = el("button", "act", { ok: "✓ תקין", problem: "✗ יש בעיה", unsure: "? לא בטוח", remove: "🗑 הורד מהמאגר" }[s]);
     b.type = "button"; b.dataset.s = s; b.disabled = !db;
     b.addEventListener("click", () => save(it.id, { status: s }));
@@ -398,6 +438,10 @@ function renderList() {
   cards.clear(); shown = 0;
   current = ITEMS.filter(matches);
   $("count").textContent = `מוצגים ${current.length}`;
+  // One button for the whole "drop" list; nothing already marked is touched.
+  const b = $("bulk"), n = current.filter(i => statusOf(i.id) === "todo").length;
+  b.hidden = !(db && $("f-rec").value === "drop" && n);
+  b.dataset.armed = ""; b.disabled = false; b.textContent = `🗑 לסמן „הורד” לכל ${n} הסעיפים שמוצגים ועוד לא סומנו`;
   const list = $("list");
   list.replaceChildren();
   if (!current.length) { list.append(el("p", "empty", "אין שאלות במצב הזה. בחרו מצב, נושא או סוג פתרון אחר.")); return; }
@@ -417,7 +461,16 @@ function page() {
 }
 
 $("f-status").addEventListener("change", renderList);
-$("f-topic").addEventListener("change", renderList);
+$("f-topic").addEventListener("change", () => { recFilters(); renderProgress(); renderList(); });
+$("f-rec").addEventListener("change", renderList);
+$("f-lec").addEventListener("change", renderList);
+$("bulk").addEventListener("click", async () => {
+  const b = $("bulk"), todo = current.filter(i => statusOf(i.id) === "todo");
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = `לחיצה נוספת לאישור: להוריד ${todo.length} סעיפים`; return; }
+  b.disabled = true;
+  for (const [k, i] of todo.entries()) { b.textContent = `מסמן ${k + 1} מתוך ${todo.length}…`; await save(i.id, { status: "remove" }); }
+  renderList();
+});
 $("f-kind").addEventListener("change", renderList);
 renderProgress();
 $("list").append(el("p", "empty", "טוען את הסימונים שלך…"));

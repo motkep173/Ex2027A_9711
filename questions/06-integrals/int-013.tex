@@ -5,27 +5,42 @@
 % solution: full
 % ==================================================================
 חשבו את האינטגרל
-$\ds \int x^2\cos(2x)dx$
-\hint{השתמשו באינטגרציה בחלקים פעמיים, ובכל פעם גזרו את החזקה של $x$.}
+$\ds \int x^2\cos(2x)\,dx$,
+ומצאו את הפונקציה הקדומה $F$ של $f(x)=x^2\cos(2x)$ המקיימת $F(0)=1$.
+\hint{השתמשו באינטגרציה בחלקים פעמיים, ובכל פעם גזרו את החזקה של $x$. את הקבוע $C$ קובעים לפי התנאי $F(0)=1$.}
 \begin{solbox}
-נשתמש באינטגרציה בחלקים פעמיים
-(השלימו בעצמכם את הפרטים מהו
-$u$
-ומהו
-$v'$
-בשתי האינטגרציות).
-\begin{align*}
-,\int x^2\cos\lr{2x}\,dx
-&=\frac{x^2}{2}\sin\lr{2x}-\int x\sin\lr{2x}\,dx\\
-,\int x\sin\lr{2x}\,dx
-&=-\frac{x}{2}\cos\lr{2x}+\frac14\sin\lr{2x}+C
-\end{align*}
+נשתמש באינטגרציה בחלקים פעמיים. תחילה נסמן
+$$,u=x^2,\ v'=\cos\lr{2x}$$
+מכאן
+$$,u'=2x,\ v=\frac12\sin\lr{2x}$$
 ולכן
 \begin{align*}
-.\int x^2\cos\lr{2x}\,dx
-&=\frac{x^2}{2}\sin\lr{2x}+\frac{x}{2}\cos\lr{2x}-\frac14\sin\lr{2x}+C
+\int x^2\cos\lr{2x}\,dx
+&=\frac{x^2}{2}\sin\lr{2x}-\int x\sin\lr{2x}\,dx.
 \end{align*}
-%\begin{align*}
-%\boxed{\frac{x^2}{2}\sin\lr{2x}+\frac{x}{2}\cos\lr{2x}-\frac14\sin\lr{2x}+C}
-%\end{align*}
+באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
+$$,u=x,\ v'=\sin\lr{2x}$$
+מכאן
+$$,u'=1,\ v=-\frac12\cos\lr{2x}$$
+ולכן
+\begin{align*}
+\int x\sin\lr{2x}\,dx
+&=-\frac{x}{2}\cos\lr{2x}+\frac12\int \cos\lr{2x}\,dx\\
+&=-\frac{x}{2}\cos\lr{2x}+\frac14\sin\lr{2x}+C.
+\end{align*}
+נציב בחזרה, ונקבל את כל הפונקציות הקדומות:
+\begin{align*}
+\boxed{\int x^2\cos\lr{2x}\,dx=\frac{x^2}{2}\sin\lr{2x}+\frac{x}{2}\cos\lr{2x}-\frac14\sin\lr{2x}+C}
+\end{align*}
+
+\textbf{הקדומה המקיימת $F(0)=1$.}
+יש אינסוף פונקציות קדומות, אחת לכל
+$C$,
+והתנאי קובע איזו מהן מתאימה. נציב
+$x=0$:
+$$.1=F(0)=\frac{0^2}{2}\sin(0)+\frac{0}{2}\cos(0)-\frac14\sin(0)+C=C$$
+לכן
+\begin{align*}
+\boxed{F(x)=\frac{x^2}{2}\sin\lr{2x}+\frac{x}{2}\cos\lr{2x}-\frac14\sin\lr{2x}+1}
+\end{align*}
 \end{solbox}

@@ -14,6 +14,10 @@ From the private repository it reads:
   exercises/review-snapshot.json per card: the content the reviewer last saw, and the automatic check
                                  (pre, preReason, preFix). Updated with --snapshot (see below).
 
+  exercises/review-recs.json     per card (optional): Claude's recommendation {rec, why, lec}, shown on the card
+
+With --topic=NAME the page opens on that topic.
+
     python3 tools/build_review.py ../exercises-9711 --changed     lists the cards whose hint, text or
                                                                   solution differ from the snapshot
     python3 tools/build_review.py ../exercises-9711 --snapshot    stores the current content as the snapshot
@@ -58,6 +62,8 @@ def items(private):
     src = sources(private)
     snap_path = os.path.join(private, 'exercises', 'review-snapshot.json')
     snap = json.load(open(snap_path, encoding='utf-8')) if os.path.exists(snap_path) else {}
+    recs_path = os.path.join(private, 'exercises', 'review-recs.json')
+    recs = json.load(open(recs_path, encoding='utf-8')) if os.path.exists(recs_path) else {}
     out = []
     for c in cards:
         suffix = c['id'][len(c['qid']):]
@@ -76,6 +82,8 @@ def items(private):
             it['suggested'] = True
             it['where'] = (f'<br><span class="qid" dir="ltr">exercises/suggested/'
                            f'{folder[c["qid"]]}/{c["qid"]}.tex</span>')
+        if c['id'] in recs:
+            it.update({k: recs[c['id']][k] for k in ('rec', 'why', 'lec')})
         old = snap.get(c['id'])
         if old and old.get('digest') == digest(it):   # the automatic check still describes this content
             it.update({k: old.get(k, '') for k in ('pre', 'preReason', 'preFix')})
@@ -109,7 +117,10 @@ def main():
     for it in its:
         if it['topic'] not in topics:
             topics.append(it['topic'])
-    data = json.dumps({'items': its, 'topics': topics}, ensure_ascii=False, separators=(',', ':'))
+    start = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--topic=')), '')
+    if start and start not in topics:
+        raise SystemExit(f'unknown topic: {start}')
+    data = json.dumps({'items': its, 'topics': topics, 'start': start}, ensure_ascii=False, separators=(',', ':'))
     data = data.replace('</', '<\\/')
     tpl = open(os.path.join(HERE, 'tools', 'review-template.html'), encoding='utf-8').read()
     target = args[1] if len(args) > 1 else os.path.join(HERE, 'build', 'review.html')
