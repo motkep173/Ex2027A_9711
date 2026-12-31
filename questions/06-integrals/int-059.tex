@@ -1,0 +1,43 @@
+% ==================================================================
+% id:       int-059
+% topic:    אינטגרלים
+% subtopic: הצבה (החלפת משתנים)
+% order:    13
+% solution: full
+% ==================================================================
+\challenge{}חשבו את האינטגרל
+$\ds\int x\arcsin(x)\,dx$ (בקטע $(-1,1)$)
+\hint{נסו אינטגרציה בחלקים.}
+\begin{solbox}
+נרצה לחשב את האינטגרל
+\[\int x\arcsin(x)\,dx.\]
+\textbf{אינטגרציה בחלקים.} יש כאן מכפלה, ובנגזרת של $\arcsin(x)$ כבר אין פונקציה הופכית. לכן נסמן
+\[u=\arcsin(x),\quad v'=x,\]
+ומכאן
+\[u'=\frac{1}{\sqrt{1-x^2}},\quad v=\frac{x^2}{2}.\]
+נקבל
+\begin{align*}
+\int \role{x}{v'}\,\role{\arcsin(x)}{u}\,dx&=\role{\arcsin(x)}{u}\cdot\role{\frac{x^2}{2}}{v}-\int\role{\frac{x^2}{2}}{v}\cdot\role{\frac{1}{\sqrt{1-x^2}}}{u'}\,dx\\
+&=\frac{x^2}{2}\arcsin(x)-\frac12\int\frac{x^2}{\sqrt{1-x^2}}\,dx.
+\end{align*}
+\textbf{האינטגרל שנשאר.} מופיע בו $\sqrt{1-x^2}$, ולכן נבצע הצבה
+\[x=\sin(t),\]
+כאשר $t\in\lr{-\frac\pi2,\frac\pi2}$. מכאן
+\[dx=\cos(t)\,dt.\]
+בקטע הזה $\cos(t)>0$, ולכן $\sqrt{1-x^2}=\cos(t)$. נקבל
+\begin{align*}
+\int\frac{x^2}{\sqrt{1-x^2}}\,dx&=\int\frac{\sin^2(t)}{\cos(t)}\cdot\cos(t)\,dt\\
+&=\int\sin^2(t)\,dt.
+\end{align*}
+נשתמש בזהות $\sin^2(t)=\frac{1-\cos(2t)}{2}$, שמורידה את החזקה:
+\begin{align*}
+\int\sin^2(t)\,dt&=\int\frac12\,dt-\int\frac{\cos(2t)}{2}\,dt\\
+&=\frac t2-\frac{\sin(2t)}{4}+C.
+\end{align*}
+כדי לחזור ל-$x$, נשתמש ב-$t=\arcsin(x)$ ובזהות
+\[\sin(2t)=2\sin(t)\cos(t)=2x\sqrt{1-x^2}.\]
+לכן
+\[\int\frac{x^2}{\sqrt{1-x^2}}\,dx=\frac12\arcsin(x)-\frac x2\sqrt{1-x^2}+C.\]
+\textbf{התוצאה.} נציב בחזרה בתוצאה של האינטגרציה בחלקים, ונקבל
+\[\int x\arcsin(x)\,dx=\frac{x^2}{2}\arcsin(x)-\frac14\arcsin(x)+\frac x4\sqrt{1-x^2}+C.\]
+\end{solbox}

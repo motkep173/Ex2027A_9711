@@ -1,6 +1,6 @@
 # קטלוג מאגר השאלות
 
-נוצר אוטומטית ע"י `make_bank.py`. סה"כ **151** שאלות.
+נוצר אוטומטית ע"י `make_bank.py`. סה"כ **176** שאלות.
 
 
 ## מספרים ממשיים (7)
@@ -183,3 +183,33 @@
 | [app-021](questions/05-derivative-applications/app-021.tex) | פולינום טיילור | מלא | רוצים לקרב את הערך של $\sqrt{18}$ על ידי קירוב מקלורן מסדר $1$ (לינארי… |
 | [app-032](questions/05-derivative-applications/app-032.tex) | פולינום טיילור | מלא | הוכיחו, בעזרת פולינומי מקלורן ושארית לגרנז׳, שלכל $x>0$ מתקיים $$.1+\f… |
 | [app-056](questions/05-derivative-applications/app-056.tex) | פולינום טיילור | מלא | מצאו קירוב ל-$e$ עם שגיאה הקטנה מ-$\frac{1}{1000}$. (מותר להשתמש בכך ש… |
+
+## אינטגרלים (25)
+
+| מזהה | תת־נושא | פתרון | התחלת השאלה |
+|---|---|---|---|
+| [int-018](questions/06-integrals/int-018.tex) | פונקציה קדומה ואינטגרלים מיידיים | מלא | חשבו את האינטגרל $ \int(3x^2 + 6x - 2) \, dx$ |
+| [int-029](questions/06-integrals/int-029.tex) | פונקציה קדומה ואינטגרלים מיידיים | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\sin(2x)+x^2+5$ |
+| [int-014](questions/06-integrals/int-014.tex) | פונקציה קדומה ואינטגרלים מיידיים | מלא | חשבו את האינטגרל $ \int \lr{1+\sqrt[3]{x^2}}^2\, dx$ |
+| [int-016](questions/06-integrals/int-016.tex) | פונקציה קדומה ואינטגרלים מיידיים | מלא | חשבו את האינטגרל $ \int \frac{\lr{\sqrt{2x}-\sqrt[3]{3x}}^{2}}{x}\,dx$ |
+| [int-003](questions/06-integrals/int-003.tex) | פונקציה קדומה ואינטגרלים מיידיים | מלא | חשבו את האינטגרל $ \int \cos^2(x) \, dx$ |
+| [int-007](questions/06-integrals/int-007.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int x^{2}e^{-2x}\,dx$ |
+| [int-013](questions/06-integrals/int-013.tex) | אינטגרציה בחלקים | מלא | מצאו פונקציה קדומה $F$ של $f(x)=x^2\cos(2x)$ המקיימת $F(0)=1$. |
+| [int-042](questions/06-integrals/int-042.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int x\arctan(x)\,dx$ |
+| [int-022](questions/06-integrals/int-022.tex) | אינטגרציה בחלקים | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=x(\ln(x))^2$ |
+| [int-031](questions/06-integrals/int-031.tex) | אינטגרציה בחלקים | מלא | יהי $n\ge1$ טבעי. מצאו פונקציה קדומה לפונקציה $ f(x)=x^{n}\ln(x)$ |
+| [int-011](questions/06-integrals/int-011.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int \e^{4x}\sin(2x) \, dx$ |
+| [int-017](questions/06-integrals/int-017.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int \arctan(2x)dx$ |
+| [int-006](questions/06-integrals/int-006.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \tan(x) \, dx$ |
+| [int-024](questions/06-integrals/int-024.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{x(\ln(x))^2}$ |
+| [int-008](questions/06-integrals/int-008.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \frac{dx}{\sqrt{9-x^2}}$ |
+| [int-057](questions/06-integrals/int-057.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int\frac{dx}{\sqrt x\,(1+x)}$ |
+| [int-020](questions/06-integrals/int-020.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \sin^3(x)\cos^8(x)\,dx$ |
+| [int-005](questions/06-integrals/int-005.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \frac{dx}{\lr{1-x^{2}}^{3/2}}$ |
+| [int-058](questions/06-integrals/int-058.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int\frac{\sqrt{1-x^2}}{x^2}\,dx$ (בקטע $(0,1)$) |
+| [int-027](questions/06-integrals/int-027.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=e^{\sqrt{x}}$ |
+| [int-001](questions/06-integrals/int-001.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int e^{2x}\sin\lr{e^x}\,dx$ |
+| [int-009](questions/06-integrals/int-009.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \sin(\ln(x))dx$ |
+| [int-026](questions/06-integrals/int-026.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{… |
+| [int-023](questions/06-integrals/int-023.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\lr{\arcsin(x)}^{2}$ |
+| [int-059](questions/06-integrals/int-059.tex) | הצבה (החלפת משתנים) | מלא | \challenge{}חשבו את האינטגרל $ \int x\arcsin(x)\,dx$ (בקטע $(-1,1)$) |

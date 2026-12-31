@@ -1,0 +1,31 @@
+% ==================================================================
+% id:       int-042
+% topic:    אינטגרלים
+% subtopic: אינטגרציה בחלקים
+% order:    3
+% solution: full
+% ==================================================================
+חשבו את האינטגרל
+$\ds\int x\arctan(x)\,dx$
+\begin{solbox}
+נרצה לחשב את האינטגרל
+\[\int x\arctan(x)\,dx.\]
+נחשוד באינטגרציה בחלקים: יש כאן מכפלה, והנגזרת של אחת הפונקציות, $\arctan(x)$, פשוטה יותר מהפונקציה עצמה. לכן נסמן
+\[u=\arctan(x),\quad v'=x,\]
+ומכאן
+\[u'=\frac{1}{1+x^2},\quad v=\frac{x^2}{2}.\]
+נקבל
+\begin{align*}
+\int \role{x}{v'}\,\role{\arctan(x)}{u}\,dx&=\role{\arctan(x)}{u}\cdot\role{\frac{x^2}{2}}{v}-\int\role{\frac{x^2}{2}}{v}\cdot\role{\frac{1}{1+x^2}}{u'}\,dx\\
+&=\frac{x^2}{2}\arctan(x)-\frac12\int\frac{x^2}{1+x^2}\,dx.
+\end{align*}
+באינטגרל שנשאר נוסיף ונחסיר $1$ במונה:
+\[\frac{x^2}{1+x^2}=\frac{1+x^2-1}{1+x^2}=1-\frac{1}{1+x^2}.\]
+לכן
+\begin{align*}
+\int\frac{x^2}{1+x^2}\,dx&=\int1\,dx-\int\frac{1}{1+x^2}\,dx\\
+&=x-\arctan(x)+C.
+\end{align*}
+נציב בחזרה, ונקבל
+\[\int x\arctan(x)\,dx=\frac{x^2}{2}\arctan(x)-\frac x2+\frac12\arctan(x)+C.\]
+\end{solbox}
