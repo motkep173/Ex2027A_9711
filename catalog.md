@@ -1,6 +1,6 @@
 # קטלוג מאגר השאלות
 
-נוצר אוטומטית ע"י `make_bank.py`. סה"כ **176** שאלות.
+נוצר אוטומטית ע"י `make_bank.py`. סה"כ **189** שאלות.
 
 
 ## מספרים ממשיים (7)
@@ -184,7 +184,7 @@
 | [app-032](questions/05-derivative-applications/app-032.tex) | פולינום טיילור | מלא | הוכיחו, בעזרת פולינומי מקלורן ושארית לגרנז׳, שלכל $x>0$ מתקיים $$.1+\f… |
 | [app-056](questions/05-derivative-applications/app-056.tex) | פולינום טיילור | מלא | מצאו קירוב ל-$e$ עם שגיאה הקטנה מ-$\frac{1}{1000}$. (מותר להשתמש בכך ש… |
 
-## אינטגרלים (25)
+## אינטגרלים (38)
 
 | מזהה | תת־נושא | פתרון | התחלת השאלה |
 |---|---|---|---|
@@ -196,20 +196,33 @@
 | [int-007](questions/06-integrals/int-007.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int x^{2}e^{-2x}\,dx$ |
 | [int-013](questions/06-integrals/int-013.tex) | אינטגרציה בחלקים | מלא | מצאו פונקציה קדומה $F$ של $f(x)=x^2\cos(2x)$ המקיימת $F(0)=1$. |
 | [int-042](questions/06-integrals/int-042.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int x\arctan(x)\,dx$ |
+| [int-017](questions/06-integrals/int-017.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int \arctan(2x)dx$ |
 | [int-022](questions/06-integrals/int-022.tex) | אינטגרציה בחלקים | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=x(\ln(x))^2$ |
 | [int-031](questions/06-integrals/int-031.tex) | אינטגרציה בחלקים | מלא | יהי $n\ge1$ טבעי. מצאו פונקציה קדומה לפונקציה $ f(x)=x^{n}\ln(x)$ |
 | [int-011](questions/06-integrals/int-011.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int \e^{4x}\sin(2x) \, dx$ |
-| [int-017](questions/06-integrals/int-017.tex) | אינטגרציה בחלקים | מלא | חשבו את האינטגרל $ \int \arctan(2x)dx$ |
 | [int-006](questions/06-integrals/int-006.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \tan(x) \, dx$ |
 | [int-024](questions/06-integrals/int-024.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{x(\ln(x))^2}$ |
 | [int-008](questions/06-integrals/int-008.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \frac{dx}{\sqrt{9-x^2}}$ |
 | [int-057](questions/06-integrals/int-057.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int\frac{dx}{\sqrt x\,(1+x)}$ |
 | [int-020](questions/06-integrals/int-020.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \sin^3(x)\cos^8(x)\,dx$ |
+| [int-027](questions/06-integrals/int-027.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=e^{\sqrt{x}}$ |
 | [int-005](questions/06-integrals/int-005.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \frac{dx}{\lr{1-x^{2}}^{3/2}}$ |
 | [int-058](questions/06-integrals/int-058.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int\frac{\sqrt{1-x^2}}{x^2}\,dx$ (בקטע $(0,1)$) |
-| [int-027](questions/06-integrals/int-027.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=e^{\sqrt{x}}$ |
 | [int-001](questions/06-integrals/int-001.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int e^{2x}\sin\lr{e^x}\,dx$ |
 | [int-009](questions/06-integrals/int-009.tex) | הצבה (החלפת משתנים) | מלא | חשבו את האינטגרל $ \int \sin(\ln(x))dx$ |
 | [int-026](questions/06-integrals/int-026.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{… |
 | [int-023](questions/06-integrals/int-023.tex) | הצבה (החלפת משתנים) | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\lr{\arcsin(x)}^{2}$ |
 | [int-059](questions/06-integrals/int-059.tex) | הצבה (החלפת משתנים) | מלא | \challenge{}חשבו את האינטגרל $ \int x\arcsin(x)\,dx$ (בקטע $(-1,1)$) |
+| [int-060](questions/06-integrals/int-060.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{x^3}{x^2+1}\,dx$ |
+| [int-004](questions/06-integrals/int-004.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{1}{x^2 - 9} \, dx$ |
+| [int-061](questions/06-integrals/int-061.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{x^2+1}{x^3-x}\,dx$ |
+| [int-030](questions/06-integrals/int-030.tex) | פונקציות רציונליות | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{x(x + 1)^2}$ |
+| [int-002](questions/06-integrals/int-002.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int \frac{dx}{x^{4}-1}$ |
+| [int-012](questions/06-integrals/int-012.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{2x+5}{x^2+4x+5}\,dx$ |
+| [int-064](questions/06-integrals/int-064.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{3x^2+13}{(x+1)\lr{x^2-2x+5}}\,dx$ |
+| [int-010](questions/06-integrals/int-010.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int \frac{dx}{x^{3}+1}$ |
+| [int-063](questions/06-integrals/int-063.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{1}{x\lr{\ln^2(x)+2\ln(x)+2}}\,dx$ |
+| [int-025](questions/06-integrals/int-025.tex) | פונקציות רציונליות | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{x^3}{x^4-5x^2+6}$ |
+| [int-062](questions/06-integrals/int-062.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int\frac{\sin(x)}{\cos^2(x)+3\cos(x)+2}\,dx$ |
+| [int-019](questions/06-integrals/int-019.tex) | פונקציות רציונליות | מלא | חשבו את האינטגרל $ \int \frac{dx}{\sqrt{1+e^{x}}}$ |
+| [int-028](questions/06-integrals/int-028.tex) | פונקציות רציונליות | מלא | מצאו פונקציה קדומה לפונקציה $ f(x)=\frac{1}{3\sin^{2}(x)-4\sin\lr{2x}+… |
