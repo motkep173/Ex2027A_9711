@@ -12,33 +12,41 @@ $\ds f(x)=\frac{x^3}{x^4-5x^2+6}$
 \begin{solbox}
 \unverified
 נרצה לחשב את האינטגרל
-$$.\int \frac{x^3}{x^4-5x^2+6}\,dx$$
-נבצע הצבה
-$u=x^2$,
-ואז
-$du=2x\,dx$
-ו-$x^3\,dx=\frac12u\,du$.
-מכיוון ש-$x^4-5x^2+6=u^2-5u+6=(u-2)(u-3)$,
-$$.\int\frac{x^3}{x^4-5x^2+6}\,dx=\frac12\int\frac{u}{(u-2)(u-3)}\,du$$
-נפרק לשברים חלקיים:
-$\frac{u}{(u-2)(u-3)}=\frac{A}{u-2}+\frac{B}{u-3}$,
-ולאחר מכנה משותף נקבל שהמונים שווים:
-$$.u=A(u-3)+B(u-2)$$
-הצבת
-$u=2$
-נותנת
-$A=-2$,
-והצבת
-$u=3$
-נותנת
-$B=3$.
-לכן
+\[\int\frac{x^3}{x^4-5x^2+6}\,dx.\]
+
+\stage{שלב ראשון}{הצבה}
+במכנה מופיעות רק חזקות של $x^2$, ולכן נבצע הצבה
+\[t=x^2.\]
+מכאן $dt=2x\,dx$, כלומר $x\,dx=\frac12\,dt$. נכתוב $x^3=x^2\cdot x$, ונקבל
 \begin{align*}
-\frac12\int\lr{\frac{-2}{u-2}+\frac{3}{u-3}}du=-\ln|u-2|+\frac32\ln|u-3|+C,
+\int\frac{x^3}{x^4-5x^2+6}\,dx=\int\frac{x^2}{x^4-5x^2+6}\cdot x\,dx=\frac12\int\frac{t}{t^2-5t+6}\,dt.
 \end{align*}
-ובחזרה למשתנה
-$x$:
+
+\stage{שלב שני}{מפרקים את המכנה}
+\[t^2-5t+6=(t-2)(t-3).\]
+
+\stage{שלב שלישי}{מפרקים לשברים חלקיים}
+\[\frac{t}{(t-2)(t-3)}=\frac{A}{t-2}+\frac{B}{t-3}.\]
+לאחר מכנה משותף נקבל
+\[\frac{t}{(t-2)(t-3)}=\frac{A(t-3)+B(t-2)}{(t-2)(t-3)},\]
+ולכן המונים שווים:
+\[t=A(t-3)+B(t-2).\]
+\begin{itemize}
+\item נציב $t=2$: $2=-A$, ולכן $A=-2$.
+\item נציב $t=3$: $3=B$.
+\end{itemize}
+
+\stage{שלב רביעי}{מחשבים את האינטגרלים}
+נציב את $A$ ואת $B$, ונקבל
 \begin{align*}
-\boxed{F(x)=-\ln\abs{x^2-2}+\frac32\ln\abs{x^2-3}+C}
+\frac12\int\frac{t}{(t-2)(t-3)}\,dt
+&=\frac12\lr{-2\int\frac{1}{t-2}\,dt+3\int\frac{1}{t-3}\,dt}\\
+&=-\ln\abs{t-2}+\frac32\ln\abs{t-3}+C.
+\end{align*}
+
+\stage{שלב חמישי}{חוזרים למשתנה $x$}
+נציב $t=x^2$, ונקבל
+\begin{align*}
+\boxed{\int\frac{x^3}{x^4-5x^2+6}\,dx=-\ln\abs{x^2-2}+\frac32\ln\abs{x^2-3}+C}
 \end{align*}
 \end{solbox}

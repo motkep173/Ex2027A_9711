@@ -96,6 +96,10 @@ select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; b
 .qtext .part-letter { font-weight: 700; color: var(--accent); }
 .qtext .part > div { min-width: 0; flex: 1; }
 .qid { font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; direction: ltr; }
+.stage { font-weight: 700; margin: 10px 0 6px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, currentColor 25%, transparent); }
+.stage span { color: #c2570a; }
+@media (prefers-color-scheme: dark) { .stage span { color: #ff9d5c; } }
+.solution ol:has(.stage) { list-style: none; padding-inline-start: 0; }
 .step-item { margin: 0; padding-inline-start: 1.2em; list-style: disc; }
 .qtext p { margin: 0 0 0.4em; }
 .note { font-size: 0.85rem; color: var(--muted); }

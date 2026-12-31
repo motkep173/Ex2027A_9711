@@ -242,6 +242,9 @@ footer { font-size: var(--step--1); color: var(--muted); border-top: 1px solid v
 .part { display: flex; gap: 8px; align-items: baseline; }
 .part-letter { font-weight: 700; color: var(--accent); }
 .part > div { min-width: 0; flex: 1; }
+.stage { font-weight: 700; margin: 10px 0 6px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, currentColor 25%, transparent); }
+.stage span { color: #c2570a; }
+@media (prefers-color-scheme: dark) { .stage span { color: #ff9d5c; } }
 .step-item { margin: 0; padding-inline-start: 1.2em; list-style: disc; }
 .list > *, .q > *, .solution > *, .solution .steps > li { min-width: 0; }   /* wide formulas scroll inside their own box */
 .solution .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; overflow-wrap: anywhere; }

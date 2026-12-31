@@ -11,27 +11,33 @@ $\ds \int\frac{1}{x^2 - 9} \, dx$
 \begin{solbox}
 \unverified
 נרצה לחשב את האינטגרל
-$$.\int\frac{1}{x^2 - 9} \, dx$$
-נפרק לשברים חלקיים:
-$$.\frac{1}{x^2-9}=\frac{1}{(x-3)(x+3)}=\frac{A}{x-3}+\frac{B}{x+3}$$
+\[\int\frac{1}{x^2-9}\,dx.\]
+
+\stage{שלב ראשון}{מפרקים את המכנה}
+זה הפרש ריבועים:
+\[x^2-9=(x-3)(x+3).\]
+
+\stage{שלב שני}{מפרקים לשברים חלקיים}
+נחפש $A$ ו-$B$ כך ש-
+\[\frac{1}{(x-3)(x+3)}=\frac{A}{x-3}+\frac{B}{x+3}.\]
 לאחר מכנה משותף נקבל
-$$,\frac{1}{(x-3)(x+3)}=\frac{A(x+3)+B(x-3)}{(x-3)(x+3)}$$
+\[\frac{1}{(x-3)(x+3)}=\frac{A(x+3)+B(x-3)}{(x-3)(x+3)},\]
 ולכן המונים שווים:
-$$.1=A(x+3)+B(x-3)$$
-הצבת
-$x=3$
-נותנת
-$A=\frac16$,
-והצבת
-$x=-3$
-נותנת
-$B=-\frac16$.
-לכן
+\[1=A(x+3)+B(x-3).\]
+\begin{itemize}
+\item נציב $x=3$: $1=6A$, ולכן $A=\frac16$.
+\item נציב $x=-3$: $1=-6B$, ולכן $B=-\frac16$.
+\end{itemize}
+
+\stage{שלב שלישי}{מחשבים את האינטגרלים}
+נציב את $A$ ואת $B$, ונקבל
 \begin{align*}
-\int\frac{dx}{x^2-9}=\frac16\int\frac{dx}{x-3}-\frac16\int\frac{dx}{x+3}=\frac16\ln|x-3|-\frac16\ln|x+3|+C,
+\int\frac{1}{x^2-9}\,dx
+&=\frac16\int\frac{1}{x-3}\,dx-\frac16\int\frac{1}{x+3}\,dx\\
+&=\frac16\ln\abs{x-3}-\frac16\ln\abs{x+3}+C.
 \end{align*}
-כלומר
+לפי חוקי הלוגריתמים אפשר לכתוב
 \begin{align*}
-\boxed{\int\frac{dx}{x^2-9}=\frac16\ln\abs{\frac{x-3}{x+3}}+C}
+\boxed{\int\frac{1}{x^2-9}\,dx=\frac16\ln\abs{\frac{x-3}{x+3}}+C}
 \end{align*}
 \end{solbox}
