@@ -130,6 +130,7 @@ textarea { width: 100%; min-height: 2.6em; resize: vertical; border: 1px solid v
 .empty { text-align: center; color: var(--muted); padding: 32px 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 mjx-container { direction: ltr; }
+.role { color: var(--accent); }
 /* Hebrew inside a formula (\text{...}) keeps its own right-to-left order */
 mjx-utext { unicode-bidi: plaintext; }
 mjx-utext[variant="-explicitFont"] { width: auto !important; }
@@ -184,6 +185,12 @@ mjx-container[display="true"] > mjx-math { margin-inline: auto !important; flex:
       </select>
       <label for="f-lec" hidden>הרצאה</label>
       <select id="f-lec"><option value="">כל ההרצאות</option></select>
+      <label for="f-part" hidden>חלק באינטגרלים</label>
+      <select id="f-part">
+        <option value="">כל האינטגרלים</option>
+        <option value="basic">חלק א: בלי חילוק ארוך ושברים חלקיים</option>
+        <option value="rational">חלק ב: פונקציות רציונליות</option>
+      </select>
       <span class="count" id="count"></span>
     </div>
   </header>
@@ -195,7 +202,7 @@ mjx-container[display="true"] > mjx-math { margin-inline: auto !important; flex:
 <script type="application/json" id="data">/*__DATA__*/</script>
 <script>
 window.MathJax = {
-  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], macros: {"rr": "\\mathbb{R}", "RR": "\\mathbb{R}", "nn": "\\mathbb{N}", "zz": "\\mathbb{Z}", "ZZ": "\\mathbb{Z}", "qq": "\\mathbb{Q}", "QQ": "\\mathbb{Q}", "cc": "\\mathbb{C}", "CC": "\\mathbb{C}", "Q": "\\mathbb{Q}", "limn": "\\lim_{n\\to\\infty}", "goes": "\\longrightarrow", "ds": "\\displaystyle", "ga": "\\alpha", "eps": "\\varepsilon", "f": "\\frac", "e": "\\operatorname{e}", "sgn": "\\operatorname{sgn}", "ol": "\\overline", "lvec": "\\overrightarrow", "abs": ["\\left|#1\\right|", 1], "lr": ["\\left(#1\\right)", 1], "lsr": ["\\left[#1\\right]", 1], "floor": ["\\left\\lfloor#1\\right\\rfloor", 1], "case": ["\\left\\{\\begin{array}{#1} #2 \\end{array}\\right.", 2], "R": ["\\text{#1}", 1]} },
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], macros: {"role": ["\\underbrace{#1\\vphantom{\\frac{x^2}{2}}}_{\\class{role}{#2}}", 2], "rr": "\\mathbb{R}", "RR": "\\mathbb{R}", "nn": "\\mathbb{N}", "zz": "\\mathbb{Z}", "ZZ": "\\mathbb{Z}", "qq": "\\mathbb{Q}", "QQ": "\\mathbb{Q}", "cc": "\\mathbb{C}", "CC": "\\mathbb{C}", "Q": "\\mathbb{Q}", "limn": "\\lim_{n\\to\\infty}", "goes": "\\longrightarrow", "ds": "\\displaystyle", "ga": "\\alpha", "eps": "\\varepsilon", "f": "\\frac", "e": "\\operatorname{e}", "sgn": "\\operatorname{sgn}", "ol": "\\overline", "lvec": "\\overrightarrow", "abs": ["\\left|#1\\right|", 1], "lr": ["\\left(#1\\right)", 1], "lsr": ["\\left[#1\\right]", 1], "floor": ["\\left\\lfloor#1\\right\\rfloor", 1], "case": ["\\left\\{\\begin{array}{#1} #2 \\end{array}\\right.", 2], "R": ["\\text{#1}", 1]} },
   // Hebrew in \text{...} is set as one run of text, so the browser keeps it right to left
   chtml: { mtextInheritFont: true },
   startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => typesetQueue.splice(0).forEach(typeset)); } }
@@ -251,6 +258,7 @@ function el(tag, cls, htmlText) {
 $("f-topic").append(new Option("כל הנושאים", ""), ...D.topics.filter(t => ITEMS.some(i => i.topic === t)).map(t => new Option(t, t)));
 
 if (D.start) $("f-topic").value = D.start;
+if (D.part) $("f-part").value = D.part;
 const REC = { keep: "להשאיר", star: "להשאיר עם כוכבית", fix: "להשאיר, ולתקן את הפתרון", time: "רק אם נשאר זמן", drop: "להוריד" };
 // The recommendation and lecture filters appear only when the shown topic has recommendations.
 function recFilters() {
@@ -260,12 +268,14 @@ function recFilters() {
   $("f-lec").value = lecs.includes(+old) ? old : "";
   $("f-rec").hidden = $("f-lec").hidden = !its.length;
   if (!its.length) $("f-rec").value = "";
+  $("f-part").hidden = !ITEMS.some(i => i.part && (!t || i.topic === t));
+  if ($("f-part").hidden) $("f-part").value = "";
 }
 recFilters();
 
 // The counters follow the chosen topic.
 function renderProgress() {
-  const T = $("f-topic").value, ITEMS = T ? D.items.filter(i => i.topic === T) : D.items;
+  const T = $("f-topic").value, P = $("f-part").value, ITEMS = D.items.filter(i => (!T || i.topic === T) && (!P || i.part === P));
   const n = { ok: 0, problem: 0, unsure: 0, fixed: 0, remove: 0, todo: 0 };
   ITEMS.forEach(i => { n[statusOf(i.id)] = (n[statusOf(i.id)] || 0) + 1; });
   $("progress").replaceChildren(...["ok", "fixed", "unsure", "problem", "remove"].map(k => {
@@ -284,6 +294,7 @@ function renderProgress() {
 function matches(it) {
   const f = $("f-status").value, t = $("f-topic").value, k = $("f-kind").value, s = statusOf(it.id);
   if (t && it.topic !== t) return false;
+  if ($("f-part").value && it.part !== $("f-part").value) return false;
   if ($("f-rec").value && it.rec !== $("f-rec").value) return false;
   if ($("f-lec").value && String(it.lec) !== $("f-lec").value) return false;
   if (k === "suggested" ? !it.suggested : k && (k === "official") !== it.official) return false;
@@ -464,6 +475,7 @@ $("f-status").addEventListener("change", renderList);
 $("f-topic").addEventListener("change", () => { recFilters(); renderProgress(); renderList(); });
 $("f-rec").addEventListener("change", renderList);
 $("f-lec").addEventListener("change", renderList);
+$("f-part").addEventListener("change", () => { renderProgress(); renderList(); });
 $("bulk").addEventListener("click", async () => {
   const b = $("bulk"), todo = current.filter(i => statusOf(i.id) === "todo");
   if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = `לחיצה נוספת לאישור: להוריד ${todo.length} סעיפים`; return; }

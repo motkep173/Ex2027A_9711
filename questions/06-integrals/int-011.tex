@@ -14,7 +14,8 @@ $$,u=e^{4x},\ v'=\sin(2x)$$
 $$.u'=4e^{4x},\ v=-\frac{1}{2}\cos(2x)$$
 מתקיים
 \begin{align*}
-    ,\int \e^{4x}\sin(2x) \, dx&=\ -\frac{1}{2}e^{4x}\cos(2x)+2\int e^{4x}\cos(2x)dx
+    \int \role{e^{4x}}{u}\,\role{\sin(2x)}{v'} \, dx&=\ -\frac{1}{2}e^{4x}\cos(2x)-\int \role{\lr{-\frac12\cos(2x)}}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
+    &=\ -\frac{1}{2}e^{4x}\cos(2x)+2\int e^{4x}\cos(2x)\,dx.
 \end{align*}
 שוב נבצע אינטגרציה בחלקים
 $$,u=e^{4x},\ v'=\cos(2x)$$
@@ -22,14 +23,15 @@ $$,u=e^{4x},\ v'=\cos(2x)$$
 $$.u'=4e^{4x},\ v=\frac{1}{2}\sin(2x)$$
 מתקיים
 \begin{align*}
-    .\int e^{4x}\cos(2x)dx&=\ \frac{1}{2}e^{4x}\sin(2x)-2\int e^{4x}\sin(2x)dx
+    \int \role{e^{4x}}{u}\,\role{\cos(2x)}{v'}\,dx&=\ \frac{1}{2}e^{4x}\sin(2x)-\int \role{\frac12\sin(2x)}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
+    &=\ \frac{1}{2}e^{4x}\sin(2x)-2\int e^{4x}\sin(2x)\,dx.
 \end{align*}
 בסה"כ קיבלנו
 \begin{align*}
     ,\int \e^{4x}\sin(2x) \, dx&=\ -\frac{1}{2}e^{4x}\cos(2x)+2\left(\frac{1}{2}e^{4x}\sin(2x)-2\int e^{4x}\sin(2x)dx\right)
 \end{align*}
 לאחר העברת אגפים נקבל כי
-$$.\int \e^{4x}\sin(2x)=\frac{1}{5}e^{4x}\sin(2x)-\frac{1}{10}e^{4x}\cos(2x)+C$$
+$$.\int \e^{4x}\sin(2x)\,dx=\frac{1}{5}e^{4x}\sin(2x)-\frac{1}{10}e^{4x}\cos(2x)+C$$
 
 %\begin{align*}
 %\boxed{\frac{e^{4x}}{10}\lr{2\sin\lr{2x}-\cos\lr{2x}}+C}

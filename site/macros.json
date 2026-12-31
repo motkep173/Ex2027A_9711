@@ -16,5 +16,6 @@
   "lsr": ["\\left[#1\\right]", 1],
   "floor": ["\\left\\lfloor#1\\right\\rfloor", 1],
   "case": ["\\left\\{\\begin{array}{#1} #2 \\end{array}\\right.", 2],
+  "role": ["\\underbrace{#1\\vphantom{\\frac{x^2}{2}}}_{\\class{role}{#2}}", 2],
   "R": ["\\text{#1}", 1]
 }

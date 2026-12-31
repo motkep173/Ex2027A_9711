@@ -26,8 +26,8 @@ $$.u'=2t,\ v=\sin(t)
 $$
 לכן
 \[
-\int t^2\cos(t)\,dt
-=t^2\sin(t)-\int 2t\sin(t)\,dt.
+\int \role{t^2}{u}\,\role{\cos(t)}{v'}\,dt
+=t^2\sin(t)-\int \role{2t}{u'}\,\role{\sin(t)}{v}\,dt.
 \]
 
 באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
@@ -36,8 +36,8 @@ $$,u=2t,\ v'=\sin(t)$$
 $$.u'=2,\ v=-\cos(t)$$
 לכן
 \begin{align*}
-\int 2t\sin(t)\,dt&
-=\ 2t(-\cos(t))-\int (-\cos(t))\cdot 2\,dt\\
+\int \role{2t}{u}\,\role{\sin(t)}{v'}\,dt&
+=\ 2t(-\cos(t))-\int \role{(-\cos(t))}{v}\cdot \role{2}{u'}\,dt\\
 &=\ -2t\cos(t)+2\int \cos(t)\,dt\\
 &=\ -2t\cos(t)+2\sin(t).
 \end{align*}

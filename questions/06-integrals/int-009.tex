@@ -20,20 +20,18 @@ $$,u=\sin(t),\ v'=e^t$$
 מכאן
 $$,u'=\cos(t),\ v=e^t$$
 מתקיים
-\begin{align}\label{1}
-\int e^t\sin(t)\,dt=e^t\sin(t)-\int e^t\cos(t)\,dt,
-\end{align}
+\begin{align*}
+\int \role{e^t}{v'}\,\role{\sin(t)}{u}\,dt=e^t\sin(t)-\int \role{e^t}{v}\,\role{\cos(t)}{u'}\,dt.
+\end{align*}
 שוב, באינטגרל האחרון נשתמש באינטגרציה בחלקים:
 $$,u=\cos(t),\ v'=e^t$$
+מכאן
+$$,u'=-\sin(t),\ v=e^t$$
 מתקיים
-\begin{align}\label{2}
-\int e^t\cos(t)\,dt=e^t\cos(t)+\int e^t\sin(t)\,dt,
-\end{align}
-מ-
-)\ref{1}(
-ו-
-)\ref{2}(,
-נקבל
+\begin{align*}
+\int \role{e^t}{v'}\,\role{\cos(t)}{u}\,dt=e^t\cos(t)-\int \role{e^t}{v}\,\role{\lr{-\sin(t)}}{u'}\,dt=e^t\cos(t)+\int e^t\sin(t)\,dt.
+\end{align*}
+נציב את השוויון השני בשוויון הראשון, ונקבל
 $$,\int e^t\sin(t)\,dt=e^t\sin(t)-\left(e^t\cos(t)+\int e^t\sin(t)\,dt\right)$$
 כלומר,
 $$\int e^t\sin(t)\,dt=\frac{e^t}{2}(\sin(t)-\cos(t))+C=\frac{x}{2}\left(\sin(\ln(x))-\cos(\ln(x))\right)+C$$

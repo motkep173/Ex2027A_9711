@@ -14,7 +14,8 @@ $\ds f(x)=x^{n}\ln(x)$
 $$.u'=\frac{1}{x},\ v=\frac{x^{n+1}}{n+1}$$
 מתקיים
 \begin{align*}
-    \int x^{n}\ln(x)\,dx&=\ \frac{x^{n+1}}{n+1}\ln(x)-\frac{1}{n+1}\int\frac{x^{n+1}}{x}dx\\
+    \int \role{x^{n}}{v'}\,\role{\ln(x)}{u}\,dx&=\ \frac{x^{n+1}}{n+1}\ln(x)-\int\role{\frac{x^{n+1}}{n+1}}{v}\cdot\role{\frac1x}{u'}\,dx\\
+    &=\ \frac{x^{n+1}}{n+1}\ln(x)-\frac{1}{n+1}\int x^{n}\,dx\\
     &=\ \frac{x^{n+1}}{n+1}\ln(x)-\frac{x^{n+1}}{(n+1)^2}+C.
 \end{align*}
 
