@@ -16,7 +16,8 @@ From the private repository it reads:
 
   exercises/review-recs.json     per card (optional): Claude's recommendation {rec, why, lec}, shown on the card
 
-With --topic=NAME the page opens on that topic.
+With --topic=NAME the page opens on that topic. With --part=basic (or rational) it opens on that part of the
+indefinite integrals (field "part" in review-recs.json).
 
     python3 tools/build_review.py ../exercises-9711 --changed     lists the cards whose hint, text or
                                                                   solution differ from the snapshot
@@ -83,7 +84,7 @@ def items(private):
             it['where'] = (f'<br><span class="qid" dir="ltr">exercises/suggested/'
                            f'{folder[c["qid"]]}/{c["qid"]}.tex</span>')
         if c['id'] in recs:
-            it.update({k: recs[c['id']][k] for k in ('rec', 'why', 'lec')})
+            it.update({k: recs[c['id']][k] for k in ('rec', 'why', 'lec', 'part') if k in recs[c['id']]})
         old = snap.get(c['id'])
         if old and old.get('digest') == digest(it):   # the automatic check still describes this content
             it.update({k: old.get(k, '') for k in ('pre', 'preReason', 'preFix')})
@@ -120,7 +121,8 @@ def main():
     start = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--topic=')), '')
     if start and start not in topics:
         raise SystemExit(f'unknown topic: {start}')
-    data = json.dumps({'items': its, 'topics': topics, 'start': start}, ensure_ascii=False, separators=(',', ':'))
+    part = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--part=')), '')
+    data = json.dumps({'items': its, 'topics': topics, 'start': start, 'part': part}, ensure_ascii=False, separators=(',', ':'))
     data = data.replace('</', '<\\/')
     tpl = open(os.path.join(HERE, 'tools', 'review-template.html'), encoding='utf-8').read()
     target = args[1] if len(args) > 1 else os.path.join(HERE, 'build', 'review.html')
