@@ -15,7 +15,8 @@ $$,u=x^2,\ v'=\cos\lr{2x}$$
 $$,u'=2x,\ v=\frac12\sin\lr{2x}$$
 ולכן
 \begin{align*}
-\int x^2\cos\lr{2x}\,dx
+\int \role{x^2}{u}\,\role{\cos\lr{2x}}{v'}\,dx
+&=\frac{x^2}{2}\sin\lr{2x}-\int \role{\frac12\sin\lr{2x}}{v}\cdot\role{2x}{u'}\,dx\\
 &=\frac{x^2}{2}\sin\lr{2x}-\int x\sin\lr{2x}\,dx.
 \end{align*}
 באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
@@ -24,7 +25,8 @@ $$,u=x,\ v'=\sin\lr{2x}$$
 $$,u'=1,\ v=-\frac12\cos\lr{2x}$$
 ולכן
 \begin{align*}
-\int x\sin\lr{2x}\,dx
+\int \role{x}{u}\,\role{\sin\lr{2x}}{v'}\,dx
+&=-\frac{x}{2}\cos\lr{2x}-\int \role{\lr{-\frac12\cos\lr{2x}}}{v}\cdot\role{1}{u'}\,dx\\
 &=-\frac{x}{2}\cos\lr{2x}+\frac12\int \cos\lr{2x}\,dx\\
 &=-\frac{x}{2}\cos\lr{2x}+\frac14\sin\lr{2x}+C.
 \end{align*}

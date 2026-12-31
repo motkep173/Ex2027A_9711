@@ -130,6 +130,7 @@ textarea { width: 100%; min-height: 2.6em; resize: vertical; border: 1px solid v
 .empty { text-align: center; color: var(--muted); padding: 32px 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 mjx-container { direction: ltr; }
+.role { color: var(--accent); }
 /* Hebrew inside a formula (\text{...}) keeps its own right-to-left order */
 mjx-utext { unicode-bidi: plaintext; }
 mjx-utext[variant="-explicitFont"] { width: auto !important; }
@@ -201,7 +202,7 @@ mjx-container[display="true"] > mjx-math { margin-inline: auto !important; flex:
 <script type="application/json" id="data">/*__DATA__*/</script>
 <script>
 window.MathJax = {
-  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], macros: {"rr": "\\mathbb{R}", "RR": "\\mathbb{R}", "nn": "\\mathbb{N}", "zz": "\\mathbb{Z}", "ZZ": "\\mathbb{Z}", "qq": "\\mathbb{Q}", "QQ": "\\mathbb{Q}", "cc": "\\mathbb{C}", "CC": "\\mathbb{C}", "Q": "\\mathbb{Q}", "limn": "\\lim_{n\\to\\infty}", "goes": "\\longrightarrow", "ds": "\\displaystyle", "ga": "\\alpha", "eps": "\\varepsilon", "f": "\\frac", "e": "\\operatorname{e}", "sgn": "\\operatorname{sgn}", "ol": "\\overline", "lvec": "\\overrightarrow", "abs": ["\\left|#1\\right|", 1], "lr": ["\\left(#1\\right)", 1], "lsr": ["\\left[#1\\right]", 1], "floor": ["\\left\\lfloor#1\\right\\rfloor", 1], "case": ["\\left\\{\\begin{array}{#1} #2 \\end{array}\\right.", 2], "R": ["\\text{#1}", 1]} },
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], macros: {"role": ["\\underbrace{#1\\vphantom{\\frac{x^2}{2}}}_{\\class{role}{#2}}", 2], "rr": "\\mathbb{R}", "RR": "\\mathbb{R}", "nn": "\\mathbb{N}", "zz": "\\mathbb{Z}", "ZZ": "\\mathbb{Z}", "qq": "\\mathbb{Q}", "QQ": "\\mathbb{Q}", "cc": "\\mathbb{C}", "CC": "\\mathbb{C}", "Q": "\\mathbb{Q}", "limn": "\\lim_{n\\to\\infty}", "goes": "\\longrightarrow", "ds": "\\displaystyle", "ga": "\\alpha", "eps": "\\varepsilon", "f": "\\frac", "e": "\\operatorname{e}", "sgn": "\\operatorname{sgn}", "ol": "\\overline", "lvec": "\\overrightarrow", "abs": ["\\left|#1\\right|", 1], "lr": ["\\left(#1\\right)", 1], "lsr": ["\\left[#1\\right]", 1], "floor": ["\\left\\lfloor#1\\right\\rfloor", 1], "case": ["\\left\\{\\begin{array}{#1} #2 \\end{array}\\right.", 2], "R": ["\\text{#1}", 1]} },
   // Hebrew in \text{...} is set as one run of text, so the browser keeps it right to left
   chtml: { mtextInheritFont: true },
   startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => typesetQueue.splice(0).forEach(typeset)); } }

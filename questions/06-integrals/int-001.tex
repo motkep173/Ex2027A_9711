@@ -8,7 +8,7 @@
 $\ds \int e^{2x}\sin\lr{e^x}\,dx$
 \hint{איזו הצבה תהפוך את הביטוי $\sin\lr{e^x}$ לפשוט יותר? אחריה תידרש אינטגרציה בחלקים.}
 \begin{solbox}
-נבצע הצבה $t=e^x$ ואז $dt=e^x\,dx$.
+נבצע הצבה $t=e^x$ ואז $dt=e^x\,dx$. נקבל
 \begin{align*}
 \int e^{2x}\sin\lr{e^x}\,dx
 &=\int e^x\cdot e^x\sin\lr{e^x}\,dx
@@ -16,12 +16,13 @@ $\ds \int e^{2x}\sin\lr{e^x}\,dx$
 \end{align*}
 
 נמשיך באינטגרציה בחלקים עם
-$t=u,\ v'=\sin(t)$
-כלומר
-$v=-\cos(t)$.
+$$,u=t,\ v'=\sin(t)$$
+מכאן
+$$.u'=1,\ v=-\cos(t)$$
+נקבל
 \begin{align*}
-\int t\sin(t)\,dt
-&=t\lr{-\cos(t)}-\int \lr{-\cos(t)}\,dt\\
+\int \role{t}{u}\,\role{\sin(t)}{v'}\,dt
+&=t\lr{-\cos(t)}-\int \role{\lr{-\cos(t)}}{v}\cdot\role{1}{u'}\,dt\\
 &=-t\cos(t)+\int \cos(t)\,dt\\
 &=-t\cos(t)+\sin(t)+C
 \end{align*}
