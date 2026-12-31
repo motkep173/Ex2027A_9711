@@ -6,16 +6,18 @@
 % ==================================================================
 מצאו פונקציה קדומה לפונקציה
 $\ds f(x)=x(\ln(x))^2$
-\hint{השתמשו באינטגרציה בחלקים פעמיים, ובכל פעם גזרו את הגורם הלוגריתמי.}
+\hint{חשבו על אינטגרציה בחלקים.}
 \begin{solbox}
-נבצע אינטגרציה בחלקים פעמיים. תחילה נסמן
+נרצה לחשב את האינטגרל
+$$.\int x(\ln(x))^2\,dx$$
+זו מכפלה, והגזירה מורידה את החזקה של $\ln(x)$. לכן נבצע אינטגרציה בחלקים, פעמיים. תחילה נסמן
 $$,u=\lr{\ln(x)}^2,\ v'=x$$
 מכאן
 $$,u'=\frac{2\ln(x)}{x},\ v=\frac{x^2}{2}$$
 ולכן
 \begin{align*}
 \int \role{x}{v'}\,\role{\lr{\ln(x)}^2}{u}\,dx
-&=\frac{x^2}{2}\lr{\ln(x)}^2-\int \role{\frac{x^2}{2}}{v}\cdot\role{\frac{2\ln(x)}{x}}{u'}\,dx\\
+&=\role{\lr{\ln(x)}^2}{u}\cdot\role{\frac{x^2}{2}}{v}-\int \role{\frac{x^2}{2}}{v}\cdot\role{\frac{2\ln(x)}{x}}{u'}\,dx\\
 &=\frac{x^2}{2}\lr{\ln(x)}^2-\int x\ln(x)\,dx.
 \end{align*}
 באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
@@ -25,7 +27,7 @@ $$,u'=\frac{1}{x},\ v=\frac{x^2}{2}$$
 ולכן
 \begin{align*}
 \int \role{x}{v'}\,\role{\ln(x)}{u}\,dx
-&=\frac{x^2}{2}\ln(x)-\int \role{\frac{x^2}{2}}{v}\cdot\role{\frac1x}{u'}\,dx\\
+&=\role{\ln(x)}{u}\cdot\role{\frac{x^2}{2}}{v}-\int \role{\frac{x^2}{2}}{v}\cdot\role{\frac1x}{u'}\,dx\\
 &=\frac{x^2}{2}\ln(x)-\frac12\int x\,dx\\
 &=\frac{x^2}{2}\ln(x)-\frac{x^2}{4}+C.
 \end{align*}

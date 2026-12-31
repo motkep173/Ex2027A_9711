@@ -8,7 +8,9 @@
 $\ds \int \sin(\ln(x))dx$
 \hint{נסו לבצע הצבה שתפשט את הביטוי כשלב ראשון, ולאחר מכן להיעזר בשיטה נוספת.}
 \begin{solbox}
-נבצע הצבה $t=\ln(x)$, ואז $x=e^t$ ו-$dx=e^t\,dt$.
+נרצה לחשב את האינטגרל
+$$.\int \sin(\ln(x))dx$$
+הביטוי $\ln(x)$ מופיע בתוך הסינוס, ולכן נבצע הצבה $t=\ln(x)$, ואז $x=e^t$ ו-$dx=e^t\,dt$.
 לכן
 \begin{align*}
 \int \sin\lr{\ln(x)}\,dx
@@ -21,7 +23,8 @@ $$,u=\sin(t),\ v'=e^t$$
 $$,u'=\cos(t),\ v=e^t$$
 מתקיים
 \begin{align*}
-\int \role{e^t}{v'}\,\role{\sin(t)}{u}\,dt=e^t\sin(t)-\int \role{e^t}{v}\,\role{\cos(t)}{u'}\,dt.
+\int \role{e^t}{v'}\,\role{\sin(t)}{u}\,dt&=\role{\sin(t)}{u}\cdot\role{e^t}{v}-\int \role{e^t}{v}\cdot\role{\cos(t)}{u'}\,dt\\
+&=e^t\sin(t)-\int e^t\cos(t)\,dt.
 \end{align*}
 שוב, באינטגרל האחרון נשתמש באינטגרציה בחלקים:
 $$,u=\cos(t),\ v'=e^t$$
@@ -29,7 +32,8 @@ $$,u=\cos(t),\ v'=e^t$$
 $$,u'=-\sin(t),\ v=e^t$$
 מתקיים
 \begin{align*}
-\int \role{e^t}{v'}\,\role{\cos(t)}{u}\,dt=e^t\cos(t)-\int \role{e^t}{v}\,\role{\lr{-\sin(t)}}{u'}\,dt=e^t\cos(t)+\int e^t\sin(t)\,dt.
+\int \role{e^t}{v'}\,\role{\cos(t)}{u}\,dt&=\role{\cos(t)}{u}\cdot\role{e^t}{v}-\int \role{e^t}{v}\cdot\role{\lr{-\sin(t)}}{u'}\,dt\\
+&=e^t\cos(t)+\int e^t\sin(t)\,dt.
 \end{align*}
 נציב את השוויון השני בשוויון הראשון, ונקבל
 $$,\int e^t\sin(t)\,dt=e^t\sin(t)-\left(e^t\cos(t)+\int e^t\sin(t)\,dt\right)$$

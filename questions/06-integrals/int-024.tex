@@ -7,18 +7,24 @@
 מצאו פונקציה קדומה לפונקציה
 $\ds f(x)=\frac{1}{x(\ln(x))^2}$
 \begin{solbox}
-יש כאן ביטוי עם
-$\ln(x)$
-ונשים לב בנוסף גם כי
-$\frac{1}{x}$
-נוכח. לכן
-נציב $u=\ln(x)$,
-נקבל
-$du=\frac{dx}{x}$
-ולכן
+נרצה לחשב את האינטגרל
+$$.\int\frac{1}{x\lr{\ln(x)}^2}\,dx$$
+נשים לב שמופיע כאן $\ln(x)$, וגם הנגזרת שלו, $\frac{1}{x}$, מופיעה כגורם:
 \begin{align*}
-    \int\frac{1}{x(\ln(x))^2}\,dx&=\ \int\frac{du}{u^2}\\
-    &=\ -\frac{1}{u}+C\\
-    &=\ -\frac{1}{\ln(x)}+C.
+\int\frac{1}{x\lr{\ln(x)}^2}\,dx=\int\frac{1}{\lr{\ln(x)}^2}\cdot\frac{1}{x}\,dx.
+\end{align*}
+לכן נבצע הצבה
+$$,t=\ln(x)$$
+ואז
+$$.dt=\frac{1}{x}\,dx$$
+נקבל
+\begin{align*}
+\int\frac{1}{\lr{\ln(x)}^2}\cdot\frac{1}{x}\,dx
+&=\int\frac{1}{t^2}\,dt\\
+&=-\frac{1}{t}+C.
+\end{align*}
+נחזור למשתנה $x$:
+\begin{align*}
+\boxed{\int\frac{1}{x\lr{\ln(x)}^2}\,dx=-\frac{1}{\ln(x)}+C}
 \end{align*}
 \end{solbox}

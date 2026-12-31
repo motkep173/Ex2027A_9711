@@ -6,27 +6,55 @@
 % ==================================================================
 מצאו פונקציה קדומה לפונקציה
 $\ds f(x)=\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}$
-\hint{הציבו את הביטוי שבתוך הפונקציות הטריגונומטריות והשתמשו בזהות למכפלה $\sin\cdot\cos$; אחר כך אינטגרציה בחלקים.}
+\hint{נסו הצבה מתבקשת, ואחרי זה שקלו להשתמש בזהות טריגונומטרית פשוטה.}
 \begin{solbox}
-מאוד נחשוד בהצבה  $t=\frac{1}{x^2}$,
-כי אז הפונקציה שלנו תהיה יותר פשוטה.
-ונשתמש בזהות $\ds \sin(t)\cos(t)=\frac12\sin\lr{2t}$.
-מתקיים
-$dt=-\frac{2dx}{x^3}$,
-אזי
+נרצה לחשב את האינטגרל
+$$.\int\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}dx$$
+
+\textbf{שלב ראשון: הצבה.}
+הביטוי $\frac{1}{x^2}$ מופיע בתוך שתי הפונקציות הטריגונומטריות, ולכן נבצע הצבה
+$$,t=\frac{1}{x^2}$$
+ואז
+$$,dt=-\frac{2}{x^3}\,dx$$
+כלומר
+$$.\frac{1}{x^3}\,dx=-\frac12\,dt$$
+כדי שהביטוי $\frac{1}{x^3}\,dx$ יופיע באינטגרל, נכתוב $\frac{1}{x^5}=\frac{1}{x^2}\cdot\frac{1}{x^3}$. נקבל
 \begin{align*}
-    \int\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}dx&=\ -\frac{1}{2}\int t\sin(t)\cos(t)\,dt\\
-    &=\ -\frac{1}{4}\int t\sin(2t)\,dt.
+\int\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}dx
+&=\int\frac{1}{x^{2}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}\cdot\frac{1}{x^3}\,dx\\
+&=-\frac{1}{2}\int t\sin(t)\cos(t)\,dt.
 \end{align*}
-נבצע אינטגרציה בחלקים עם
+
+\textbf{שלב שני: זהות טריגונומטרית.}
+לפי הזהות $\sin(2t)=2\sin(t)\cos(t)$ מתקיים
+$$,\sin(t)\cos(t)=\frac12\sin(2t)$$
+ולכן
+\begin{align*}
+-\frac{1}{2}\int t\sin(t)\cos(t)\,dt=-\frac{1}{4}\int t\sin(2t)\,dt.
+\end{align*}
+
+\textbf{שלב שלישי: אינטגרציה בחלקים.}
+נשאר לחשב את האינטגרל
+$$.\int t\sin(2t)\,dt$$
+זו מכפלה, והנגזרת של $t$ היא $1$. לכן נבצע אינטגרציה בחלקים עם
 $$,u=t,\ v'=\sin(2t)$$
 מכאן
-$$.u'=1,\ v=-\frac{1}{2}\cos\lr{2t}$$
+$$.u'=1,\ v=-\frac{1}{2}\cos(2t)$$
 נקבל
 \begin{align*}
-    -\frac{1}{4}\int \role{t}{u}\,\role{\sin(2t)}{v'}\,dt&=\ -\frac{1}{4}\left(-\frac{1}{2}t\cos(2t)-\int\role{\lr{-\frac12\cos(2t)}}{v}\cdot\role{1}{u'}\,dt\right)\\
-    &=\ -\frac{1}{4}\left(-\frac{1}{2}t\cos(2t)+\frac{1}{2}\int\cos(2t)\,dt\right)\\
-    &=\ \frac{1}{8}t\cos(2t)-\frac{1}{16}\sin(2t)+C\\
-    &=\ \frac{1}{8x^2}\cos\lr{\frac{2}{x^2}}-\frac{1}{16}\sin\lr{\frac{2}{x^2}}+C.
+\int \role{t}{u}\,\role{\sin(2t)}{v'}\,dt
+&=\role{t}{u}\cdot\role{\lr{-\frac12\cos(2t)}}{v}-\int\role{\lr{-\frac12\cos(2t)}}{v}\cdot\role{1}{u'}\,dt\\
+&=-\frac{1}{2}t\cos(2t)+\frac{1}{2}\int\cos(2t)\,dt\\
+&=-\frac{1}{2}t\cos(2t)+\frac{1}{4}\sin(2t)+C.
+\end{align*}
+
+\textbf{שלב רביעי: חזרה לאינטגרל המקורי.}
+נכפול ב-$-\frac14$:
+\begin{align*}
+-\frac{1}{4}\int t\sin(2t)\,dt=\frac{1}{8}t\cos(2t)-\frac{1}{16}\sin(2t)+C.
+\end{align*}
+נציב $t=\frac{1}{x^2}$, ונקבל
+\begin{align*}
+\boxed{\int\frac{1}{x^{5}}\sin\lr{\frac{1}{x^{2}}}\cos\lr{\frac{1}{x^{2}}}dx=\frac{1}{8x^2}\cos\lr{\frac{2}{x^2}}-\frac{1}{16}\sin\lr{\frac{2}{x^2}}+C}
 \end{align*}
 \end{solbox}
