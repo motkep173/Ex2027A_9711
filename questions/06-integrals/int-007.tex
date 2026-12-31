@@ -8,7 +8,9 @@
 $\ds \int x^{2}e^{-2x}\,dx$
 \hint{השתמשו באינטגרציה בחלקים פעמיים, ובכל פעם גזרו את החזקה של $x$.}
 \begin{solbox}
-נשתמש באינטגרציה בחלקים פעמיים.
+נרצה לחשב את האינטגרל
+$$.\int x^{2}e^{-2x}\,dx$$
+זו מכפלה, והנגזרת של $x^2$ פשוטה יותר מ-$x^2$. לכן נשתמש באינטגרציה בחלקים, פעמיים.
 תחילה נסמן
 $$,u=x^2,\ v'=e^{-2x}$$
 מכאן
@@ -16,7 +18,7 @@ $$,u'=2x,\ v=-\frac{1}{2}e^{-2x}$$
 לכן
 \begin{align*}
 \int \role{x^2}{u}\,\role{e^{-2x}}{v'}\,dx
-&=-\frac12 x^2 e^{-2x}-\int \role{\lr{-\frac12e^{-2x}}}{v}\cdot\role{2x}{u'}\,dx\\
+&=\role{x^2}{u}\cdot\role{\lr{-\frac12e^{-2x}}}{v}-\int \role{\lr{-\frac12e^{-2x}}}{v}\cdot\role{2x}{u'}\,dx\\
 &=-\frac12 x^2 e^{-2x}+\int x e^{-2x}\,dx.
 \end{align*}
 
@@ -27,7 +29,7 @@ $$,u'=1,\ v=-\frac{1}{2}e^{-2x}$$
 לכן
 \begin{align*}
 \int \role{x}{u}\,\role{e^{-2x}}{v'}\,dx
-&=-\frac12 x e^{-2x}-\int \role{\lr{-\frac12e^{-2x}}}{v}\cdot\role{1}{u'}\,dx\\
+&=\role{x}{u}\cdot\role{\lr{-\frac12e^{-2x}}}{v}-\int \role{\lr{-\frac12e^{-2x}}}{v}\cdot\role{1}{u'}\,dx\\
 &=-\frac12 x e^{-2x}+\frac12\int e^{-2x}\,dx\\
 &=-\frac12 x e^{-2x}-\frac14 e^{-2x}+C.
 \end{align*}

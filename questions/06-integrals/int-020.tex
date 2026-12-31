@@ -8,18 +8,41 @@
 $\ds \int \sin^3(x)\cos^8(x)\,dx$
 \hint{הפרידו גורם אחד מהחזקה האי-זוגית של $\sin$, הביעו את השאר בעזרת $\cos$ והציבו.}
 \begin{solbox}
-נציג $$\ds \sin^3(x)=\sin(x)\lr{1-\cos^2(x)}$$ ונבצע הצבה $u=\cos(x)$,
-מכאן
-$u'=-\sin(x)$,
+נרצה לחשב את האינטגרל
+$$.\int \sin^3(x)\cos^8(x)\,dx$$
+החזקה של $\sin(x)$ אי-זוגית, ולכן נפריד ממנה גורם אחד, ואת השאר נביע בעזרת $\cos(x)$:
+$$.\sin^3(x)=\sin^2(x)\cdot\sin(x)=\lr{1-\cos^2(x)}\sin(x)$$
 לכן
 \begin{align*}
-\int \sin^3(x)\cos^8(x)\,dx
-&=\ -\int \lr{1-u^2}u^8\,du\\
-&=\ -\int \lr{u^8-u^{10}}\,du\\
-&=\ -\frac{u^9}{9}+\frac{u^{11}}{11}+C\\
-&=\ \frac{\cos^{11}(x)}{11}-\frac{\cos^9(x)}{9}+C.
+\int \sin^3(x)\cos^8(x)\,dx=\int \lr{1-\cos^2(x)}\cos^8(x)\cdot\sin(x)\,dx.
 \end{align*}
-%\begin{align*}
-%\boxed{\frac{\cos^{11}(x)}{11}-\frac{\cos^9(x)}{9}+C}
-%\end{align*}
+כעת הכול כתוב בעזרת $\cos(x)$, חוץ מהגורם $\sin(x)$, שהוא הנגזרת של $\cos(x)$ עד כדי סימן. לכן נבצע הצבה
+$$,t=\cos(x)$$
+ואז
+$$,dt=-\sin(x)\,dx$$
+כלומר $\sin(x)\,dx=-dt$. נקבל
+\begin{align*}
+\int \lr{1-\cos^2(x)}\cos^8(x)\cdot\sin(x)\,dx
+&=-\int \lr{1-t^2}t^8\,dt\\
+&=-\int t^8\,dt+\int t^{10}\,dt\\
+&=-\frac{t^9}{9}+\frac{t^{11}}{11}+C.
+\end{align*}
+נחזור למשתנה $x$:
+\begin{align*}
+\boxed{\int \sin^3(x)\cos^8(x)\,dx=\frac{\cos^{11}(x)}{11}-\frac{\cos^9(x)}{9}+C}
+\end{align*}
+
+\textbf{ומה היה קורה בהצבה ההפוכה?}
+בואו נראה לאילו צרות היינו נקלעים עם
+$$.t=\sin(x)$$
+הפעם
+$$,dt=\cos(x)\,dx$$
+ולכן צריך להפריד גורם אחד של $\cos(x)$:
+\begin{align*}
+\int \sin^3(x)\cos^8(x)\,dx=\int \sin^3(x)\cos^7(x)\cdot\cos(x)\,dx.
+\end{align*}
+נשאר לנו $\cos^7(x)$, וצריך להביע אותו בעזרת $t=\sin(x)$. אבל החזקה $7$ אי-זוגית, ולכן הזהות $\cos^2(x)=1-\sin^2(x)$ לא מספיקה, ונצטרך שורש: בתחום שבו $\cos(x)\ge0$ מתקיים $\cos(x)=\sqrt{1-t^2}$, ונקבל
+$$.\int t^3\lr{\sqrt{1-t^2}}^7\,dt$$
+זה אינטגרל מסובך יותר מזה שהתחלנו ממנו, והוא מתאים רק לתחום שבו $\cos(x)\ge0$.
+לכן מפרידים גורם אחד מהפונקציה שהחזקה שלה אי-זוגית, ומציבים את הפונקציה השנייה.
 \end{solbox}

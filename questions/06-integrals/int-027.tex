@@ -8,26 +8,29 @@
 $\ds f(x)=e^{\sqrt{x}}$
 \hint{נסו הצבה שתפטר מהשורש, ואז אינטגרציה בחלקים.}
 \begin{solbox}
-נציב $t=\sqrt{x}$,
-כלומר,
-$t^2=x$,
+נרצה לחשב את האינטגרל
+$$.\int e^{\sqrt{x}}\,dx$$
+השורש שבחזקה מפריע לנו, ולכן נבצע הצבה שתיפטר ממנו:
+$$.t=\sqrt{x}$$
+כלומר $x=t^2$, ואז
+$$.dx=2t\,dt$$
 נקבל
-$2tdt=dx$,
-ואז
 \begin{align*}
-    \int e^{\sqrt{x}}dx&=\ 2\int te^tdt.
+\int e^{\sqrt{x}}\,dx=\int e^t\cdot2t\,dt=2\int te^t\,dt.
 \end{align*}
-כעת נבצע אינטגרציה בחלקים עם
+קיבלנו מכפלה, והנגזרת של $t$ היא $1$. לכן נבצע אינטגרציה בחלקים עם
 $$,u=t,\ v'=e^t$$
 מכאן
 $$.u'=1,\ v=e^t$$
 נקבל
 \begin{align*}
-    2\int \role{t}{u}\,\role{e^t}{v'}\,dt&=\ 2\left(te^t-\int \role{e^t}{v}\cdot\role{1}{u'}\,dt\right)\\
-    &=\ 2te^t-2e^t+C.
+\int \role{t}{u}\,\role{e^t}{v'}\,dt
+&=\role{t}{u}\cdot\role{e^t}{v}-\int \role{e^t}{v}\cdot\role{1}{u'}\,dt\\
+&=te^t-\int e^t\,dt\\
+&=te^t-e^t+C.
 \end{align*}
-בסה"כ קיבלנו
+נכפול ב-$2$ ונחזור למשתנה $x$:
 \begin{align*}
-\boxed{\int e^{\sqrt{x}}dx=2e^{\sqrt{x}}\lr{\sqrt{x}-1}+C}
+\boxed{\int e^{\sqrt{x}}\,dx=2\sqrt{x}\,e^{\sqrt{x}}-2e^{\sqrt{x}}+C}
 \end{align*}
 \end{solbox}

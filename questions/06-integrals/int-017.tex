@@ -8,6 +8,8 @@
 $\ds \int \arctan(2x)dx$
 \hint{כתבו את האינטגרנד כמכפלה ב-$1$ והשתמשו באינטגרציה בחלקים; האינטגרל שנשאר נפתר בהצבה.}
 \begin{solbox}
+נרצה לחשב את האינטגרל
+$$.\int \arctan(2x)dx$$
 אמנם לא רואים כאן מכפלה, אבל אפשר לכתוב
 $\arctan\lr{2x}=\arctan\lr{2x}\cdot1$.
 נבצע אינטגרציה בחלקים עם $$,u=\arctan\lr{2x},\ v'=1$$
@@ -16,7 +18,7 @@ $$.u'=\frac{2}{1+4x^2},\ v=x$$
 נקבל
 \begin{align*}
 \int \role{\arctan\lr{2x}}{u}\cdot\role{1}{v'}\,dx
-&=x\arctan\lr{2x}-\int \role{x}{v}\cdot\role{\frac{2}{1+4x^2}}{u'}\,dx\\
+&=\role{\arctan\lr{2x}}{u}\cdot\role{x}{v}-\int \role{x}{v}\cdot\role{\frac{2}{1+4x^2}}{u'}\,dx\\
 &=x\arctan\lr{2x}-\int \frac{2x}{1+4x^2}\,dx.
 \end{align*}
 עבור האינטגרל האחרון נבצע הצבה $$.t=1+4x^2$$
@@ -26,7 +28,11 @@ $dt=8x\,dx$.
 \begin{align*}
 ,\int \frac{2x}{1+4x^2}\,dx=\frac{1}{4}\int\frac{dt}{t}=\frac14\ln|t|+C=\frac14\ln\lr{1+4x^2}+C
 \end{align*}
-ולכן
+\textbf{הערה.} אפשר היה גם לכפול ולחלק ב-$4$, כדי לראות במונה את הנגזרת של המכנה, $\lr{1+4x^2}'=8x$, ולעבור ישר ל-$\ln$:
+\begin{align*}
+\int \frac{2x}{1+4x^2}\,dx=\frac14\int \frac{8x}{1+4x^2}\,dx=\frac14\ln\lr{1+4x^2}+C.
+\end{align*}
+בסך הכול קיבלנו
 \begin{align*}
 \boxed{\int \arctan\lr{2x}\,dx=x\arctan\lr{2x}-\frac14\ln\lr{1+4x^2}+C}
 \end{align*}

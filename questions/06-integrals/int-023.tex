@@ -8,60 +8,53 @@
 $\ds f(x)=\lr{\arcsin(x)}^{2}$
 \hint{נסו הצבה שהופכת את $\arcsin(x)$ למשתנה החדש, ואז אינטגרציה בחלקים פעמיים.}
 \begin{solbox}
-נבצע הצבה
-$$,x=\sin(t)$$
+נרצה לחשב את האינטגרל
+$$.\int \lr{\arcsin(x)}^2\,dx$$
+הביטוי שמפריע כאן הוא $\arcsin(x)$, ולכן נרצה שהוא יהיה המשתנה החדש:
+$$.t=\arcsin(x)$$
+כלומר $x=\sin(t)$, כאשר $-\frac{\pi}{2}\le t\le\frac{\pi}{2}$, ואז
+$$.dx=\cos(t)\,dt$$
 נקבל
-$$t=\arcsin(x),\quad dx=\cos(t)\,dt.$$
-מתקיים
-\[
-\int (\arcsin(x))^2\,dx=\int t^2\cos(t)\,dt.
-\]
+\begin{align*}
+\int \lr{\arcsin(x)}^2\,dx=\int t^2\cos(t)\,dt.
+\end{align*}
 
-כעת נבצע אינטגרציה בחלקים:
-\[
-,u=t^2,\ v'=\cos(t)
-\]
+זו מכפלה, והנגזרת של $t^2$ פשוטה יותר מ-$t^2$. לכן נבצע אינטגרציה בחלקים עם
+$$,u=t^2,\ v'=\cos(t)$$
 מכאן
-$$.u'=2t,\ v=\sin(t)
-$$
-לכן
-\[
+$$.u'=2t,\ v=\sin(t)$$
+נקבל
+\begin{align*}
 \int \role{t^2}{u}\,\role{\cos(t)}{v'}\,dt
-=t^2\sin(t)-\int \role{2t}{u'}\,\role{\sin(t)}{v}\,dt.
-\]
+&=\role{t^2}{u}\cdot\role{\sin(t)}{v}-\int \role{\sin(t)}{v}\cdot\role{2t}{u'}\,dt\\
+&=t^2\sin(t)-\int 2t\sin(t)\,dt.
+\end{align*}
 
-באינטגרל שנשאר נבצע שוב אינטגרציה בחלקים:
+נשאר לחשב את האינטגרל
+$$.\int 2t\sin(t)\,dt$$
+שוב נבצע אינטגרציה בחלקים, עם
 $$,u=2t,\ v'=\sin(t)$$
 מכאן
 $$.u'=2,\ v=-\cos(t)$$
-לכן
+נקבל
 \begin{align*}
-\int \role{2t}{u}\,\role{\sin(t)}{v'}\,dt&
-=\ 2t(-\cos(t))-\int \role{(-\cos(t))}{v}\cdot \role{2}{u'}\,dt\\
-&=\ -2t\cos(t)+2\int \cos(t)\,dt\\
-&=\ -2t\cos(t)+2\sin(t).
+\int \role{2t}{u}\,\role{\sin(t)}{v'}\,dt
+&=\role{2t}{u}\cdot\role{\lr{-\cos(t)}}{v}-\int \role{\lr{-\cos(t)}}{v}\cdot \role{2}{u'}\,dt\\
+&=-2t\cos(t)+2\int \cos(t)\,dt\\
+&=-2t\cos(t)+2\sin(t)+C.
 \end{align*}
 
-נחזור להצבה הראשונה:
-\[
+נציב בחזרה בתוצאה של האינטגרציה הראשונה:
+\begin{align*}
 \int t^2\cos(t)\,dt
-=t^2\sin(t)-\bigl(-2t\cos(t)+2\sin(t)\bigr)
-=t^2\sin(t)+2t\cos(t)-2\sin(t)+C.
-\]
+&=t^2\sin(t)-\lr{-2t\cos(t)+2\sin(t)}+C\\
+&=t^2\sin(t)+2t\cos(t)-2\sin(t)+C.
+\end{align*}
 
-כעת נחזור ל- \(x\)
-(הזכרו בממצאים בסופו של הפתרון לשאלה
-\qref{int-005}):
-\[
-t=\arcsin(x),\qquad \sin(t)=x,\qquad \cos(t)=\sqrt{1-x^2}.
-\]
+כעת נחזור ל-$x$. מתקיים $t=\arcsin(x)$ ו-$\sin(t)=x$, וכמו בסוף הפתרון של שאלה \qref{int-005},
+$$.\cos(t)=\sqrt{1-x^2}$$
 ולכן
-\[
-\boxed{
-\int \bigl(\arcsin(x)\bigr)^2\,dx
-= x\bigl(\arcsin(x)\bigr)^2
-+2\sqrt{1-x^2}\,\arcsin(x)
--2x+C
-}
-\]
+\begin{align*}
+\boxed{\int \lr{\arcsin(x)}^2\,dx=x\lr{\arcsin(x)}^2+2\sqrt{1-x^2}\,\arcsin(x)-2x+C}
+\end{align*}
 \end{solbox}

@@ -8,13 +8,15 @@
 $\ds \int \e^{4x}\sin(2x) \, dx$
 \hint{נסו אינטגרציה בחלקים, ואז חשבו מה לעשות שוב. איזה אינטגרל מופיע בסוף?}
 \begin{solbox}
-נפתור ע"י אינטגרציה בחלקים:
+נרצה לחשב את האינטגרל
+$$.\int \e^{4x}\sin(2x) \, dx$$
+יש כאן מכפלה, ולכן ננסה אינטגרציה בחלקים:
 $$,u=e^{4x},\ v'=\sin(2x)$$
 מכאן
 $$.u'=4e^{4x},\ v=-\frac{1}{2}\cos(2x)$$
 מתקיים
 \begin{align*}
-    \int \role{e^{4x}}{u}\,\role{\sin(2x)}{v'} \, dx&=\ -\frac{1}{2}e^{4x}\cos(2x)-\int \role{\lr{-\frac12\cos(2x)}}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
+    \int \role{e^{4x}}{u}\,\role{\sin(2x)}{v'} \, dx&=\ \role{e^{4x}}{u}\cdot\role{\lr{-\frac12\cos(2x)}}{v}-\int \role{\lr{-\frac12\cos(2x)}}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
     &=\ -\frac{1}{2}e^{4x}\cos(2x)+2\int e^{4x}\cos(2x)\,dx.
 \end{align*}
 שוב נבצע אינטגרציה בחלקים
@@ -23,7 +25,7 @@ $$,u=e^{4x},\ v'=\cos(2x)$$
 $$.u'=4e^{4x},\ v=\frac{1}{2}\sin(2x)$$
 מתקיים
 \begin{align*}
-    \int \role{e^{4x}}{u}\,\role{\cos(2x)}{v'}\,dx&=\ \frac{1}{2}e^{4x}\sin(2x)-\int \role{\frac12\sin(2x)}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
+    \int \role{e^{4x}}{u}\,\role{\cos(2x)}{v'}\,dx&=\ \role{e^{4x}}{u}\cdot\role{\frac12\sin(2x)}{v}-\int \role{\frac12\sin(2x)}{v}\cdot\role{4e^{4x}}{u'}\,dx\\
     &=\ \frac{1}{2}e^{4x}\sin(2x)-2\int e^{4x}\sin(2x)\,dx.
 \end{align*}
 בסה"כ קיבלנו
