@@ -246,6 +246,7 @@ def text_cmds(s, ctx, refs):
     s = s.replace('\\challenge{}', '<span class="star" title="סעיף מאתגר" aria-label="סעיף מאתגר">★</span> ')
     s = re.sub(r'\\qfig\[[^\]]*\]', r'\\qfig', s)
     s = replace_cmd(s, 'qfig', fig_html)
+    s = replace_cmd(s, 'stage', lambda n, t: '<div class="stage"><span>%s:</span> %s</div>' % (n, t), nargs=2)
     s = replace_cmd(s, 'textbf', lambda a: '<b>' + a + '</b>')
     s = re.sub(r'\{\\bf\s+', r'\\textbf{', s)
     s = replace_cmd(s, 'textbf', lambda a: '<b>' + a + '</b>')

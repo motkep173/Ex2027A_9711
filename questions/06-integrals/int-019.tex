@@ -12,28 +12,45 @@ $\ds \int \frac{dx}{\sqrt{1+e^{x}}}$
 \begin{solbox}
 \unverified
 נרצה לחשב את האינטגרל
-$$.\int \frac{dx}{\sqrt{1+e^{x}}}$$
-נבצע הצבה
-$t=\sqrt{1+e^x}$.
-אז
-$t>1$,
-$t^2=1+e^x$,
-ולכן
-$2t\,dt=e^x\,dx=(t^2-1)\,dx$,
-כלומר
-$dx=\frac{2t}{t^2-1}\,dt$.
-נקבל
+\[\int\frac{1}{\sqrt{1+e^x}}\,dx.\]
+
+\stage{שלב ראשון}{הצבה}
+השורש הוא הביטוי שמפריע, ולכן נבצע הצבה שתיפטר מכולו:
+\[t=\sqrt{1+e^x}.\]
+מכאן $t^2=1+e^x$, ולכן
+\[2t\,dt=e^x\,dx.\]
+מכיוון ש-$e^x=t^2-1$, נקבל
+\[dx=\frac{2t}{t^2-1}\,dt.\]
+נציב באינטגרל:
 \begin{align*}
-\int\frac{dx}{\sqrt{1+e^x}}
-=\int\frac{1}{t}\cdot\frac{2t}{t^2-1}\,dt
-=\int\frac{2}{t^2-1}\,dt
-=\int\lr{\frac{1}{t-1}-\frac{1}{t+1}}dt
-=\ln\abs{\frac{t-1}{t+1}}+C.
+\int\frac{1}{\sqrt{1+e^x}}\,dx=\int\frac1t\cdot\frac{2t}{t^2-1}\,dt=\int\frac{2}{t^2-1}\,dt.
 \end{align*}
-נחזור למשתנה
-$x$
-(ונשים לב ש-$t-1>0$):
+
+\stage{שלב שני}{מפרקים את המכנה}
+\[t^2-1=(t-1)(t+1).\]
+
+\stage{שלב שלישי}{מפרקים לשברים חלקיים}
+\[\frac{2}{(t-1)(t+1)}=\frac{A}{t-1}+\frac{B}{t+1}.\]
+לאחר מכנה משותף נקבל
+\[\frac{2}{(t-1)(t+1)}=\frac{A(t+1)+B(t-1)}{(t-1)(t+1)},\]
+ולכן המונים שווים:
+\[2=A(t+1)+B(t-1).\]
+\begin{itemize}
+\item נציב $t=1$: $2=2A$, ולכן $A=1$.
+\item נציב $t=-1$: $2=-2B$, ולכן $B=-1$.
+\end{itemize}
+
+\stage{שלב רביעי}{מחשבים את האינטגרלים}
 \begin{align*}
-\boxed{\int\frac{dx}{\sqrt{1+e^x}}=\ln\lr{\frac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}}+C}
+\int\frac{2}{t^2-1}\,dt
+&=\int\frac{1}{t-1}\,dt-\int\frac{1}{t+1}\,dt\\
+&=\ln\abs{t-1}-\ln\abs{t+1}+C\\
+&=\ln\abs{\frac{t-1}{t+1}}+C.
+\end{align*}
+
+\stage{שלב חמישי}{חוזרים למשתנה $x$}
+מתקיים $t=\sqrt{1+e^x}>1$, ולכן הביטוי שבתוך הערך המוחלט חיובי, ואפשר להשמיט את הערך המוחלט:
+\begin{align*}
+\boxed{\int\frac{1}{\sqrt{1+e^x}}\,dx=\ln\lr{\frac{\sqrt{1+e^x}-1}{\sqrt{1+e^x}+1}}+C}
 \end{align*}
 \end{solbox}
